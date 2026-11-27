@@ -13,3 +13,6 @@
 [submodule "desktop-app"]
 	path = desktop-app
 	url = https://github.com/HuyHoang4477/SmartCampus-desktop-app.git
+[submodule "mobile-app"]
+	path = mobile-app
+	url = https://github.com/HuyHoang4477/SmartCampus-mobile-app.git
