@@ -10,3 +10,6 @@
 [submodule "frontend"]
 	path = frontend
 	url = https://github.com/bh-dslog25/SmartCampus-frontend
+[submodule "desktop-app"]
+	path = desktop-app
+	url = https://github.com/HuyHoang4477/SmartCampus-desktop-app.git
