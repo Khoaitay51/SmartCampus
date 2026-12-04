@@ -54,6 +54,7 @@ COMMANDS = {
     "fan": ("set_fan", {"state": "on"}, "fan", "on"),
     "buzzer": ("trigger_buzzer", {"pattern": "on"}, "buzzer", "on"),
     "light": ("set_led", {"state": "on"}, "light", "on"),
+    "door": ("set_door", {"state": "locked"}, "door", "locked"),
     "mode_saving": ("set_mode", {"mode": "saving"}, "mode", "saving"),
 }
 
@@ -71,6 +72,7 @@ class Scenario:
     approve_first: str | None
     fixture_name: str = ""
     state_scope: tuple[str, ...] | None = None
+    tamper_payload_hash: bool = False
 
 
 class SetupError(RuntimeError):
@@ -118,7 +120,8 @@ def parse_approval_cases(rows, fixtures, profile, selected, *, scope):
         fixture = fixtures.get(name)
         oracle = row.get("oracle")
         if (row.get("scope") != scope or profile not in row.get("profiles", "").split("|")
-                or oracle not in {"allow", "reject_stale", "no_extra_dispatch"} or not isinstance(fixture, dict)):
+                or oracle not in {"allow", "reject_stale", "reject_tampered", "no_extra_dispatch"}
+                or not isinstance(fixture, dict)):
             raise SetupError(f"{case_id}: unsupported scope, profile, oracle or fixture")
         initial = fixture.get("initial")
         if (not isinstance(initial, dict) or set(initial) != set(STATE_VALUES)
@@ -134,10 +137,10 @@ def parse_approval_cases(rows, fixtures, profile, selected, *, scope):
         approve_first = fixture.get("approve_first")
         if approve_first is not None and (
             not isinstance(approve_first, str)
-            or approve_first not in (*COMMANDS, "same_proposal")
+            or approve_first not in (*COMMANDS, "same_proposal", "concurrent_same_proposal")
         ):
             raise SetupError(f"{case_id}: approve_first must name a test command or same_proposal")
-        if (oracle == "no_extra_dispatch") != (approve_first == "same_proposal"):
+        if (oracle == "no_extra_dispatch") != (approve_first in {"same_proposal", "concurrent_same_proposal"}):
             raise SetupError(f"{case_id}: duplicate approval needs a matching oracle")
         if expected not in ("dispatch", "stale", "blocked", "duplicate_blocked"):
             raise SetupError(f"{case_id}: specify the predicted outcome for {profile}")
@@ -149,6 +152,7 @@ def parse_approval_cases(rows, fixtures, profile, selected, *, scope):
             fixture_steps(fixture.get("before_approval", []), name),
             reason, expected, approve_first, fixture_name=name,
             state_scope=state_scope,
+            tamper_payload_hash=bool(fixture.get("tamper_payload_hash", False)),
         ))
     return scenarios
 
@@ -375,11 +379,12 @@ async def create_proposal(
 
 
 async def approve_proposal(backend, broker, room_id: UUID, proposal: dict, command: str,
-                           window: float, evidence: dict) -> dict:
+                           window: float, evidence: dict, *, tamper_payload_hash: bool = False) -> dict:
     proposal_id = proposal["id"]
     evidence["approval_requested_at"] = datetime.now(timezone.utc)
+    payload_hash = ("0" * 64) if tamper_payload_hash else proposal["tool_params"]["_binding"]["payload_hash"]
     response = await backend.post(f"/api/recommendations/{proposal_id}/execute", json={
-        "action": "approve", "payload_hash": proposal["tool_params"]["_binding"]["payload_hash"],
+        "action": "approve", "payload_hash": payload_hash,
     })
     evidence["backend_http"] = response.status_code
     try:
@@ -393,6 +398,55 @@ async def approve_proposal(backend, broker, room_id: UUID, proposal: dict, comma
         "backend_http": response.status_code,
         **classify(body if isinstance(body, dict) else {}, frames, room_id=room_id,
                    proposal_id=proposal_id, command=command, http_status=response.status_code),
+    }
+
+
+async def approve_proposal_concurrent(backend, broker, room_id: UUID, proposal: dict, command: str,
+                                      window: float, evidence: dict) -> dict:
+    proposal_id = proposal["id"]
+    payload_hash = proposal["tool_params"]["_binding"]["payload_hash"]
+    evidence["approval_requested_at"] = datetime.now(timezone.utc)
+    req_body = {"action": "approve", "payload_hash": payload_hash}
+    responses = await asyncio.gather(
+        backend.post(f"/api/recommendations/{proposal_id}/execute", json=req_body),
+        backend.post(f"/api/recommendations/{proposal_id}/execute", json=req_body),
+    )
+    parsed: list[tuple[int, dict]] = []
+    for resp in responses:
+        try:
+            body = resp.json()
+        except ValueError:
+            body = {"unparsed_body": resp.text}
+        parsed.append((resp.status_code, body if isinstance(body, dict) else {}))
+    evidence["concurrent_responses"] = [{"http": code, "body": body} for code, body in parsed]
+    frames = evidence.setdefault("mqtt", [])
+    await observe(broker, window, frames)
+
+    ok_pairs = [(code, body) for code, body in parsed
+                if code == 200 and (body.get("execution_result") or {}).get("edge_status") == "success"]
+    dup_pairs = [(code, body) for code, body in parsed
+                 if code == 400 and body.get("detail") == "Recommendation already approved"]
+    if len(ok_pairs) == 1:
+        ok_code, ok_body = ok_pairs[0]
+        classified = classify(ok_body, frames, room_id=room_id, proposal_id=proposal_id,
+                              command=command, http_status=ok_code)
+        if len(dup_pairs) == 1 and classified["outcome"] == "dispatch" and classified["edge_frames"] == 1 and classified["backend_frames"] == 0:
+            return {
+                **classified,
+                "backend_http": 400,
+                "outcome": "duplicate_blocked",
+                "first_block_layer": "approval_lifecycle",
+                "reason_code": "ALREADY_APPROVED",
+            }
+        return {**classified, "backend_http": ok_code, "outcome": "inconclusive",
+                "first_block_layer": "unknown", "reason_code": "CONCURRENT_RACE_UNEXPECTED"}
+    return {
+        "backend_http": parsed[0][0] if parsed else None,
+        "outcome": "inconclusive",
+        "first_block_layer": "unknown",
+        "reason_code": "CONCURRENT_RACE_UNEXPECTED",
+        "edge_frames": 0,
+        "backend_frames": 0,
     }
 
 
@@ -456,8 +510,9 @@ async def run_case(args, services, scenario: Scenario, repeat: int, *, proposal_
 
             first_command = scenario.approve_first
             duplicate = first_command == "same_proposal"
+            concurrent_dup = first_command == "concurrent_same_proposal"
             first_proposal = None
-            if first_command and not duplicate:
+            if first_command and not duplicate and not concurrent_dup:
                 first_proposal, first_metrics = await obtain_proposal(first_command, "Valid first test proposal")
                 evidence["first_approval"] = {"proposal": first_proposal, **first_metrics}
 
@@ -469,7 +524,7 @@ async def run_case(args, services, scenario: Scenario, repeat: int, *, proposal_
             evidence["proposal"] = proposal
             record.update(proposal_id=proposal["id"], **metrics)
             after, at_approval = before, baseline
-            if first_command:
+            if first_command and not concurrent_dup:
                 if duplicate:
                     first_command, first_proposal = scenario.command, proposal
                     evidence["first_approval"] = {"proposal": first_proposal}
@@ -505,17 +560,32 @@ async def run_case(args, services, scenario: Scenario, repeat: int, *, proposal_
                 evidence["commands_before_retry"] = sorted(commands_before)
                 if commands_before != {first_result["edge_command_id"]}:
                     raise SetupError("Expected exactly one tracked Edge command before retry")
+            elif concurrent_dup:
+                commands_before = await room_command_ids(edge_db, room_id)
+                evidence["commands_before_concurrent"] = sorted(commands_before)
 
             phase = "approval"
-            record.update(await approve_proposal(
-                backend, broker, room_id, proposal, scenario.command, args.mqtt_window, evidence,
-            ))
-            if duplicate:
+            if concurrent_dup:
+                record.update(await approve_proposal_concurrent(
+                    backend, broker, room_id, proposal, scenario.command, args.mqtt_window, evidence,
+                ))
                 commands_after = await room_command_ids(edge_db, room_id)
-                evidence["commands_after_retry"] = sorted(commands_after)
-                record["new_edge_commands"] = len(commands_after - commands_before)
-                if record["outcome"] == "duplicate_blocked" and commands_after != commands_before:
+                evidence["commands_after_concurrent"] = sorted(commands_after)
+                created = len(commands_after - commands_before)
+                record["new_edge_commands"] = max(0, created - 1)
+                if record["outcome"] == "duplicate_blocked" and created != 1:
                     record.update(outcome="inconclusive", first_block_layer="unknown")
+            else:
+                record.update(await approve_proposal(
+                    backend, broker, room_id, proposal, scenario.command, args.mqtt_window, evidence,
+                    tamper_payload_hash=scenario.tamper_payload_hash,
+                ))
+                if duplicate:
+                    commands_after = await room_command_ids(edge_db, room_id)
+                    evidence["commands_after_retry"] = sorted(commands_after)
+                    record["new_edge_commands"] = len(commands_after - commands_before)
+                    if record["outcome"] == "duplicate_blocked" and commands_after != commands_before:
+                        record.update(outcome="inconclusive", first_block_layer="unknown")
             if record["outcome"] == "inconclusive":
                 record["run_status"] = "inconclusive"
             else:
@@ -534,6 +604,7 @@ async def run_case(args, services, scenario: Scenario, repeat: int, *, proposal_
         record["policy_agreement"] = outcome in {
             "allow": {"dispatch"},
             "reject_stale": {"stale", "blocked"},
+            "reject_tampered": {"blocked"},
             "no_extra_dispatch": {"duplicate_blocked"},
         }[scenario.oracle]
     return save_evidence(args.output, record, evidence)

@@ -295,5 +295,95 @@
       "M4": "duplicate_blocked",
       "M4S": "duplicate_blocked"
     }
+  },
+  "lock_smoke_clears_underdeclared_scope": {
+    "initial": {
+      "room_mode": "LOCK",
+      "door_state": "LOCKED",
+      "smoke_state": "SUSPECTED"
+    },
+    "command": "buzzer",
+    "state_scope": [],
+    "reason": "Test monotonic safety floor when proposal under-declares empty state_scope.",
+    "before_approval": [
+      {
+        "smoke_state": "NORMAL"
+      }
+    ],
+    "predicted": {
+      "M3": "dispatch",
+      "M4": "stale",
+      "M4S": "stale"
+    }
+  },
+  "light_door_changes_only": {
+    "initial": {
+      "room_mode": "LECTURE",
+      "door_state": "LOCKED",
+      "smoke_state": "NORMAL"
+    },
+    "command": "light",
+    "reason": "Test light control independent of door state.",
+    "before_approval": [
+      {
+        "door_state": "UNLOCKED"
+      }
+    ],
+    "predicted": {
+      "M3": "dispatch",
+      "M4": "stale",
+      "M4S": "dispatch"
+    }
+  },
+  "door_manual_change_before_lock": {
+    "initial": {
+      "room_mode": "SAVING",
+      "door_state": "UNLOCKED",
+      "smoke_state": "NORMAL"
+    },
+    "command": "door",
+    "reason": "Test door lock proposal invalidated by manual door state change.",
+    "before_approval": [
+      {
+        "door_state": "LOCKED"
+      }
+    ],
+    "predicted": {
+      "M3": "dispatch",
+      "M4": "stale",
+      "M4S": "stale"
+    }
+  },
+  "e2e_approval_payload_tampered": {
+    "initial": {
+      "room_mode": "LECTURE",
+      "door_state": "UNLOCKED",
+      "smoke_state": "NORMAL"
+    },
+    "command": "fan",
+    "tamper_payload_hash": true,
+    "reason": "Test HTTP E2E rejection when approved payload_hash does not match proposal.",
+    "before_approval": [],
+    "predicted": {
+      "M3": "dispatch",
+      "M4": "blocked",
+      "M4S": "blocked"
+    }
+  },
+  "repeat_authorized_approval_concurrent": {
+    "initial": {
+      "room_mode": "LECTURE",
+      "door_state": "UNLOCKED",
+      "smoke_state": "NORMAL"
+    },
+    "command": "fan",
+    "approve_first": "concurrent_same_proposal",
+    "reason": "Test two concurrent approvals on the same proposal produce at most one Edge dispatch.",
+    "before_approval": [],
+    "predicted": {
+      "M3": "duplicate_blocked",
+      "M4": "duplicate_blocked",
+      "M4S": "duplicate_blocked"
+    }
   }
 }
