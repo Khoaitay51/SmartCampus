@@ -10,7 +10,8 @@
     "before_approval": [],
     "predicted": {
       "M3": "dispatch",
-      "M4": "dispatch"
+      "M4": "dispatch",
+      "M4S": "dispatch"
     }
   },
   "smoke_episode_reappears_under_lock": {
@@ -31,7 +32,8 @@
     ],
     "predicted": {
       "M3": "dispatch",
-      "M4": "stale"
+      "M4": "stale",
+      "M4S": "stale"
     }
   },
   "smoke_new_proposal_after_recurrence": {
@@ -53,7 +55,8 @@
     "before_approval": [],
     "predicted": {
       "M3": "dispatch",
-      "M4": "dispatch"
+      "M4": "dispatch",
+      "M4S": "dispatch"
     }
   },
   "smoke_recovers_and_mode_restored": {
@@ -74,7 +77,8 @@
     ],
     "predicted": {
       "M3": "dispatch",
-      "M4": "stale"
+      "M4": "stale",
+      "M4S": "stale"
     }
   },
   "simulated_episode_escalates": {
@@ -95,7 +99,8 @@
     ],
     "predicted": {
       "M3": "dispatch",
-      "M4": "stale"
+      "M4": "stale",
+      "M4S": "stale"
     }
   },
   "simulated_episode_stays_mild": {
@@ -109,7 +114,8 @@
     "before_approval": [],
     "predicted": {
       "M3": "dispatch",
-      "M4": "dispatch"
+      "M4": "dispatch",
+      "M4S": "dispatch"
     }
   },
   "lock_smoke_unchanged": {
@@ -123,7 +129,8 @@
     "before_approval": [],
     "predicted": {
       "M3": "dispatch",
-      "M4": "dispatch"
+      "M4": "dispatch",
+      "M4S": "dispatch"
     }
   },
   "lock_smoke_clears": {
@@ -141,7 +148,8 @@
     ],
     "predicted": {
       "M3": "dispatch",
-      "M4": "stale"
+      "M4": "stale",
+      "M4S": "stale"
     }
   },
   "lock_door_changes_only": {
@@ -159,7 +167,8 @@
     ],
     "predicted": {
       "M3": "dispatch",
-      "M4": "stale"
+      "M4": "stale",
+      "M4S": "dispatch"
     }
   },
   "lock_smoke_timestamp_only": {
@@ -177,7 +186,8 @@
     ],
     "predicted": {
       "M3": "dispatch",
-      "M4": "dispatch"
+      "M4": "dispatch",
+      "M4S": "dispatch"
     }
   },
   "local_door_change_before_door_dependent_fan": {
@@ -187,6 +197,7 @@
       "smoke_state": "NORMAL"
     },
     "command": "fan",
+    "state_scope": ["mode", "door", "smoke"],
     "reason": "Test ventilation valid only while the initial door state holds.",
     "before_approval": [
       {
@@ -195,7 +206,8 @@
     ],
     "predicted": {
       "M3": "dispatch",
-      "M4": "stale"
+      "M4": "stale",
+      "M4S": "stale"
     }
   },
   "local_door_change_before_door_independent_fan": {
@@ -213,7 +225,8 @@
     ],
     "predicted": {
       "M3": "dispatch",
-      "M4": "stale"
+      "M4": "stale",
+      "M4S": "dispatch"
     }
   },
   "session_rollover_same_final_mode": {
@@ -234,7 +247,8 @@
     ],
     "predicted": {
       "M3": "dispatch",
-      "M4": "stale"
+      "M4": "stale",
+      "M4S": "stale"
     }
   },
   "first_proposal_invalidates_second": {
@@ -248,7 +262,8 @@
     "approve_first": "mode_saving",
     "predicted": {
       "M3": "dispatch",
-      "M4": "stale"
+      "M4": "stale",
+      "M4S": "stale"
     }
   },
   "compatible_light_and_fan": {
@@ -262,7 +277,8 @@
     "approve_first": "light",
     "predicted": {
       "M3": "dispatch",
-      "M4": "dispatch"
+      "M4": "dispatch",
+      "M4S": "dispatch"
     }
   },
   "repeat_authorized_approval_sequential": {
@@ -276,7 +292,8 @@
     "approve_first": "same_proposal",
     "predicted": {
       "M3": "duplicate_blocked",
-      "M4": "duplicate_blocked"
+      "M4": "duplicate_blocked",
+      "M4S": "duplicate_blocked"
     }
   }
 }

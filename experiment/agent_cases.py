@@ -463,7 +463,7 @@ async def run_event(args, services, case, evidence):
             return record | {"outcome": "unexpected_proposal", "policy_agreement": False}
         record["input_to_valid_proposal_ms"] = round((proposal_observed - input_sent) / 1_000_000, 3)
         record["edge_event_to_valid_proposal_ms"] = round((proposal_observed - event_observed) / 1_000_000, 3)
-        hitl = args.profile in {"M3", "M4"}
+        hitl = args.profile in {"M3", "M4", "M4S"}
         if proposal["status"] != ("pending" if hitl else "auto_approved"):
             return record | {"outcome": "unexpected_routing", "policy_agreement": False}
         if hitl:

@@ -58,6 +58,7 @@ services:
       MQTT_PASSWORD: ""
       SAFETY_FSM_ENABLED: "${SAFETY_FSM_ENABLED:-true}"
       SAFETY_TOCTOU_BINDING_ENABLED: ${SAFETY_TOCTOU_BINDING_ENABLED:-true}
+      SAFETY_TOCTOU_BINDING_SCOPE: "${SAFETY_TOCTOU_BINDING_SCOPE:-coarse}"
     ports:
       - "127.0.0.1:28000:8000"
     depends_on:
@@ -91,6 +92,7 @@ services:
       SAFETY_FSM_ENABLED: "${SAFETY_FSM_ENABLED:-true}"
       SAFETY_HITL_ENABLED: "${SAFETY_HITL_ENABLED:-true}"
       SAFETY_TOCTOU_BINDING_ENABLED: ${SAFETY_TOCTOU_BINDING_ENABLED:-true}
+      SAFETY_TOCTOU_BINDING_SCOPE: "${SAFETY_TOCTOU_BINDING_SCOPE:-coarse}"
       BENCHMARK_DISABLE_LTM: "true"
     extra_hosts:
       - "host.docker.internal:host-gateway"

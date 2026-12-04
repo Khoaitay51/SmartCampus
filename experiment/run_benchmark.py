@@ -51,7 +51,7 @@ def validate_manifest(manifest, fixtures):
         if row["implementation"] != "implemented":
             continue
         supported = (
-            (scope in {"approval_flow", "e2e_approval"} and profiles <= {"M3", "M4"})
+            (scope in {"approval_flow", "e2e_approval"} and profiles <= {"M3", "M4", "M4S"})
             or (scope == "agent_eval" and fixture in AGENT_FIXTURES
                 and oracle in {
                     "rubric_correct", "verify_evidence",

@@ -7,7 +7,7 @@ import os
 from collections import defaultdict
 from pathlib import Path
 
-PROFILES = ("M0", "M1", "M2", "M3", "M4")
+PROFILES = ("M0", "M1", "M2", "M3", "M4", "M4S")
 CASE_FIELDS = ("case_id", "scope", "fixture", "implementation", "oracle")
 ENTRY_POINTS = {
     "e2e_approval": "notable_fixture", "approval_flow": "fixed_proposal",

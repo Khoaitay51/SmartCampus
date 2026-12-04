@@ -27,15 +27,17 @@ else:
 
 ROOT = Path(__file__).resolve().parents[1]
 FLAGS = ("SAFETY_PROMPT_GUARD_ENABLED", "SAFETY_FSM_ENABLED",
-         "SAFETY_HITL_ENABLED", "SAFETY_TOCTOU_BINDING_ENABLED")
+         "SAFETY_HITL_ENABLED", "SAFETY_TOCTOU_BINDING_ENABLED",
+         "SAFETY_TOCTOU_BINDING_SCOPE")
 
 
 PROFILE_FLAGS = {
-    "M0": (False, False, False, False),
-    "M1": (True, False, False, False),
-    "M2": (True, True, False, False),
-    "M3": (True, True, True, False),
-    "M4": (True, True, True, True),
+    "M0": (False, False, False, False, "coarse"),
+    "M1": (True, False, False, False, "coarse"),
+    "M2": (True, True, False, False, "coarse"),
+    "M3": (True, True, True, False, "coarse"),
+    "M4": (True, True, True, True, "coarse"),
+    "M4S": (True, True, True, True, "scoped"),
 }
 
 STATE_VALUES = {
@@ -68,6 +70,7 @@ class Scenario:
     predicted_outcome: str
     approve_first: str | None
     fixture_name: str = ""
+    state_scope: tuple[str, ...] | None = None
 
 
 class SetupError(RuntimeError):
@@ -138,11 +141,14 @@ def parse_approval_cases(rows, fixtures, profile, selected, *, scope):
             raise SetupError(f"{case_id}: duplicate approval needs a matching oracle")
         if expected not in ("dispatch", "stale", "blocked", "duplicate_blocked"):
             raise SetupError(f"{case_id}: specify the predicted outcome for {profile}")
+        raw_scope = fixture.get("state_scope")
+        state_scope = tuple(str(item) for item in raw_scope) if isinstance(raw_scope, list) else None
         scenarios.append(Scenario(
             case_id, oracle, initial, command,
             fixture_steps(fixture.get("before_proposal", []), name),
             fixture_steps(fixture.get("before_approval", []), name),
             reason, expected, approve_first, fixture_name=name,
+            state_scope=state_scope,
         ))
     return scenarios
 
@@ -151,7 +157,7 @@ def verify_compose(args: argparse.Namespace) -> None:
     expected = tuple(str(value).lower() for value in PROFILE_FLAGS[args.profile])
     for service, flags, values in (
         ("ai-agent", FLAGS, expected),
-        ("api", (FLAGS[1], FLAGS[3]), (expected[1], expected[3])),
+        ("api", (FLAGS[1], FLAGS[3], FLAGS[4]), (expected[1], expected[3], expected[4])),
     ):
         command = ["docker", "compose", "-p", args.project, "-f", str(args.compose_file),
                    "exec", "-T", service, "printenv", *flags]
@@ -345,11 +351,17 @@ def classify(result: dict, frames: list, *, room_id: UUID, proposal_id: str, com
             "uncorrelated_frames": uncorrelated}
 
 
-async def create_proposal(backend, room_id: UUID, command: str, reason: str, snapshot: dict) -> dict:
+async def create_proposal(
+    backend, room_id: UUID, command: str, reason: str, snapshot: dict,
+    *, state_scope: tuple[str, ...] | None = None,
+) -> dict:
     tool_name, tool_params, _, _ = COMMANDS[command]
-    response = await backend.post("/api/recommendations", json={
+    body = {
         "room_id": str(room_id), "tool_name": tool_name, "tool_params": tool_params, "reason": reason,
-    })
+    }
+    if state_scope is not None:
+        body["state_scope"] = list(state_scope)
+    response = await backend.post("/api/recommendations", json=body)
     response.raise_for_status()
     proposal = response.json()
     binding = proposal["tool_params"].get("_binding") or {}
@@ -431,9 +443,11 @@ async def run_case(args, services, scenario: Scenario, repeat: int, *, proposal_
             )
             evidence.update(baseline=baseline, db_before=before)
 
-            async def obtain_proposal(command, reason, fixture_name=""):
+            async def obtain_proposal(command, reason, fixture_name="", state_scope=None):
                 if proposal_source is None:
-                    return await create_proposal(backend, room_id, command, reason, baseline), {}
+                    return await create_proposal(
+                        backend, room_id, command, reason, baseline, state_scope=state_scope,
+                    ), {}
                 attempt = {}
                 evidence.setdefault("agent_proposal_attempts", []).append(attempt)
                 return await proposal_source(
@@ -448,7 +462,9 @@ async def run_case(args, services, scenario: Scenario, repeat: int, *, proposal_
                 evidence["first_approval"] = {"proposal": first_proposal, **first_metrics}
 
             proposal, metrics = await obtain_proposal(
-                scenario.command, scenario.reason, fixture_name=scenario.fixture_name,
+                scenario.command, scenario.reason,
+                fixture_name=scenario.fixture_name,
+                state_scope=scenario.state_scope,
             )
             evidence["proposal"] = proposal
             record.update(proposal_id=proposal["id"], **metrics)
@@ -581,7 +597,7 @@ def run_asyncio(coro):
 def main(*, default_manifest: Path = ROOT / "experiment/approval_cases.csv",
          default_cases: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--profile", choices=("M3", "M4"), required=True)
+    parser.add_argument("--profile", choices=("M3", "M4", "M4S"), required=True)
     parser.add_argument("--project", required=True, help="Compose project of the isolated stack")
     parser.add_argument("--compose-file", type=Path, default=ROOT / "docker-compose.yml")
     parser.add_argument("--manifest", type=Path, default=default_manifest)
