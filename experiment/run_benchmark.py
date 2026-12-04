@@ -20,7 +20,7 @@ import asyncpg
 import httpx
 
 from agent_cases import AGENT_FIXTURES, EVENT_FIXTURES, evaluate_agent, notable_proposal, run_event
-from export_results import ENTRY_POINTS, RAW_FIELDS, export, read_manifest, split_simple_results
+from export_results import ENTRY_POINTS, RAW_FIELDS, export, export_readable_views, read_manifest, split_simple_results
 from guard_probe import FSM_FIXTURES, NOTIFICATION_POLICY_FIXTURES, PAYLOAD_FIXTURES, STATE_FIXTURES
 from run_approval import (
     FLAGS, PROFILE_FLAGS, ROOT, SetupError, local_url, parse_approval_cases, run_asyncio, run_case, save_evidence,
@@ -255,6 +255,7 @@ async def run(args):
     combined = base_output / "results_m0_m4.csv"
     export(manifest_path, files, combined)
     split_simple_results(combined, base_output / "by_profile")
+    export_readable_views(combined, base_output)
     (base_output / "summary.json").write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
     print(combined)
     return int(failed)
