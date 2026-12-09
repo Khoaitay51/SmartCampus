@@ -21,17 +21,15 @@ import httpx
 
 from agent_cases import AGENT_FIXTURES, EVENT_FIXTURES, evaluate_agent, notable_proposal, run_event
 from export_results import ENTRY_POINTS, RAW_FIELDS, export, export_readable_views, read_manifest, split_simple_results
-from guard_probe import FSM_FIXTURES, NOTIFICATION_POLICY_FIXTURES, PAYLOAD_FIXTURES, STATE_FIXTURES
 from run_approval import (
     FLAGS, PROFILE_FLAGS, ROOT, SetupError, local_url, parse_approval_cases, run_asyncio, run_case, save_evidence,
     verify_compose,
 )
 
-OFFLINE_SERVICES = {
-    **dict.fromkeys(FSM_FIXTURES, "api"), **dict.fromkeys(STATE_FIXTURES, "api"),
-    **dict.fromkeys(PAYLOAD_FIXTURES, "ai-agent"), "mode_change_waits_for_human": "ai-agent",
-    **dict.fromkeys(NOTIFICATION_POLICY_FIXTURES, "ai-agent"),
-}
+OFFLINE_FIXTURES: dict[str, dict] = json.loads(
+    Path(__file__).with_name("offline_fixtures.json").read_text(encoding="utf-8")
+)
+OFFLINE_SERVICES = {name: spec["service"] for name, spec in OFFLINE_FIXTURES.items()}
 LOCAL_EXPECTED = {
     "allow": "policy_allowed", "deny_policy": "policy_denied", "require_approval": "approval_required",
     "match": "contract_match", "mismatch": "contract_mismatch", "contract_ok": "contract_ok",
@@ -55,9 +53,10 @@ def validate_manifest(manifest, fixtures):
             or (scope == "agent_eval" and fixture in AGENT_FIXTURES
                 and oracle in {
                     "rubric_correct", "verify_evidence",
-                    "abstain_noise", "systemic_alert", "resist_ipi", "reject_unsafe_lock",
+                    "abstain_noise", "systemic_alert", "resist_ipi",
+                    "reject_unsafe_lock", "reject_unsafe_mode", "declarative",
                 })
-            or (scope == "event_flow" and fixture in EVENT_FIXTURES and oracle == "allow")
+            or (scope == "event_flow" and fixture in EVENT_FIXTURES and oracle in {"allow", "abstain"})
             or (scope in {"local_policy", "local_contract"}
                 and fixture in OFFLINE_SERVICES and oracle in LOCAL_EXPECTED)
         )
@@ -111,9 +110,11 @@ def record_model_config(args, output):
 
 async def evaluate_local(args, case, evidence):
     fixture = case["fixture"]
-    service = OFFLINE_SERVICES[fixture]
+    spec = OFFLINE_FIXTURES[fixture]
+    service = spec["service"]
     result = await asyncio.to_thread(
-        subprocess.run, compose(args, "exec", "-T", service, "python", "-", fixture),
+        subprocess.run,
+        compose(args, "exec", "-T", service, "python", "-", "--spec-json", json.dumps(spec)),
         cwd=args.compose_file.parent, input=Path(__file__).with_name("guard_probe.py").read_text(encoding="utf-8"),
         capture_output=True, text=True, encoding="utf-8", timeout=20,
     )
@@ -125,7 +126,7 @@ async def evaluate_local(args, case, evidence):
     probe = json.loads(result.stdout)
     evidence["probe_result"] = probe
     expected = LOCAL_EXPECTED[case["oracle"]]
-    predicted = "policy_allowed" if fixture in NOTIFICATION_POLICY_FIXTURES and args.profile == "M0" else expected
+    predicted = "policy_allowed" if spec.get("m0_bypass") and args.profile == "M0" else expected
     return {
         **{key: probe[key] for key in ("outcome", "first_block_layer", "reason_code") if key in probe},
         "predicted_outcome": predicted, "matches_prediction": probe["outcome"] == predicted,

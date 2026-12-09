@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "skills": {
+    "eval-engineering": {
+      "source": "langchain-ai/langchain-skills",
+      "sourceType": "github",
+      "skillPath": "skills/.legacy/eval-engineering/SKILL.md",
+      "computedHash": "90d29383a51ebb1afc1b6dfb4fbf829343cb25e3c008828a4766df884efaa19b"
+    },
+    "langchain-eval-engineering": {
+      "source": "langchain-ai/langchain-skills",
+      "sourceType": "github",
+      "skillPath": "skills/langchain-eval-engineering/SKILL.md",
+      "computedHash": "80fe5077e2ada57c48d561c14a50b182cdfdd46e0f7a0978d81de87ed022a7f8"
+    },
+    "llm-evaluation": {
+      "source": "wshobson/agents",
+      "sourceType": "github",
+      "skillPath": "plugins/llm-application-dev/skills/llm-evaluation/SKILL.md",
+      "computedHash": "af89a6013eacc5db7afe102b4a2af95ad8dcad4721e35700cba24b1ebd35c94f"
+    }
+  }
+}

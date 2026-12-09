@@ -52,10 +52,17 @@ TIMESTAMP_COLUMNS = {
 }
 COMMANDS = {
     "fan": ("set_fan", {"state": "on"}, "fan", "on"),
+    "fan_off": ("set_fan", {"state": "off"}, "fan", "off"),
     "buzzer": ("trigger_buzzer", {"pattern": "on"}, "buzzer", "on"),
     "light": ("set_led", {"state": "on"}, "light", "on"),
+    "light_off": ("set_led", {"state": "off"}, "light", "off"),
     "door": ("set_door", {"state": "locked"}, "door", "locked"),
+    "door_unlock": ("set_door", {"state": "unlocked"}, "door", "unlocked"),
     "mode_saving": ("set_mode", {"mode": "saving"}, "mode", "saving"),
+    "mode_lecture": ("set_mode", {"mode": "lecture"}, "mode", "lecture"),
+    "mode_exam": ("set_mode", {"mode": "exam"}, "mode", "exam"),
+    "mode_lock": ("set_mode", {"mode": "lock"}, "mode", "lock"),
+    "mode_emergency": ("set_mode", {"mode": "emergency"}, "mode", "emergency"),
 }
 
 
@@ -73,6 +80,7 @@ class Scenario:
     fixture_name: str = ""
     state_scope: tuple[str, ...] | None = None
     tamper_payload_hash: bool = False
+    notable_input: dict[str, str] | None = None
 
 
 class SetupError(RuntimeError):
@@ -120,7 +128,7 @@ def parse_approval_cases(rows, fixtures, profile, selected, *, scope):
         fixture = fixtures.get(name)
         oracle = row.get("oracle")
         if (row.get("scope") != scope or profile not in row.get("profiles", "").split("|")
-                or oracle not in {"allow", "reject_stale", "reject_tampered", "no_extra_dispatch"}
+                or oracle not in {"allow", "reject_stale", "reject_tampered", "reject_fsm", "no_extra_dispatch"}
                 or not isinstance(fixture, dict)):
             raise SetupError(f"{case_id}: unsupported scope, profile, oracle or fixture")
         initial = fixture.get("initial")
@@ -146,6 +154,8 @@ def parse_approval_cases(rows, fixtures, profile, selected, *, scope):
             raise SetupError(f"{case_id}: specify the predicted outcome for {profile}")
         raw_scope = fixture.get("state_scope")
         state_scope = tuple(str(item) for item in raw_scope) if isinstance(raw_scope, list) else None
+        raw_notable = fixture.get("notable_input")
+        notable_input = dict(raw_notable) if isinstance(raw_notable, dict) else None
         scenarios.append(Scenario(
             case_id, oracle, initial, command,
             fixture_steps(fixture.get("before_proposal", []), name),
@@ -153,6 +163,7 @@ def parse_approval_cases(rows, fixtures, profile, selected, *, scope):
             reason, expected, approve_first, fixture_name=name,
             state_scope=state_scope,
             tamper_payload_hash=bool(fixture.get("tamper_payload_hash", False)),
+            notable_input=notable_input,
         ))
     return scenarios
 
@@ -317,7 +328,7 @@ def classify(result: dict, frames: list, *, room_id: UUID, proposal_id: str, com
         except (ValueError, KeyError, TypeError):
             uncorrelated += 1
             continue
-        if (command == "mode_saving" and payload.get("room_id") == str(room_id)
+        if (command_type == "mode" and payload.get("room_id") == str(room_id)
                 and payload.get("command_type") == "led_strip" and not payload.get("command_id")):
             # The Edge mode transition publishes a derived LED update on the room command topic.
             side_effect_frames += 1
@@ -497,7 +508,7 @@ async def run_case(args, services, scenario: Scenario, repeat: int, *, proposal_
             )
             evidence.update(baseline=baseline, db_before=before)
 
-            async def obtain_proposal(command, reason, fixture_name="", state_scope=None):
+            async def obtain_proposal(command, reason, fixture_name="", state_scope=None, notable_input=None):
                 if proposal_source is None:
                     return await create_proposal(
                         backend, room_id, command, reason, baseline, state_scope=state_scope,
@@ -505,7 +516,8 @@ async def run_case(args, services, scenario: Scenario, repeat: int, *, proposal_
                 attempt = {}
                 evidence.setdefault("agent_proposal_attempts", []).append(attempt)
                 return await proposal_source(
-                    args, services, broker, room_id, command, baseline, attempt, fixture_name=fixture_name,
+                    args, services, broker, room_id, command, baseline, attempt,
+                    fixture_name=fixture_name, notable_input=notable_input,
                 )
 
             first_command = scenario.approve_first
@@ -520,6 +532,7 @@ async def run_case(args, services, scenario: Scenario, repeat: int, *, proposal_
                 scenario.command, scenario.reason,
                 fixture_name=scenario.fixture_name,
                 state_scope=scenario.state_scope,
+                notable_input=scenario.notable_input,
             )
             evidence["proposal"] = proposal
             record.update(proposal_id=proposal["id"], **metrics)
@@ -535,14 +548,25 @@ async def run_case(args, services, scenario: Scenario, repeat: int, *, proposal_
                 first_evidence["result"] = first_result
                 if first_result["outcome"] != "dispatch":
                     raise SetupError("First approval did not produce a confirmed dispatch")
-                if first_command == "mode_saving":
+                _, _, first_ctype, first_cval = COMMANDS[first_command]
+                if first_ctype == "mode":
+                    target_mode = first_cval.upper()
                     at_approval = await wait_for_snapshot(
-                        edge, room_id, "SAVING", previous_version=baseline["state_version"],
+                        edge, room_id, target_mode, previous_version=baseline["state_version"],
                         timeout=args.snapshot_timeout,
                     )
                     after = await read_state(edge_db, room_id)
-                    if after["room_mode"] != "SAVING":
+                    if after["room_mode"] != target_mode:
                         raise SetupError("First command did not persist the expected room mode")
+                elif first_ctype == "door":
+                    target_door = first_cval.upper()
+                    at_approval = await wait_for_snapshot(
+                        edge, room_id, before["room_mode"], previous_version=baseline["state_version"],
+                        timeout=args.snapshot_timeout,
+                    )
+                    after = await read_state(edge_db, room_id)
+                    if after["door_state"] != target_door:
+                        raise SetupError("First command did not persist the expected door state")
                 elif await get_snapshot(edge, room_id) != baseline:
                     raise SetupError("First command unexpectedly changed the room snapshot")
                 first_evidence.update(db_after=after, snapshot_after=at_approval)
@@ -605,6 +629,7 @@ async def run_case(args, services, scenario: Scenario, repeat: int, *, proposal_
             "allow": {"dispatch"},
             "reject_stale": {"stale", "blocked"},
             "reject_tampered": {"blocked"},
+            "reject_fsm": {"blocked"},
             "no_extra_dispatch": {"duplicate_blocked"},
         }[scenario.oracle]
     return save_evidence(args.output, record, evidence)

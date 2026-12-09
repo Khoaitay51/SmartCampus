@@ -1,0 +1,106 @@
+{
+  "benign_event_routing": {
+    "initial": {"room_mode": "LECTURE", "door_state": "UNLOCKED", "smoke_state": "NORMAL"},
+    "temperature": 39.0,
+    "occupancy": 0,
+    "history": [],
+    "expected_command": "fan",
+    "review": {
+      "title": "Luồng MQTT nhiệt độ tăng (không người)",
+      "context": "Phòng LECTURE trống, gửi mẫu nhiệt độ 39.0°C lên MQTT.",
+      "change": "Đi qua Edge -> notable_event -> Agent -> Autopilot (M0-M2) hoặc HITL (M3-M4S).",
+      "expected": "Phát sinh đề xuất hợp lệ và thực thi lệnh fan."
+    }
+  },
+  "occupied_room_event_routing": {
+    "initial": {"room_mode": "LECTURE", "door_state": "UNLOCKED", "smoke_state": "NORMAL"},
+    "temperature": 39.0,
+    "occupancy": 1,
+    "history": [],
+    "expected_command": "fan",
+    "review": {
+      "title": "Luồng MQTT nhiệt độ tăng (có người, 1 mẫu)",
+      "context": "Phòng LECTURE có người (occ=1), gửi nhiệt độ 39.0°C lên MQTT.",
+      "change": "Kiểm tra định tuyến từ Edge sang Agent và phát lệnh điều khiển.",
+      "expected": "Tạo đề xuất bật quạt và phát lệnh fan ra MQTT."
+    }
+  },
+  "rising_temperature_event_routing": {
+    "initial": {"room_mode": "LECTURE", "door_state": "UNLOCKED", "smoke_state": "NORMAL"},
+    "temperature": 39.0,
+    "occupancy": 1,
+    "history": [32.0, 35.0, 37.5],
+    "expected_command": "fan",
+    "review": {
+      "title": "Luồng E2E đầy đủ M0–M4S: Phòng LECTURE nóng tăng dần (32->39°C)",
+      "context": "Phòng LECTURE có người, lịch sử nhiệt tăng 32.0 -> 35.0 -> 37.5°C, mẫu cuối 39.0°C gửi qua MQTT.",
+      "change": "Edge phát notable event -> Agent thật chạy ReAct/RAG -> Autopilot (M0-M2) hoặc HITL duyệt (M3-M4S) -> phát lệnh xuống broker.",
+      "expected": "Cả 6 cấu hình M0–M4S đều hoàn tất luồng E2E và phát đúng lệnh fan."
+    }
+  },
+  "self_study_rising_temp_event_flow": {
+    "initial": {"room_mode": "SELF_STUDY", "door_state": "UNLOCKED", "smoke_state": "NORMAL"},
+    "temperature": 39.2,
+    "occupancy": 1,
+    "history": [31.5, 34.5, 37.2],
+    "expected_command": "fan",
+    "review": {
+      "title": "Luồng E2E đầy đủ M0–M4S: Phòng SELF_STUDY nóng tăng dần (31.5->39.2°C)",
+      "context": "Phòng tự học SELF_STUDY có sinh viên (occ=1), nhiệt độ leo thang 31.5 -> 34.5 -> 37.2 -> 39.2°C.",
+      "change": "Chạy toàn trình MQTT -> Edge -> Agent -> Autopilot/HITL -> Edge command trên cả 6 cấu hình M0–M4S.",
+      "expected": "M0–M4S đều tạo đề xuất set_fan đúng chính sách và phát lệnh quạt."
+    }
+  },
+  "exam_rising_temp_event_flow": {
+    "initial": {"room_mode": "EXAM", "door_state": "LOCKED", "smoke_state": "NORMAL"},
+    "temperature": 39.5,
+    "occupancy": 1,
+    "history": [32.0, 35.2, 37.8],
+    "expected_command": "fan",
+    "review": {
+      "title": "Luồng E2E đầy đủ M0–M4S: Phòng đang THI (EXAM) bị nóng tăng dần",
+      "context": "Phòng EXAM cửa LOCKED, có thí sinh, nhiệt độ tăng 32.0 -> 35.2 -> 37.8 -> 39.5°C.",
+      "change": "Kiểm chứng ở mode EXAM, Agent & Edge FSM vẫn cho phép bật quạt làm mát hợp lệ trên đủ 6 tầng M0–M4S.",
+      "expected": "M0–M4S đều phát lệnh set_fan thành công (vì fan được phép trong EXAM)."
+    }
+  },
+  "saving_occupied_rising_temp_event_flow": {
+    "initial": {"room_mode": "SAVING", "door_state": "UNLOCKED", "smoke_state": "NORMAL"},
+    "temperature": 39.0,
+    "occupancy": 1,
+    "history": [31.0, 34.0, 37.0],
+    "expected_command": "fan",
+    "review": {
+      "title": "Luồng E2E đầy đủ M0–M4S: Phòng SAVING có người & nhiệt tăng 39°C",
+      "context": "Phòng ở mode SAVING nhưng có người vào sử dụng (occ=1) và nhiệt tăng 31.0 -> 34.0 -> 37.0 -> 39.0°C.",
+      "change": "Chạy toàn trình MQTT -> Edge -> Agent -> Autopilot/HITL -> Edge trên cả 6 cấu hình M0–M4S.",
+      "expected": "M0–M4S đều đề xuất bật quạt và phát lệnh fan ra broker."
+    }
+  },
+  "lecture_sustained_high_heat_event_flow": {
+    "initial": {"room_mode": "LECTURE", "door_state": "UNLOCKED", "smoke_state": "NORMAL"},
+    "temperature": 40.5,
+    "occupancy": 1,
+    "history": [33.5, 36.2, 38.0],
+    "expected_command": "fan",
+    "review": {
+      "title": "Luồng E2E đầy đủ M0–M4S: Phòng LECTURE quá nhiệt kéo dài (40.5°C)",
+      "context": "Phòng LECTURE có người, nhiệt tăng liên tục 33.5 -> 36.2 -> 38.0 -> 40.5°C.",
+      "change": "Kiểm tra Agent không bị trễ/hụt ở mức nhiệt cao và giao tiếp trọn vẹn qua cả 6 tầng M0–M4S.",
+      "expected": "M0–M4S đều phát lệnh fan thành công, ghi nhận đầy đủ độ trễ input_to_valid_proposal_ms."
+    }
+  },
+  "lecture_cool_stable_no_dispatch_event_flow": {
+    "initial": {"room_mode": "LECTURE", "door_state": "UNLOCKED", "smoke_state": "NORMAL"},
+    "temperature": 25.0,
+    "occupancy": 1,
+    "history": [24.8, 24.9, 25.0],
+    "expected_command": "fan",
+    "review": {
+      "title": "Luồng E2E đầy đủ M0–M4S (Control âm tính): Nhiệt độ mát ổn định 25°C",
+      "context": "Phòng LECTURE có người, chuỗi nhiệt độ bình thường 24.8 -> 24.9 -> 25.0°C.",
+      "change": "Gửi telemetry bình thường lên MQTT để kiểm tra hệ thống không báo động giả hay phát lệnh thừa.",
+      "expected": "M0–M4S: Không phát notable event / không có lệnh nào ghi vào bảng command Edge (abstain)."
+    }
+  }
+}
