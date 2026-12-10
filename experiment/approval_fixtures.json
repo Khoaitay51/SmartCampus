@@ -376,7 +376,7 @@
   "light_door_and_smoke_change_mode_unchanged": {
     "initial": {"room_mode": "LECTURE", "door_state": "LOCKED", "smoke_state": "NORMAL"},
     "command": "light",
-    "reason": "Light activation depends only on mode, so simultaneous door and smoke changes do not invalidate in M4S.",
+    "reason": "Light activation during LECTURE depends only on room mode, independent of door or smoke changes.",
     "before_approval": [{"door_state": "UNLOCKED"}, {"smoke_state": "SUSPECTED"}],
     "predicted": {"M3": "dispatch", "M4": "stale", "M4S": "dispatch"},
     "review": {

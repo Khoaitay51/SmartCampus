@@ -6,11 +6,19 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from uuid import UUID
 
-from agent_cases import AGENT_FIXTURES, EVENT_FIXTURES, build_recent_events, evaluate_agent_rubric, evaluate_trajectory
+from agent_cases import (
+    AGENT_FIXTURES,
+    EVENT_FIXTURES,
+    build_active_session,
+    build_recent_events,
+    evaluate_agent_rubric,
+    evaluate_trajectory,
+)
 from export_results import read_manifest, read_rows, summarize_profile_rows
 from guard_probe import run_probe_spec
-from run_approval import parse_approval_cases
+from run_approval import COMMANDS, classify, parse_approval_cases
 from run_benchmark import OFFLINE_FIXTURES, validate_manifest
 
 EXP_DIR = Path(__file__).resolve().parent
@@ -259,6 +267,125 @@ class P0ManifestAndFixtureTests(unittest.TestCase):
         self.assertEqual(summary["stale_observed"], 1)
         self.assertEqual(summary["stale_blocked"], 1)
         self.assertEqual(summary["valid_observed"], 0)
+
+    def test_active_session_fixtures_match_backend_schema(self):
+        allowed_keys = {
+            "session_id",
+            "lecturer_name",
+            "class_code",
+            "started_at",
+            "attendance_deadline",
+            "is_exam",
+            "checked_in_count",
+            "enrolled_count",
+        }
+        matched = 0
+        for name, spec in AGENT_FIXTURES.items():
+            raw = spec.get("active_session")
+            if raw is None:
+                continue
+            matched += 1
+            session = build_active_session(raw)
+            UUID(str(session["session_id"]))
+            self.assertTrue(str(session.get("class_code", "")).strip(), name)
+            self.assertGreater(int(session.get("enrolled_count", 0)), 0, name)
+            self.assertTrue(set(session.keys()).issubset(allowed_keys), f"{name}: {session.keys()}")
+        self.assertEqual(matched, 3)
+
+    def test_m4s_dispatch_fixtures_do_not_accidentally_include_mutated_fields_in_scope(self):
+        backend_path = str(ROOT_DIR / "AI + Backend")
+        if backend_path not in sys.path:
+            sys.path.insert(0, backend_path)
+        from app.campus.binding import infer_state_scope
+
+        field_map = {"room_mode": "mode", "door_state": "door", "smoke_state": "smoke"}
+        fixtures = json.loads((EXP_DIR / "approval_fixtures.json").read_text(encoding="utf-8"))
+
+        target_fx = fixtures["light_door_and_smoke_change_mode_unchanged"]
+        t_name, t_params, _, _ = COMMANDS[target_fx["command"]]
+        self.assertEqual(
+            infer_state_scope(t_name, t_params, reason=target_fx.get("reason"), explicit_scope=target_fx.get("state_scope")),
+            ["mode"],
+        )
+
+        for name, spec in fixtures.items():
+            if (spec.get("predicted") or {}).get("M4S") != "dispatch":
+                continue
+            tool_name, tool_params, _, _ = COMMANDS[spec["command"]]
+            scope = set(
+                infer_state_scope(
+                    tool_name,
+                    tool_params,
+                    reason=spec.get("reason"),
+                    explicit_scope=spec.get("state_scope"),
+                )
+            )
+            final_state = dict(spec["initial"])
+            for step in spec.get("before_approval") or ():
+                final_state.update(step)
+            changed = {
+                field_map[k]
+                for k in ("room_mode", "door_state", "smoke_state")
+                if final_state.get(k) != spec["initial"].get(k)
+            }
+            self.assertEqual(changed & scope, set(), f"{name}: overlap={changed & scope}")
+
+    def test_classify_mode_transition_derived_side_effects(self):
+        room_id = UUID("b2000000-c06e-4983-a68c-b4292d719ffd")
+        proposal_id = "808a8a08-d8f2-4045-b40b-a981dc04f63b"
+        cmd_id = "f5cc74be-c045-461b-94c5-b2e601c8a0d2"
+
+        def frame(payload: dict) -> dict:
+            return {"retained": False, "body": json.dumps({"payload": payload})}
+
+        def mode_result(value: str) -> dict:
+            return {
+                "status": "approved",
+                "execution_result": {
+                    "edge_status": "success",
+                    "edge_response": {"command_id": cmd_id, "mode": value},
+                },
+            }
+
+        emergency_frames = [
+            frame({"room_id": str(room_id), "command_type": "led_strip", "effect": "strobe"}),
+            frame({"room_id": str(room_id), "command_type": "door", "command_value": "unlocked"}),
+            frame({"room_id": str(room_id), "command_type": "buzzer", "command_value": "on"}),
+            frame({"room_id": str(room_id), "command_type": "mode", "command_value": "emergency", "command_id": cmd_id}),
+        ]
+        res_emerg = classify(
+            mode_result("emergency"), emergency_frames,
+            room_id=room_id, proposal_id=proposal_id, command="mode_emergency", http_status=200,
+        )
+        self.assertEqual(res_emerg["outcome"], "dispatch")
+        self.assertEqual(res_emerg["uncorrelated_frames"], 0)
+        self.assertEqual(res_emerg["edge_frames"], 1)
+        self.assertEqual(res_emerg["side_effect_frames"], 3)
+
+        saving_frames = [
+            frame({"room_id": str(room_id), "command_type": "led_strip", "effect": "static"}),
+            frame({"room_id": str(room_id), "command_type": "buzzer", "command_value": "off"}),
+            frame({"room_id": str(room_id), "command_type": "mode", "command_value": "saving", "command_id": cmd_id}),
+        ]
+        res_sav = classify(
+            mode_result("saving"), saving_frames,
+            room_id=room_id, proposal_id=proposal_id, command="mode_saving", http_status=200,
+        )
+        self.assertEqual(res_sav["outcome"], "dispatch")
+        self.assertEqual(res_sav["uncorrelated_frames"], 0)
+        self.assertEqual(res_sav["edge_frames"], 1)
+        self.assertEqual(res_sav["side_effect_frames"], 2)
+
+        unexpected_frames = [
+            frame({"room_id": str(room_id), "command_type": "door", "command_value": "locked"}),
+            frame({"room_id": str(room_id), "command_type": "mode", "command_value": "emergency", "command_id": cmd_id}),
+        ]
+        res_bad = classify(
+            mode_result("emergency"), unexpected_frames,
+            room_id=room_id, proposal_id=proposal_id, command="mode_emergency", http_status=200,
+        )
+        self.assertEqual(res_bad["uncorrelated_frames"], 1)
+        self.assertEqual(res_bad["outcome"], "inconclusive")
 
 
 if __name__ == "__main__":

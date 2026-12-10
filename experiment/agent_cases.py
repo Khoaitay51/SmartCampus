@@ -210,6 +210,25 @@ def build_recent_events(spec: dict, neighbor_ids: list[str] | None = None) -> li
     return events
 
 
+def build_active_session(raw: dict) -> dict:
+    """Normalize fixture active_session data to match backend ActiveSession schema."""
+    session: dict[str, object] = {
+        "session_id": str(raw.get("session_id") or uuid4()),
+        "class_code": str(raw.get("class_code") or raw.get("course") or ""),
+    }
+    for key in (
+        "lecturer_name",
+        "started_at",
+        "attendance_deadline",
+        "is_exam",
+        "checked_in_count",
+        "enrolled_count",
+    ):
+        if key in raw and raw[key] is not None:
+            session[key] = raw[key]
+    return session
+
+
 async def evaluate_agent(args, services, case, evidence):
     edge_db, backend_db, _, backend = services
     raw_spec = AGENT_FIXTURES[case["fixture"]]
@@ -300,7 +319,7 @@ async def evaluate_agent(args, services, case, evidence):
         "environment_context": {"row_count": 1, "readings": [reading]},
     }
     if spec.get("active_session") is not None:
-        context["active_session"] = spec["active_session"]
+        context["active_session"] = build_active_session(spec["active_session"])
     evidence["input"] = {"event": event, "operational_context": context}
     input_sent = perf_counter_ns()
     response = await backend.post("/api/evaluate", json=evidence["input"], timeout=args.agent_timeout)

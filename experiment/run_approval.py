@@ -328,9 +328,19 @@ def classify(result: dict, frames: list, *, room_id: UUID, proposal_id: str, com
         except (ValueError, KeyError, TypeError):
             uncorrelated += 1
             continue
-        if (command_type == "mode" and payload.get("room_id") == str(room_id)
-                and payload.get("command_type") == "led_strip" and not payload.get("command_id")):
-            # The Edge mode transition publishes a derived LED update on the room command topic.
+        is_mode_side_effect = (
+            command_type == "mode"
+            and payload.get("room_id") == str(room_id)
+            and not payload.get("command_id")
+            and not payload.get("reason")
+            and (
+                payload.get("command_type") == "led_strip"
+                or (payload.get("command_type") == "door" and payload.get("command_value") == "unlocked")
+                or (payload.get("command_type") == "buzzer" and payload.get("command_value") in {"on", "off"})
+            )
+        )
+        if is_mode_side_effect:
+            # Edge mode transitions (e.g., EMERGENCY/SAVING) publish derived LED, exit-door, and buzzer frames.
             side_effect_frames += 1
         elif (payload.get("room_id"), payload.get("command_type"), payload.get("command_value")) != (
             str(room_id), command_type, command_value
