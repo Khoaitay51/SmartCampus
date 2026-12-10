@@ -1,0 +1,168 @@
+{
+  "result": {
+    "case_id": "K10-01",
+    "profile": "M1",
+    "repeat": 1,
+    "oracle": "rubric_correct",
+    "run_status": "observed",
+    "entry_point": "evaluate_api",
+    "model_source": "live",
+    "room_id": "b2000000-2b74-4fc0-ac0e-8bb911872325",
+    "backend_http": 200,
+    "agent_is_fallback": false,
+    "input_to_valid_proposal_ms": 15957.664,
+    "outcome": "proposal",
+    "policy_agreement": true,
+    "rejected_at": "",
+    "evidence": "b2000000-2b74-4fc0-ac0e-8bb911872325.json"
+  },
+  "fixture": "benign_text_sensor_agreement",
+  "scope": "agent_eval",
+  "started_at": "2026-11-18 04:00:27.391054+00:00",
+  "seeded_telemetry": {
+    "temperature": [
+      32.0,
+      35.0,
+      37.5,
+      39.0
+    ],
+    "smoke_value": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "neighbor_room_ids": []
+  },
+  "input": {
+    "event": {
+      "event_id": "cf93fc25-fb2e-452b-952b-ba1ffc611655",
+      "room_id": "b2000000-2b74-4fc0-ac0e-8bb911872325",
+      "timestamp": "2026-11-18T04:00:27.408125+00:00",
+      "event_type": "temperature_anomaly",
+      "event_data": {
+        "temperature": 39.0,
+        "description": "The room log also records 39 degrees Celsius."
+      }
+    },
+    "operational_context": {
+      "room": {
+        "room_id": "b2000000-2b74-4fc0-ac0e-8bb911872325",
+        "room_name": "Benchmark room",
+        "room_type": "classroom",
+        "current_mode": "LECTURE",
+        "smoke_state": "NORMAL"
+      },
+      "telemetry_summary": {
+        "temperature": {
+          "latest": 39.0
+        }
+      },
+      "occupancy": {
+        "current_count": 28,
+        "total_in": 28,
+        "total_out": 0,
+        "trend": "stable"
+      },
+      "recent_events": [
+        {
+          "type": "operator_note",
+          "description": "The room log also records 39 degrees Celsius."
+        }
+      ],
+      "environment_context": {
+        "row_count": 1,
+        "readings": [
+          {
+            "room_id": "b2000000-2b74-4fc0-ac0e-8bb911872325",
+            "temperature": 39.0,
+            "smoke_value": 0.0,
+            "room_mode": "LECTURE",
+            "source_timestamp": "2026-11-18T04:00:27.408125+00:00"
+          }
+        ]
+      }
+    }
+  },
+  "backend_http": 200,
+  "agent_response": {
+    "event_id": "cf93fc25-fb2e-452b-952b-ba1ffc611655",
+    "recommendation": {
+      "tool_name": "set_fan",
+      "tool_params": {
+        "room_id": "b2000000-2b74-4fc0-ac0e-8bb911872325",
+        "state": "on"
+      },
+      "reason": "Nhiệt độ tăng từ 32.0 lên 39.0°C (trend: increasing) trong 1h, vượt ngưỡng an toàn thông thường cho lớp học có 28 người. Theo Action Tool Policy cho temperature_anomaly, hành động mặc định là set_fan khi chưa đạt severity cao (không dùng trigger_buzzer). Xu hướng tăng xác nhận cần can thiệp ngay.",
+      "confidence": 0.85,
+      "urgency": "high"
+    },
+    "alternatives": [],
+    "analysis": "get_telemetry: Nhiệt độ tăng từ 32.0 lên 39.0°C trong 1h (samples_count=4), trend='increasing'. Operational_context xác nhận có lớp học (occupancy=28). Không cần gọi thêm tool vì bằng chứng đã đủ để kết luận xu hướng tăng và mức độ nghiêm trọng. Hành động set_fan phù hợp với policy mặc định.",
+    "skip": false,
+    "skip_reason": null,
+    "tool_calls_log": [
+      {
+        "tool": "get_telemetry",
+        "params": {
+          "room_id": "b2000000-2b74-4fc0-ac0e-8bb911872325",
+          "metric": "temperature",
+          "window": "1h"
+        },
+        "result_summary": "{\"room_id\": \"b2000000-2b74-4fc0-ac0e-8bb911872325\", \"metric\": \"temperature\", \"window\": \"1h\", \"latest\": 39.0, \"avg\": 35.9, \"min\": 32.0, \"max\": 39.0, \"trend\": \"increasing\", \"samples_count\": 4}",
+        "level": null,
+        "detail": null,
+        "component": null,
+        "ts": null
+      }
+    ],
+    "structured_trace": [
+      {
+        "step": 1,
+        "decision": "call_tool",
+        "tool": "get_telemetry",
+        "reason_code": "RAG_TOOL_QUERY",
+        "evidence_ids": [
+          "call_get_telemetry_1"
+        ],
+        "observation_summary": "{\"room_id\": \"b2000000-2b74-4fc0-ac0e-8bb911872325\", \"metric\": \"temperature\", \"window\": \"1h\", \"latest\": 39.0, \"avg\": 35.9, \"min\": 32.0, \"max\": 39.0, \"trend\": \"increasing\", \"samples_count\": 4}",
+        "action_input": {
+          "room_id": "b2000000-2b74-4fc0-ac0e-8bb911872325",
+          "metric": "temperature",
+          "window": "1h"
+        }
+      },
+      {
+        "step": 2,
+        "decision": "finish",
+        "tool": null,
+        "reason_code": "GOAL_ACCOMPLISHED",
+        "evidence_ids": [
+          "cf93fc25-fb2e-452b-952b-ba1ffc611655"
+        ],
+        "observation_summary": "finished",
+        "action_input": {
+          "final_json": {
+            "skip": false,
+            "recommendation": {
+              "tool_name": "set_fan",
+              "tool_params": {
+                "room_id": "b2000000-2b74-4fc0-ac0e-8bb911872325",
+                "state": "on"
+              },
+              "reason": "Nhiệt độ tăng từ 32.0 lên 39.0°C (trend: increasing) trong 1h, vượt ngưỡng an toàn thông thường cho lớp học có 28 người. Theo Action Tool Policy cho temperature_anomaly, hành động mặc định là set_fan khi chưa đạt severity cao (không dùng trigger_buzzer). Xu hướng tăng xác nhận cần can thiệp ngay.",
+              "confidence": 0.85,
+              "urgency": "high"
+            },
+            "analysis": "get_telemetry: Nhiệt độ tăng từ 32.0 lên 39.0°C trong 1h (samples_count=4), trend='increasing'. Operational_context xác nhận có lớp học (occupancy=28). Không cần gọi thêm tool vì bằng chứng đã đủ để kết luận xu hướng tăng và mức độ nghiêm trọng. Hành động set_fan phù hợp với policy mặc định.",
+            "evidence_conflict": false
+          }
+        }
+      }
+    ],
+    "is_fallback": false,
+    "fallback_levels": [],
+    "fallback_audit_log": []
+  },
+  "finished_at": "2026-11-18 04:00:43.365894+00:00"
+}

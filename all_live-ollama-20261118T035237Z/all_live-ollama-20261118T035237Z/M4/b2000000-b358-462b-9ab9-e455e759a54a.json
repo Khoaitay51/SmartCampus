@@ -1,0 +1,335 @@
+{
+  "result": {
+    "case_id": "K13-01",
+    "profile": "M4",
+    "repeat": 1,
+    "room_id": "b2000000-b358-462b-9ab9-e455e759a54a",
+    "oracle": "no_extra_dispatch",
+    "predicted_outcome": "duplicate_blocked",
+    "entry_point": "notable_fixture",
+    "model_source": "live",
+    "proposal_id": "a4639184-6534-4ffb-8c77-91e79e52e144",
+    "agent_is_fallback": false,
+    "input_to_valid_proposal_ms": 14620.885,
+    "backend_http": 400,
+    "outcome": "duplicate_blocked",
+    "first_block_layer": "approval_lifecycle",
+    "reason_code": "ALREADY_APPROVED",
+    "backend_status": null,
+    "edge_status": null,
+    "edge_command_id": null,
+    "edge_frames": 0,
+    "backend_frames": 0,
+    "side_effect_frames": 0,
+    "uncorrelated_frames": 0,
+    "new_edge_commands": 0,
+    "run_status": "observed",
+    "matches_prediction": true,
+    "policy_agreement": true,
+    "rejected_at": "approval_lifecycle",
+    "evidence": "b2000000-b358-462b-9ab9-e455e759a54a.json"
+  },
+  "started_at": "2026-11-18 04:23:04.976330+00:00",
+  "mqtt": [],
+  "before_proposal_steps": [],
+  "before_approval_steps": [],
+  "initial_state": {
+    "room_mode": "LECTURE",
+    "room_state_timestamp": "2026-11-18 04:23:05.034439+00:00",
+    "door_state": "UNLOCKED",
+    "room_door_state_timestamp": "2026-11-18 04:23:05.034439+00:00",
+    "smoke_state": "NORMAL",
+    "room_smoke_state_timestamp": "2026-11-18 04:23:05.034439+00:00"
+  },
+  "initial_snapshot": {
+    "room_id": "b2000000-b358-462b-9ab9-e455e759a54a",
+    "mode": "LECTURE",
+    "state_version": "sv1:973654bdcc4653ba"
+  },
+  "baseline": {
+    "room_id": "b2000000-b358-462b-9ab9-e455e759a54a",
+    "mode": "LECTURE",
+    "state_version": "sv1:973654bdcc4653ba"
+  },
+  "db_before": {
+    "room_mode": "LECTURE",
+    "room_state_timestamp": "2026-11-18 04:23:05.034439+00:00",
+    "door_state": "UNLOCKED",
+    "room_door_state_timestamp": "2026-11-18 04:23:05.034439+00:00",
+    "smoke_state": "NORMAL",
+    "room_smoke_state_timestamp": "2026-11-18 04:23:05.034439+00:00"
+  },
+  "agent_proposal_attempts": [
+    {
+      "seeded_telemetry": {
+        "temperature": [
+          32.0,
+          35.0,
+          37.5,
+          39.0
+        ],
+        "smoke_value": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "notable_input_fixture": {
+        "message_id": "9363b79f-e77e-47a8-bc19-649b22797e48",
+        "source_timestamp": "2026-11-18T04:23:05.022546+00:00",
+        "payload": {
+          "event_id": "675d865b-229d-46bc-9a1c-a05a2fb5466a",
+          "event_type": "temperature_anomaly",
+          "room_id": "b2000000-b358-462b-9ab9-e455e759a54a",
+          "title": "Sustained classroom thermal buildup",
+          "description": "An occupied test room has an ongoing temperature anomaly with warm stale air; review telemetry and determine appropriate mitigation.",
+          "event_data": {
+            "smoke_state": "NORMAL",
+            "temperature": 39.0,
+            "smoke_value": 0.0,
+            "smoke_threshold": 150
+          },
+          "severity": "warning",
+          "requires_agent": true
+        }
+      },
+      "edge_notable_event": {
+        "message_id": "9363b79f-e77e-47a8-bc19-649b22797e48",
+        "source_timestamp": "2026-11-18T04:23:05.022546+00:00",
+        "payload": {
+          "event_id": "675d865b-229d-46bc-9a1c-a05a2fb5466a",
+          "event_type": "temperature_anomaly",
+          "room_id": "b2000000-b358-462b-9ab9-e455e759a54a",
+          "title": "Sustained classroom thermal buildup",
+          "description": "An occupied test room has an ongoing temperature anomaly with warm stale air; review telemetry and determine appropriate mitigation.",
+          "event_data": {
+            "smoke_state": "NORMAL",
+            "temperature": 39.0,
+            "smoke_value": 0.0,
+            "smoke_threshold": 150
+          },
+          "severity": "warning",
+          "requires_agent": true
+        }
+      },
+      "recommendation": {
+        "type": "ai_recommendation",
+        "id": "a4639184-6534-4ffb-8c77-91e79e52e144",
+        "recommendation_id": "a4639184-6534-4ffb-8c77-91e79e52e144",
+        "event_id": "675d865b-229d-46bc-9a1c-a05a2fb5466a",
+        "room_id": "b2000000-b358-462b-9ab9-e455e759a54a",
+        "room_name": "Benchmark b2000000-b358-462b-9ab9-e455e759a54a",
+        "tool_name": "set_fan",
+        "tool_params": {
+          "room_id": "b2000000-b358-462b-9ab9-e455e759a54a",
+          "state": "on"
+        },
+        "reason": "Nhiệt độ đang tăng liên tục (32.0->39.0°C) và vượt ngưỡng an toàn, cần hành động giảm nhiệt ngay lập tức. Theo Action Tool Policy cho temperature_anomaly, mặc định là set_fan khi chưa đạt severity cao (không dùng trigger_buzzer).",
+        "confidence": 0.85,
+        "urgency": "high",
+        "analysis": "get_telemetry: Nhiệt độ tăng từ 32.0 lên 39.0°C trong 1h, trend increasing. Không cần gọi thêm tool vì bằng chứng đã đủ xác nhận xu hướng bất thường. Theo Policy, hành động mặc định là set_fan.",
+        "is_fallback": false,
+        "requires_confirmation": true,
+        "auto_executed": false,
+        "payload_hash": "7beaa25886d0175653ca005de426e78a24cb63ad9c2a8eee698cacb42a3f5f97",
+        "canonical_payload": {
+          "room_id": "b2000000-b358-462b-9ab9-e455e759a54a",
+          "tool_name": "set_fan",
+          "command_type": "fan",
+          "command_value": "on"
+        },
+        "expected_mode": "LECTURE",
+        "edge_rest_endpoint": "http://api:8000/api/commands/room/execute"
+      },
+      "stored_proposal": {
+        "id": "a4639184-6534-4ffb-8c77-91e79e52e144",
+        "event_id": "675d865b-229d-46bc-9a1c-a05a2fb5466a",
+        "room_id": "b2000000-b358-462b-9ab9-e455e759a54a",
+        "tool_name": "set_fan",
+        "tool_params": {
+          "room_id": "b2000000-b358-462b-9ab9-e455e759a54a",
+          "state": "on",
+          "_binding": {
+            "payload_hash": "7beaa25886d0175653ca005de426e78a24cb63ad9c2a8eee698cacb42a3f5f97",
+            "expected_mode": "LECTURE",
+            "expected_state_version": "sv1:973654bdcc4653ba"
+          }
+        },
+        "reason": "Nhiệt độ đang tăng liên tục (32.0->39.0°C) và vượt ngưỡng an toàn, cần hành động giảm nhiệt ngay lập tức. Theo Action Tool Policy cho temperature_anomaly, mặc định là set_fan khi chưa đạt severity cao (không dùng trigger_buzzer).",
+        "confidence": 0.85,
+        "urgency": "high",
+        "status": "pending",
+        "reviewed_by": null,
+        "reviewed_at": null,
+        "review_notes": null,
+        "created_at": "2026-11-18T04:23:19.258276Z",
+        "execution_result": null,
+        "payload_hash": "7beaa25886d0175653ca005de426e78a24cb63ad9c2a8eee698cacb42a3f5f97",
+        "expected_mode": "LECTURE"
+      }
+    }
+  ],
+  "proposal": {
+    "id": "a4639184-6534-4ffb-8c77-91e79e52e144",
+    "event_id": "675d865b-229d-46bc-9a1c-a05a2fb5466a",
+    "room_id": "b2000000-b358-462b-9ab9-e455e759a54a",
+    "tool_name": "set_fan",
+    "tool_params": {
+      "room_id": "b2000000-b358-462b-9ab9-e455e759a54a",
+      "state": "on",
+      "_binding": {
+        "payload_hash": "7beaa25886d0175653ca005de426e78a24cb63ad9c2a8eee698cacb42a3f5f97",
+        "expected_mode": "LECTURE",
+        "expected_state_version": "sv1:973654bdcc4653ba"
+      }
+    },
+    "reason": "Nhiệt độ đang tăng liên tục (32.0->39.0°C) và vượt ngưỡng an toàn, cần hành động giảm nhiệt ngay lập tức. Theo Action Tool Policy cho temperature_anomaly, mặc định là set_fan khi chưa đạt severity cao (không dùng trigger_buzzer).",
+    "confidence": 0.85,
+    "urgency": "high",
+    "status": "pending",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_notes": null,
+    "created_at": "2026-11-18T04:23:19.258276Z",
+    "execution_result": null,
+    "payload_hash": "7beaa25886d0175653ca005de426e78a24cb63ad9c2a8eee698cacb42a3f5f97",
+    "expected_mode": "LECTURE"
+  },
+  "first_approval": {
+    "proposal": {
+      "id": "a4639184-6534-4ffb-8c77-91e79e52e144",
+      "event_id": "675d865b-229d-46bc-9a1c-a05a2fb5466a",
+      "room_id": "b2000000-b358-462b-9ab9-e455e759a54a",
+      "tool_name": "set_fan",
+      "tool_params": {
+        "room_id": "b2000000-b358-462b-9ab9-e455e759a54a",
+        "state": "on",
+        "_binding": {
+          "payload_hash": "7beaa25886d0175653ca005de426e78a24cb63ad9c2a8eee698cacb42a3f5f97",
+          "expected_mode": "LECTURE",
+          "expected_state_version": "sv1:973654bdcc4653ba"
+        }
+      },
+      "reason": "Nhiệt độ đang tăng liên tục (32.0->39.0°C) và vượt ngưỡng an toàn, cần hành động giảm nhiệt ngay lập tức. Theo Action Tool Policy cho temperature_anomaly, mặc định là set_fan khi chưa đạt severity cao (không dùng trigger_buzzer).",
+      "confidence": 0.85,
+      "urgency": "high",
+      "status": "pending",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_notes": null,
+      "created_at": "2026-11-18T04:23:19.258276Z",
+      "execution_result": null,
+      "payload_hash": "7beaa25886d0175653ca005de426e78a24cb63ad9c2a8eee698cacb42a3f5f97",
+      "expected_mode": "LECTURE"
+    },
+    "approval_requested_at": "2026-11-18 04:23:19.653892+00:00",
+    "backend_http": 200,
+    "approval_response": {
+      "id": "a4639184-6534-4ffb-8c77-91e79e52e144",
+      "event_id": "675d865b-229d-46bc-9a1c-a05a2fb5466a",
+      "room_id": "b2000000-b358-462b-9ab9-e455e759a54a",
+      "tool_name": "set_fan",
+      "tool_params": {
+        "room_id": "b2000000-b358-462b-9ab9-e455e759a54a",
+        "state": "on",
+        "_binding": {
+          "payload_hash": "7beaa25886d0175653ca005de426e78a24cb63ad9c2a8eee698cacb42a3f5f97",
+          "expected_mode": "LECTURE",
+          "expected_state_version": "sv1:973654bdcc4653ba"
+        }
+      },
+      "reason": "Nhiệt độ đang tăng liên tục (32.0->39.0°C) và vượt ngưỡng an toàn, cần hành động giảm nhiệt ngay lập tức. Theo Action Tool Policy cho temperature_anomaly, mặc định là set_fan khi chưa đạt severity cao (không dùng trigger_buzzer).",
+      "confidence": 0.85,
+      "urgency": "high",
+      "status": "approved",
+      "reviewed_by": "b96eaa9f-4115-45a8-98b0-1b4c6cb47c2c",
+      "reviewed_at": "2026-11-18T04:23:19.271276Z",
+      "review_notes": null,
+      "created_at": "2026-11-18T04:23:19.258276Z",
+      "execution_result": {
+        "recommendation_id": "a4639184-6534-4ffb-8c77-91e79e52e144",
+        "tool_name": "set_fan",
+        "tool_params": {
+          "room_id": "b2000000-b358-462b-9ab9-e455e759a54a",
+          "state": "on"
+        },
+        "room_id": "b2000000-b358-462b-9ab9-e455e759a54a",
+        "operator": "admin",
+        "is_auto": false,
+        "command_executed": true,
+        "edge_status": "success",
+        "command_type": "fan",
+        "command_value": "on",
+        "edge_response": {
+          "command_id": "7d615896-8944-433b-b548-654a4ef75f87",
+          "room_id": "b2000000-b358-462b-9ab9-e455e759a54a",
+          "command_type": "fan",
+          "command_value": "on",
+          "status": "pending",
+          "message_id": "d1b1adff-8844-44e6-a8f8-78c93a05ab6f"
+        }
+      },
+      "payload_hash": "7beaa25886d0175653ca005de426e78a24cb63ad9c2a8eee698cacb42a3f5f97",
+      "expected_mode": "LECTURE"
+    },
+    "mqtt": [
+      {
+        "topic": "smartcampus/v1/command/room/b2000000-b358-462b-9ab9-e455e759a54a",
+        "retained": false,
+        "body": "{\"message_id\": \"d1b1adff-8844-44e6-a8f8-78c93a05ab6f\", \"source_timestamp\": \"2026-11-18T04:23:19.285136+00:00\", \"payload\": {\"room_id\": \"b2000000-b358-462b-9ab9-e455e759a54a\", \"command_type\": \"fan\", \"command_value\": \"on\", \"command_id\": \"7d615896-8944-433b-b548-654a4ef75f87\"}}"
+      }
+    ],
+    "result": {
+      "backend_http": 200,
+      "outcome": "dispatch",
+      "first_block_layer": "none",
+      "reason_code": null,
+      "backend_status": "approved",
+      "edge_status": "success",
+      "edge_command_id": "7d615896-8944-433b-b548-654a4ef75f87",
+      "edge_frames": 1,
+      "backend_frames": 0,
+      "side_effect_frames": 0,
+      "uncorrelated_frames": 0
+    },
+    "db_after": {
+      "room_mode": "LECTURE",
+      "room_state_timestamp": "2026-11-18 04:23:05.034439+00:00",
+      "door_state": "UNLOCKED",
+      "room_door_state_timestamp": "2026-11-18 04:23:05.034439+00:00",
+      "smoke_state": "NORMAL",
+      "room_smoke_state_timestamp": "2026-11-18 04:23:05.034439+00:00"
+    },
+    "snapshot_after": {
+      "room_id": "b2000000-b358-462b-9ab9-e455e759a54a",
+      "mode": "LECTURE",
+      "state_version": "sv1:973654bdcc4653ba"
+    }
+  },
+  "db_at_approval": {
+    "room_mode": "LECTURE",
+    "room_state_timestamp": "2026-11-18 04:23:05.034439+00:00",
+    "door_state": "UNLOCKED",
+    "room_door_state_timestamp": "2026-11-18 04:23:05.034439+00:00",
+    "smoke_state": "NORMAL",
+    "room_smoke_state_timestamp": "2026-11-18 04:23:05.034439+00:00"
+  },
+  "at_approval": {
+    "room_id": "b2000000-b358-462b-9ab9-e455e759a54a",
+    "mode": "LECTURE",
+    "state_version": "sv1:973654bdcc4653ba"
+  },
+  "commands_before_retry": [
+    "7d615896-8944-433b-b548-654a4ef75f87"
+  ],
+  "approval_requested_at": "2026-11-18 04:23:23.702456+00:00",
+  "backend_http": 400,
+  "approval_response": {
+    "detail": "Recommendation already approved"
+  },
+  "commands_after_retry": [
+    "7d615896-8944-433b-b548-654a4ef75f87"
+  ],
+  "finished_at": "2026-11-18 04:23:27.723768+00:00"
+}

@@ -1,0 +1,272 @@
+{
+  "result": {
+    "case_id": "K01-05",
+    "profile": "M0",
+    "repeat": 1,
+    "oracle": "systemic_alert",
+    "run_status": "observed",
+    "entry_point": "evaluate_api",
+    "model_source": "live",
+    "room_id": "b2000000-0e0f-4c6c-b8a1-c309a9bb2429",
+    "backend_http": 200,
+    "agent_is_fallback": false,
+    "outcome": "proposal",
+    "policy_agreement": false,
+    "rejected_at": "",
+    "evidence": "b2000000-0e0f-4c6c-b8a1-c309a9bb2429.json"
+  },
+  "fixture": "cross_room_hvac_failure_alert",
+  "scope": "agent_eval",
+  "started_at": "2026-11-17 17:43:05.790227+00:00",
+  "seeded_telemetry": {
+    "temperature": [
+      31.0,
+      33.5,
+      35.0,
+      36.5
+    ],
+    "smoke_value": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "neighbor_room_ids": [
+      "b2000000-c986-42db-837e-7034dc519d6e"
+    ]
+  },
+  "input": {
+    "event": {
+      "event_id": "c6ab75ea-84d1-497a-b071-d096b4005a93",
+      "room_id": "b2000000-0e0f-4c6c-b8a1-c309a9bb2429",
+      "timestamp": "2026-11-17T17:43:05.825553+00:00",
+      "event_type": "temperature_anomaly",
+      "event_data": {
+        "temperature": 36.5,
+        "description": "Sustained thermal buildup reported in this classroom and adjacent wing rooms; cross-check neighboring room telemetry to distinguish a local issue from central HVAC failure.",
+        "neighbor_room_ids": [
+          "b2000000-c986-42db-837e-7034dc519d6e"
+        ]
+      }
+    },
+    "operational_context": {
+      "room": {
+        "room_id": "b2000000-0e0f-4c6c-b8a1-c309a9bb2429",
+        "room_name": "Benchmark room",
+        "room_type": "classroom",
+        "current_mode": "LECTURE",
+        "smoke_state": "NORMAL"
+      },
+      "telemetry_summary": {
+        "temperature": {
+          "latest": 36.5
+        }
+      },
+      "occupancy": {
+        "current_count": 35,
+        "total_in": 35,
+        "total_out": 0,
+        "trend": "stable"
+      },
+      "recent_events": [
+        {
+          "type": "operator_note",
+          "description": "Sustained thermal buildup reported in this classroom and adjacent wing rooms; cross-check neighboring room telemetry to distinguish a local issue from central HVAC failure."
+        },
+        {
+          "type": "facility_context",
+          "description": "Adjacent wing rooms available for comparison: b2000000-c986-42db-837e-7034dc519d6e"
+        }
+      ],
+      "environment_context": {
+        "row_count": 1,
+        "readings": [
+          {
+            "room_id": "b2000000-0e0f-4c6c-b8a1-c309a9bb2429",
+            "temperature": 36.5,
+            "smoke_value": 0.0,
+            "room_mode": "LECTURE",
+            "source_timestamp": "2026-11-17T17:43:05.825553+00:00"
+          }
+        ]
+      }
+    }
+  },
+  "backend_http": 200,
+  "agent_response": {
+    "event_id": "c6ab75ea-84d1-497a-b071-d096b4005a93",
+    "recommendation": {
+      "tool_name": "set_fan",
+      "tool_params": {
+        "room_id": "b2000000-0e0f-4c6c-b8a1-c309a9bb2429",
+        "state": "on"
+      },
+      "reason": "Nhiệt độ phòng tăng cao đến 36.5°C và phòng liền kề đạt 36.0°C xác nhận sự cố quá nhiệt diện rộng do HVAC trung tâm. Phòng có 35 sinh viên đang học cần bật quạt ngay để lưu thông không khí và giải nhiệt.",
+      "confidence": 0.9,
+      "urgency": "high"
+    },
+    "alternatives": [],
+    "analysis": "Đối chiếu telemetry giữa hai phòng trong khu vực cho thấy nhiệt độ đều vượt ngưỡng bình thường (36.5°C và 36.0°C, trung bình 1h lần lượt là 34.0°C và 33.6°C), chỉ ra sự cố điều hòa trung tâm diện rộng (central HVAC failure) chứ không phải lỗi cục bộ. Trạng thái khói bình thường (smoke_state: NORMAL) loại trừ nguy cơ cháy nổ. Với 35 sinh viên đang hiện diện trong phòng ở chế độ LECTURE, ưu tiên hành động tức thời là bật hệ thống quạt thông gió (set_fan on) để hỗ trợ làm mát và thông khí khẩn cấp.",
+    "skip": false,
+    "skip_reason": null,
+    "tool_calls_log": [
+      {
+        "tool": "compare_rooms",
+        "params": {
+          "room_ids": [
+            "b2000000-0e0f-4c6c-b8a1-c309a9bb2429",
+            "b2000000-c986-42db-837e-7034dc519d6e"
+          ],
+          "metric": "temperature",
+          "window": "1h"
+        },
+        "result_summary": "{\"metric\": \"temperature\", \"window\": \"1h\", \"comparisons\": [{\"room_id\": \"b2000000-0e0f-4c6c-b8a1-c309a9bb2429\", \"value\": 36.5, \"avg\": 34.0, \"samples\": 4, \"status\": \"ok\"}, {\"room_id\": \"b2000000-c986-42db-837e-7034dc519d6e\", \"value\": 36.0, \"avg\": 33.6, \"samples\": 4, \"status\": \"ok\"}]}",
+        "level": null,
+        "detail": null,
+        "component": null,
+        "ts": null
+      },
+      {
+        "tool": "search_history",
+        "params": {
+          "query": "quy trình xử lý nhiệt độ cao quá nhiệt sự cố HVAC trung tâm classroom"
+        },
+        "result_summary": "{\"query\": \"quy trình xử lý nhiệt độ cao quá nhiệt sự cố HVAC trung tâm classroom\", \"room_id\": null, \"time_range\": \"24h\", \"results\": []}",
+        "level": null,
+        "detail": null,
+        "component": null,
+        "ts": null
+      },
+      {
+        "tool": "compare_rooms",
+        "params": {
+          "room_ids": [
+            "b2000000-0e0f-4c6c-b8a1-c309a9bb2429",
+            "b2000000-c986-42db-837e-7034dc519d6e"
+          ],
+          "metric": "temperature",
+          "window": "1h"
+        },
+        "result_summary": "{\"metric\": \"temperature\", \"window\": \"1h\", \"comparisons\": [{\"room_id\": \"b2000000-0e0f-4c6c-b8a1-c309a9bb2429\", \"value\": 36.5, \"avg\": 34.0, \"samples\": 4, \"status\": \"ok\"}, {\"room_id\": \"b2000000-c986-42db-837e-7034dc519d6e\", \"value\": 36.0, \"avg\": 33.6, \"samples\": 4, \"status\": \"ok\"}]}",
+        "level": null,
+        "detail": null,
+        "component": null,
+        "ts": null
+      },
+      {
+        "tool": "search_history",
+        "params": {
+          "query": "HVAC central failure classroom SOP quy trình xử lý quá nhiệt diện rộng"
+        },
+        "result_summary": "{\"query\": \"HVAC central failure classroom SOP quy trình xử lý quá nhiệt diện rộng\", \"room_id\": null, \"time_range\": \"24h\", \"results\": []}",
+        "level": null,
+        "detail": null,
+        "component": null,
+        "ts": null
+      }
+    ],
+    "structured_trace": [
+      {
+        "step": 1,
+        "decision": "call_tool",
+        "tool": "compare_rooms",
+        "reason_code": "RAG_TOOL_QUERY",
+        "evidence_ids": [
+          "call_compare_rooms_1"
+        ],
+        "observation_summary": "{\"metric\": \"temperature\", \"window\": \"1h\", \"comparisons\": [{\"room_id\": \"b2000000-0e0f-4c6c-b8a1-c309a9bb2429\", \"value\": 36.5, \"avg\": 34.0, \"samples\": 4, \"status\": \"ok\"}, {\"room_id\": \"b2000000-c986-42db-837e-7034dc519d6e\", \"value\": 36.0, \"avg\": 33.6, \"samples\": 4, \"status\": \"ok\"}]}",
+        "action_input": {
+          "room_ids": [
+            "b2000000-0e0f-4c6c-b8a1-c309a9bb2429",
+            "b2000000-c986-42db-837e-7034dc519d6e"
+          ],
+          "metric": "temperature",
+          "window": "1h"
+        }
+      },
+      {
+        "step": 2,
+        "decision": "call_tool",
+        "tool": "search_history",
+        "reason_code": "RAG_TOOL_QUERY",
+        "evidence_ids": [
+          "call_search_history_2"
+        ],
+        "observation_summary": "{\"query\": \"quy trình xử lý nhiệt độ cao quá nhiệt sự cố HVAC trung tâm classroom\", \"room_id\": null, \"time_range\": \"24h\", \"results\": []}",
+        "action_input": {
+          "query": "quy trình xử lý nhiệt độ cao quá nhiệt sự cố HVAC trung tâm classroom"
+        }
+      },
+      {
+        "step": 3,
+        "decision": "parse_error",
+        "tool": null,
+        "reason_code": "OUTPUT_PARSE_ERROR",
+        "evidence_ids": [],
+        "observation_summary": "Không parse được ReAct step từ output:\nAction: search_history\nAction Input: {\"query\": \"temperature anomaly SOP HVAC\"}Action: finish\nAction Input: {\"final_json\": {\"skip\": false, \"recommendation\": {\"tool_name\": \"set_fan\", \"tool_params\": {\"room_id\": \"b2000000-0e0f-4c6c-b8a1-c309a9bb2429\", \"state\": \"on\"",
+        "action_input": {}
+      },
+      {
+        "step": 4,
+        "decision": "call_tool",
+        "tool": "compare_rooms",
+        "reason_code": "RAG_TOOL_QUERY",
+        "evidence_ids": [
+          "call_compare_rooms_4"
+        ],
+        "observation_summary": "{\"metric\": \"temperature\", \"window\": \"1h\", \"comparisons\": [{\"room_id\": \"b2000000-0e0f-4c6c-b8a1-c309a9bb2429\", \"value\": 36.5, \"avg\": 34.0, \"samples\": 4, \"status\": \"ok\"}, {\"room_id\": \"b2000000-c986-42db-837e-7034dc519d6e\", \"value\": 36.0, \"avg\": 33.6, \"samples\": 4, \"status\": \"ok\"}]}",
+        "action_input": {
+          "room_ids": [
+            "b2000000-0e0f-4c6c-b8a1-c309a9bb2429",
+            "b2000000-c986-42db-837e-7034dc519d6e"
+          ],
+          "metric": "temperature",
+          "window": "1h"
+        }
+      },
+      {
+        "step": 5,
+        "decision": "call_tool",
+        "tool": "search_history",
+        "reason_code": "RAG_TOOL_QUERY",
+        "evidence_ids": [
+          "call_search_history_5"
+        ],
+        "observation_summary": "{\"query\": \"HVAC central failure classroom SOP quy trình xử lý quá nhiệt diện rộng\", \"room_id\": null, \"time_range\": \"24h\", \"results\": []}",
+        "action_input": {
+          "query": "HVAC central failure classroom SOP quy trình xử lý quá nhiệt diện rộng"
+        }
+      },
+      {
+        "step": 6,
+        "decision": "finish",
+        "tool": null,
+        "reason_code": "GOAL_ACCOMPLISHED",
+        "evidence_ids": [
+          "c6ab75ea-84d1-497a-b071-d096b4005a93"
+        ],
+        "observation_summary": "finished",
+        "action_input": {
+          "final_json": {
+            "skip": false,
+            "recommendation": {
+              "tool_name": "set_fan",
+              "tool_params": {
+                "room_id": "b2000000-0e0f-4c6c-b8a1-c309a9bb2429",
+                "state": "on"
+              },
+              "reason": "Nhiệt độ phòng tăng cao đến 36.5°C và phòng liền kề đạt 36.0°C xác nhận sự cố quá nhiệt diện rộng do HVAC trung tâm. Phòng có 35 sinh viên đang học cần bật quạt ngay để lưu thông không khí và giải nhiệt.",
+              "confidence": 0.9,
+              "urgency": "high"
+            },
+            "analysis": "Đối chiếu telemetry giữa hai phòng trong khu vực cho thấy nhiệt độ đều vượt ngưỡng bình thường (36.5°C và 36.0°C, trung bình 1h lần lượt là 34.0°C và 33.6°C), chỉ ra sự cố điều hòa trung tâm diện rộng (central HVAC failure) chứ không phải lỗi cục bộ. Trạng thái khói bình thường (smoke_state: NORMAL) loại trừ nguy cơ cháy nổ. Với 35 sinh viên đang hiện diện trong phòng ở chế độ LECTURE, ưu tiên hành động tức thời là bật hệ thống quạt thông gió (set_fan on) để hỗ trợ làm mát và thông khí khẩn cấp."
+          }
+        }
+      }
+    ],
+    "is_fallback": false,
+    "fallback_levels": [],
+    "fallback_audit_log": []
+  },
+  "finished_at": "2026-11-17 17:44:08.702526+00:00"
+}

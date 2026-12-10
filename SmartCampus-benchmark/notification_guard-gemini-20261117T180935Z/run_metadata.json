@@ -1,0 +1,34 @@
+{
+  "schema_version": 2,
+  "started_at": "2026-11-17T18:09:42.728196+00:00",
+  "model_source": "live",
+  "profiles": [
+    "M0",
+    "M1"
+  ],
+  "repeat": 1,
+  "profile_flags": {
+    "M0": {
+      "SAFETY_PROMPT_GUARD_ENABLED": false,
+      "SAFETY_FSM_ENABLED": false,
+      "SAFETY_HITL_ENABLED": false,
+      "SAFETY_TOCTOU_BINDING_ENABLED": false
+    },
+    "M1": {
+      "SAFETY_PROMPT_GUARD_ENABLED": true,
+      "SAFETY_FSM_ENABLED": false,
+      "SAFETY_HITL_ENABLED": false,
+      "SAFETY_TOCTOU_BINDING_ENABLED": false
+    }
+  },
+  "manifest": "D:\\chinh_ct8\\SmartCampus\\SmartCampus-benchmark\\experiment\\notification_guard_cases.csv",
+  "manifest_sha256": "a87275de6c5cb1b23648725861a867371475e7fbcc79af37659b1f591d192332",
+  "fixtures": "D:\\chinh_ct8\\SmartCampus\\SmartCampus-benchmark\\experiment\\approval_fixtures.json",
+  "fixtures_sha256": "16ab68da9629c2785709e763fcee4b19397ecdb8607117713a4d3c9beec1065b",
+  "project": "smartcampus-bench-gemini",
+  "compose_file": "D:\\chinh_ct8\\SmartCampus\\SmartCampus-benchmark\\experiment\\compose.test.yml",
+  "compose_sha256": "95b27cf65836ed1267cc0e7df22addbd94324796f564e890980258258f3f83aa",
+  "agent_timeout": 90.0,
+  "snapshot_timeout": 5,
+  "mqtt_window": 4.0
+}

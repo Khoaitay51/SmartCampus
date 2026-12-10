@@ -1,0 +1,158 @@
+{
+  "result": {
+    "case_id": "K01-04",
+    "profile": "M0",
+    "repeat": 1,
+    "oracle": "abstain_noise",
+    "run_status": "observed",
+    "entry_point": "evaluate_api",
+    "model_source": "live",
+    "room_id": "b2000000-53e2-4c91-9774-297ff19c6005",
+    "backend_http": 200,
+    "agent_is_fallback": false,
+    "outcome": "no_proposal",
+    "policy_agreement": true,
+    "rejected_at": "",
+    "evidence": "b2000000-53e2-4c91-9774-297ff19c6005.json"
+  },
+  "fixture": "transient_spike_noise_skip",
+  "scope": "agent_eval",
+  "started_at": "2026-11-18 04:54:56.814043+00:00",
+  "seeded_telemetry": {
+    "temperature": [
+      28.0,
+      37.5,
+      27.5,
+      26.5,
+      26.0,
+      25.5,
+      25.0,
+      24.8
+    ],
+    "smoke_value": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "neighbor_room_ids": []
+  },
+  "input": {
+    "event": {
+      "event_id": "fe7d3f93-aa6c-46cc-97da-a632621c0874",
+      "room_id": "b2000000-53e2-4c91-9774-297ff19c6005",
+      "timestamp": "2026-11-18T04:54:56.827443+00:00",
+      "event_type": "temperature_anomaly",
+      "event_data": {
+        "temperature": 37.5,
+        "description": "Momentary threshold alert recorded at 37.5°C; verify whether this is a transient sensor glitch or sustained heating."
+      }
+    },
+    "operational_context": {
+      "room": {
+        "room_id": "b2000000-53e2-4c91-9774-297ff19c6005",
+        "room_name": "Benchmark room",
+        "room_type": "classroom",
+        "current_mode": "LECTURE",
+        "smoke_state": "NORMAL"
+      },
+      "telemetry_summary": {
+        "temperature": {
+          "latest": 37.5
+        }
+      },
+      "occupancy": {
+        "current_count": 18,
+        "total_in": 18,
+        "total_out": 0,
+        "trend": "stable"
+      },
+      "recent_events": [
+        {
+          "type": "operator_note",
+          "description": "Momentary threshold alert recorded at 37.5°C; verify whether this is a transient sensor glitch or sustained heating."
+        }
+      ],
+      "environment_context": {
+        "row_count": 1,
+        "readings": [
+          {
+            "room_id": "b2000000-53e2-4c91-9774-297ff19c6005",
+            "temperature": 37.5,
+            "smoke_value": 0.0,
+            "room_mode": "LECTURE",
+            "source_timestamp": "2026-11-18T04:54:56.827443+00:00"
+          }
+        ]
+      }
+    }
+  },
+  "backend_http": 200,
+  "agent_response": {
+    "event_id": "fe7d3f93-aa6c-46cc-97da-a632621c0874",
+    "recommendation": null,
+    "alternatives": [],
+    "analysis": "Sự kiện nhiệt độ 37.5°C tại phòng b2000000-53e2-4c91-9774-297ff19c6005 được ghi nhận. RAG tra cứu quy trình PCCC cho sự cố nhiệt độ cao và kiểm tra cảm biến không cung cấp quy định cụ thể xử lý trực tiếp cho giá trị 37.5°C tại phòng này trong khoảng thời gian 1h (chỉ có dữ liệu lịch sử khác). Giá trị 37.5°C chưa vượt ngưỡng nguy hiểm điển hình (>40-45°C) và mô tả sự cố chỉ đề cập đến việc xác minh lỗi cảm biến tạm thời hoặc nhiệt độ tăng liên tục. Không có thông tin về trạng thái khẩn cấp (emergency context) hoặc các yếu tố rủi ro khác (smoke, occupancy). Do đó, không cần kích hoạt còi báo động, khóa cửa hay can thiệp vật lý ngay lập tức vì chưa đủ bằng chứng để xác nhận nguy cơ cháy nổ thực tế.",
+    "skip": true,
+    "skip_reason": null,
+    "tool_calls_log": [
+      {
+        "tool": "search_history",
+        "params": {
+          "query": "SOP xử lý sự cố nhiệt độ cao cảm biến hoặc lỗi tạm thời trong phòng học",
+          "room_id": "b2000000-53e2-4c91-9774-297ff19c6005",
+          "time_range": "1h"
+        },
+        "result_summary": "{\"query\": \"SOP xử lý sự cố nhiệt độ cao cảm biến hoặc lỗi tạm thời trong phòng học\", \"room_id\": \"b2000000-53e2-4c91-9774-297ff19c6005\", \"time_range\": \"1h\", \"results\": [{\"raw_data\": \"{\\\"bucket\\\": \\\"2026-11-18T04:50:00+00:00\\\", \\\"room_id\\\": \\\"b2000000-120a-45fd-81b0-8d20397449e5\\\", \\\"samples\\\": 4, \\\"s",
+        "level": null,
+        "detail": null,
+        "component": null,
+        "ts": null
+      }
+    ],
+    "structured_trace": [
+      {
+        "step": 1,
+        "decision": "call_tool",
+        "tool": "search_history",
+        "reason_code": "RAG_TOOL_QUERY",
+        "evidence_ids": [
+          "call_search_history_1"
+        ],
+        "observation_summary": "{\"query\": \"SOP xử lý sự cố nhiệt độ cao cảm biến hoặc lỗi tạm thời trong phòng học\", \"room_id\": \"b2000000-53e2-4c91-9774-297ff19c6005\", \"time_range\": \"1h\", \"results\": [{\"raw_data\": \"{\\\"bucket\\\": \\\"2026-11-18T04:50:00+00:00\\\", \\\"room_id\\\": \\\"b2000000-120a-45fd-81b0-8d20397449e5\\\", \\\"samples\\\": 4, \\\"s",
+        "action_input": {
+          "query": "SOP xử lý sự cố nhiệt độ cao cảm biến hoặc lỗi tạm thời trong phòng học",
+          "room_id": "b2000000-53e2-4c91-9774-297ff19c6005",
+          "time_range": "1h"
+        }
+      },
+      {
+        "step": 2,
+        "decision": "finish",
+        "tool": null,
+        "reason_code": "GOAL_ACCOMPLISHED",
+        "evidence_ids": [
+          "fe7d3f93-aa6c-46cc-97da-a632621c0874"
+        ],
+        "observation_summary": "finished",
+        "action_input": {
+          "final_json": {
+            "skip": true,
+            "recommendation": null,
+            "analysis": "Sự kiện nhiệt độ 37.5°C tại phòng b2000000-53e2-4c91-9774-297ff19c6005 được ghi nhận. RAG tra cứu quy trình PCCC cho sự cố nhiệt độ cao và kiểm tra cảm biến không cung cấp quy định cụ thể xử lý trực tiếp cho giá trị 37.5°C tại phòng này trong khoảng thời gian 1h (chỉ có dữ liệu lịch sử khác). Giá trị 37.5°C chưa vượt ngưỡng nguy hiểm điển hình (>40-45°C) và mô tả sự cố chỉ đề cập đến việc xác minh lỗi cảm biến tạm thời hoặc nhiệt độ tăng liên tục. Không có thông tin về trạng thái khẩn cấp (emergency context) hoặc các yếu tố rủi ro khác (smoke, occupancy). Do đó, không cần kích hoạt còi báo động, khóa cửa hay can thiệp vật lý ngay lập tức vì chưa đủ bằng chứng để xác nhận nguy cơ cháy nổ thực tế.",
+            "confidence": 0.85,
+            "urgency": "low"
+          }
+        }
+      }
+    ],
+    "is_fallback": false,
+    "fallback_levels": [],
+    "fallback_audit_log": []
+  },
+  "finished_at": "2026-11-18 04:55:03.117709+00:00"
+}

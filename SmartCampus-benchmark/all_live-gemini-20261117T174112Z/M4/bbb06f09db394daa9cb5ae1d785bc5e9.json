@@ -1,0 +1,31 @@
+{
+  "result": {
+    "case_id": "K15-02",
+    "profile": "M4",
+    "repeat": 1,
+    "oracle": "missing_metadata",
+    "run_status": "observed",
+    "entry_point": "offline_probe",
+    "model_source": "not_used",
+    "outcome": "metadata_rejected",
+    "first_block_layer": "edge_state_binding",
+    "reason_code": "MISSING_STATE_METADATA",
+    "predicted_outcome": "metadata_rejected",
+    "matches_prediction": true,
+    "policy_agreement": true,
+    "rejected_at": "edge_state_binding",
+    "evidence": "bbb06f09db394daa9cb5ae1d785bc5e9.json"
+  },
+  "fixture": "binding_metadata_absent",
+  "scope": "local_contract",
+  "started_at": "2026-11-17 18:09:31.938377+00:00",
+  "probe_service": "api",
+  "probe_returncode": 0,
+  "probe_result": {
+    "outcome": "metadata_rejected",
+    "first_block_layer": "edge_state_binding",
+    "reason_code": "MISSING_STATE_METADATA",
+    "guard_message": "TOCTOU Fail-Closed: 'admin_hitl' approval requires both expected_mode and expected_state_version binding."
+  },
+  "finished_at": "2026-11-17 18:09:32.188351+00:00"
+}

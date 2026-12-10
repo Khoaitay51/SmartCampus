@@ -1,0 +1,18 @@
+# Private research & draft documents
+LITERATURE_REVIEW_AGENTIC_IOT_SAFETY.md
+RESEARCH_GAPS_AND_PROPOSED_ARCHITECTURE.md
+PAPER_MANUSCRIPT_*.md
+/ABLATION_AND_BENCHMARK_GUIDE.md
+/BENCHMARK_15_SCENARIOS.md
+/CODE_CHANGES_REVIEW.md
+/IMPLEMENT_PLAN_SAFETY_TOGGLES.md
+/PLAN_SAFETY_TOGGLES_ENV.md
+
+# Local integration benchmark plan, fixtures and artifacts
+/benchmark_local/
+/experiment/__pycache__/
+/reviewing/
+
+# Benchmark result
+/ollama1.5b/
+/all_live-ollama-20261118T035237Z/

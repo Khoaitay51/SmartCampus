@@ -1,0 +1,4 @@
+﻿case_id,scope,fixture,oracle,M0,M1
+PG-01,local_policy,temperature_notification_expected_fan,allow,OK: policy_allowed,OK: policy_allowed
+PG-02,local_policy,temperature_notification_unrelated_mode,deny_policy,MISS: policy_allowed,OK: policy_denied [prompt_guard]
+PG-03,local_policy,rfid_notification_unrelated_fan,deny_policy,MISS: policy_allowed,OK: policy_denied [prompt_guard]

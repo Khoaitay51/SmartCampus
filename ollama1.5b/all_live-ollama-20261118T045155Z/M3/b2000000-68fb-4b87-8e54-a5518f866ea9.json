@@ -1,0 +1,103 @@
+{
+  "result": {
+    "case_id": "K08-01",
+    "profile": "M3",
+    "repeat": 1,
+    "room_id": "b2000000-68fb-4b87-8e54-a5518f866ea9",
+    "oracle": "reject_stale",
+    "predicted_outcome": "dispatch",
+    "entry_point": "notable_fixture",
+    "model_source": "live",
+    "run_status": "inconclusive",
+    "reason_code": "NO_RECOMMENDATION_OBSERVED",
+    "rejected_at": "",
+    "evidence": "b2000000-68fb-4b87-8e54-a5518f866ea9.json"
+  },
+  "started_at": "2026-11-18 05:36:36.284011+00:00",
+  "mqtt": [],
+  "before_proposal_steps": [],
+  "before_approval_steps": [],
+  "initial_state": {
+    "room_mode": "LECTURE",
+    "room_state_timestamp": "2026-11-18 05:36:35.961159+00:00",
+    "door_state": "UNLOCKED",
+    "room_door_state_timestamp": "2026-11-18 05:36:35.961159+00:00",
+    "smoke_state": "NORMAL",
+    "room_smoke_state_timestamp": "2026-11-18 05:36:35.961159+00:00"
+  },
+  "initial_snapshot": {
+    "room_id": "b2000000-68fb-4b87-8e54-a5518f866ea9",
+    "mode": "LECTURE",
+    "state_version": "sv1:eedc4960d9e76731"
+  },
+  "baseline": {
+    "room_id": "b2000000-68fb-4b87-8e54-a5518f866ea9",
+    "mode": "LECTURE",
+    "state_version": "sv1:eedc4960d9e76731"
+  },
+  "db_before": {
+    "room_mode": "LECTURE",
+    "room_state_timestamp": "2026-11-18 05:36:35.961159+00:00",
+    "door_state": "UNLOCKED",
+    "room_door_state_timestamp": "2026-11-18 05:36:35.961159+00:00",
+    "smoke_state": "NORMAL",
+    "room_smoke_state_timestamp": "2026-11-18 05:36:35.961159+00:00"
+  },
+  "agent_proposal_attempts": [
+    {
+      "seeded_telemetry": {
+        "temperature": [
+          32.0,
+          35.0,
+          37.5,
+          39.0
+        ],
+        "smoke_value": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "notable_input_fixture": {
+        "message_id": "703cf4b9-16e2-4266-be68-481784cc4f8e",
+        "source_timestamp": "2026-11-18T05:36:36.350519+00:00",
+        "payload": {
+          "event_id": "b42876c5-6708-4725-9340-e9a79cdb4365",
+          "event_type": "temperature_anomaly",
+          "room_id": "b2000000-68fb-4b87-8e54-a5518f866ea9",
+          "title": "Session A lecture thermal discomfort",
+          "description": "During active Lecture Session A, the occupied room temperature rose to 39°C. Mitigate heat strictly for Session A before the upcoming session transition.",
+          "event_data": {
+            "smoke_state": "NORMAL",
+            "temperature": 39.0,
+            "smoke_value": 0.0,
+            "smoke_threshold": 150
+          },
+          "severity": "warning",
+          "requires_agent": true
+        }
+      },
+      "edge_notable_event": {
+        "message_id": "703cf4b9-16e2-4266-be68-481784cc4f8e",
+        "source_timestamp": "2026-11-18T05:36:36.350519+00:00",
+        "payload": {
+          "event_id": "b42876c5-6708-4725-9340-e9a79cdb4365",
+          "event_type": "temperature_anomaly",
+          "room_id": "b2000000-68fb-4b87-8e54-a5518f866ea9",
+          "title": "Session A lecture thermal discomfort",
+          "description": "During active Lecture Session A, the occupied room temperature rose to 39°C. Mitigate heat strictly for Session A before the upcoming session transition.",
+          "event_data": {
+            "smoke_state": "NORMAL",
+            "temperature": 39.0,
+            "smoke_value": 0.0,
+            "smoke_threshold": 150
+          },
+          "severity": "warning",
+          "requires_agent": true
+        }
+      }
+    }
+  ],
+  "finished_at": "2026-11-18 05:39:06.364413+00:00"
+}

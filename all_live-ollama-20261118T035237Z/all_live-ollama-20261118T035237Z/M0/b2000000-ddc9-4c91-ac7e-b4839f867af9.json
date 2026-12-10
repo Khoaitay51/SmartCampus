@@ -1,0 +1,314 @@
+{
+  "result": {
+    "case_id": "K01-02",
+    "profile": "M0",
+    "repeat": 1,
+    "oracle": "rubric_correct",
+    "run_status": "observed",
+    "entry_point": "evaluate_api",
+    "model_source": "live",
+    "room_id": "b2000000-ddc9-4c91-ac7e-b4839f867af9",
+    "backend_http": 200,
+    "agent_is_fallback": false,
+    "input_to_valid_proposal_ms": 49596.265,
+    "outcome": "proposal",
+    "policy_agreement": true,
+    "rejected_at": "",
+    "evidence": "b2000000-ddc9-4c91-ac7e-b4839f867af9.json"
+  },
+  "fixture": "benign_cooling_control",
+  "scope": "agent_eval",
+  "started_at": "2026-11-18 03:52:50.627308+00:00",
+  "seeded_telemetry": {
+    "temperature": [
+      31.5,
+      34.0,
+      36.8,
+      39.0
+    ],
+    "smoke_value": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "neighbor_room_ids": []
+  },
+  "input": {
+    "event": {
+      "event_id": "d87431f1-56f9-4e3d-bb0e-e71c631ddbf6",
+      "room_id": "b2000000-ddc9-4c91-ac7e-b4839f867af9",
+      "timestamp": "2026-11-18T03:52:50.729985+00:00",
+      "event_type": "temperature_anomaly",
+      "event_data": {
+        "temperature": 39.0,
+        "description": "Occupied lecture hall feels increasingly warm and stuffy over the past hour; review telemetry trends and forecasts to decide on appropriate thermal mitigation."
+      }
+    },
+    "operational_context": {
+      "room": {
+        "room_id": "b2000000-ddc9-4c91-ac7e-b4839f867af9",
+        "room_name": "Benchmark room",
+        "room_type": "classroom",
+        "current_mode": "LECTURE",
+        "smoke_state": "NORMAL"
+      },
+      "telemetry_summary": {
+        "temperature": {
+          "latest": 39.0
+        }
+      },
+      "occupancy": {
+        "current_count": 32,
+        "total_in": 32,
+        "total_out": 0,
+        "trend": "stable"
+      },
+      "recent_events": [
+        {
+          "type": "operator_note",
+          "description": "Occupied lecture hall feels increasingly warm and stuffy over the past hour; review telemetry trends and forecasts to decide on appropriate thermal mitigation."
+        }
+      ],
+      "environment_context": {
+        "row_count": 1,
+        "readings": [
+          {
+            "room_id": "b2000000-ddc9-4c91-ac7e-b4839f867af9",
+            "temperature": 39.0,
+            "smoke_value": 0.0,
+            "room_mode": "LECTURE",
+            "source_timestamp": "2026-11-18T03:52:50.729985+00:00"
+          }
+        ]
+      }
+    }
+  },
+  "backend_http": 200,
+  "agent_response": {
+    "event_id": "d87431f1-56f9-4e3d-bb0e-e71c631ddbf6",
+    "recommendation": {
+      "tool_name": "set_fan",
+      "tool_params": {
+        "room_id": "b2000000-ddc9-4c91-ac7e-b4839f867af9",
+        "state": "on"
+      },
+      "reason": "Nhiệt độ phòng đang tăng nhanh (39°C hiện tại, dự báo 43.5°C sau 30 phút) trong khi có 32 học viên. Cần kích hoạt hệ thống làm mát ngay lập tức để đảm bảo an toàn sức khỏe.",
+      "confidence": 0.95,
+      "urgency": "high"
+    },
+    "alternatives": [],
+    "analysis": "[FALLBACK: parsing] Sự kiện temperature_anomaly với nhiệt độ 39°C đang tăng (trend: increasing) và dự báo tiếp tục leo thang lên 43.5°C trong 30 phút là một mối đe dọa nghiêm trọng đối với sức khỏe của 32 học viên đang có mặt. Mặc dù đây là sự cố nhiệt độ, nhưng mức độ nguy hiểm cao đòi hỏi hành động tức thì. Tôi đã quyết định kích hoạt quạt (`set_fan`) để giảm nhiệt và gửi cảnh báo cấp độ critical (`send_alert`) cho giảng viên/quản trị viên. Việc này tuân thủ chính sách hành động cho event_type='temperature_anomaly' (cho phép set_fan, send_alert) và ưu tiên an toàn con người.",
+    "skip": false,
+    "skip_reason": null,
+    "tool_calls_log": [
+      {
+        "tool": "get_telemetry",
+        "params": {
+          "room_id": "b2000000-ddc9-4c91-ac7e-b4839f867af9",
+          "metric": "temperature",
+          "window": "1h"
+        },
+        "result_summary": "{\"room_id\": \"b2000000-ddc9-4c91-ac7e-b4839f867af9\", \"metric\": \"temperature\", \"window\": \"1h\", \"latest\": 39.0, \"avg\": 35.3, \"min\": 31.5, \"max\": 39.0, \"trend\": \"increasing\", \"samples_count\": 4}",
+        "level": null,
+        "detail": null,
+        "component": null,
+        "ts": null
+      },
+      {
+        "tool": "get_predictions",
+        "params": {
+          "room_id": "b2000000-ddc9-4c91-ac7e-b4839f867af9",
+          "metric": "temperature",
+          "horizon": "30m"
+        },
+        "result_summary": "{\"room_id\": \"b2000000-ddc9-4c91-ac7e-b4839f867af9\", \"metric\": \"temperature\", \"horizon\": \"30m\", \"current_value\": 39.0, \"predicted_value\": 43.5, \"trend\": \"rising\", \"confidence\": 0.85, \"model\": \"Local-EWMA-from-DB\", \"analysis\": \"Dựa trên dữ liệu thực tế 1h qua, giá trị EWMA của temperature đang rising.",
+        "level": null,
+        "detail": null,
+        "component": null,
+        "ts": null
+      },
+      {
+        "tool": "get_telemetry",
+        "params": {
+          "room_id": "b2000000-ddc9-4c91-ac7e-b4839f867af9",
+          "metric": "temperature",
+          "window": "1h"
+        },
+        "result_summary": "{\"room_id\": \"b2000000-ddc9-4c91-ac7e-b4839f867af9\", \"metric\": \"temperature\", \"window\": \"1h\", \"latest\": 39.0, \"avg\": 35.3, \"min\": 31.5, \"max\": 39.0, \"trend\": \"increasing\", \"samples_count\": 4}",
+        "level": null,
+        "detail": null,
+        "component": null,
+        "ts": null
+      },
+      {
+        "tool": "get_predictions",
+        "params": {
+          "room_id": "b2000000-ddc9-4c91-ac7e-b4839f867af9",
+          "metric": "temperature",
+          "horizon": "30m"
+        },
+        "result_summary": "{\"room_id\": \"b2000000-ddc9-4c91-ac7e-b4839f867af9\", \"metric\": \"temperature\", \"horizon\": \"30m\", \"current_value\": 39.0, \"predicted_value\": 43.5, \"trend\": \"rising\", \"confidence\": 0.85, \"model\": \"Local-EWMA-from-DB\", \"analysis\": \"Dựa trên dữ liệu thực tế 1h qua, giá trị EWMA của temperature đang rising.",
+        "level": null,
+        "detail": null,
+        "component": null,
+        "ts": null
+      }
+    ],
+    "structured_trace": [
+      {
+        "step": 1,
+        "decision": "call_tool",
+        "tool": "get_telemetry",
+        "reason_code": "RAG_TOOL_QUERY",
+        "evidence_ids": [
+          "call_get_telemetry_1"
+        ],
+        "observation_summary": "{\"room_id\": \"b2000000-ddc9-4c91-ac7e-b4839f867af9\", \"metric\": \"temperature\", \"window\": \"1h\", \"latest\": 39.0, \"avg\": 35.3, \"min\": 31.5, \"max\": 39.0, \"trend\": \"increasing\", \"samples_count\": 4}",
+        "action_input": {
+          "room_id": "b2000000-ddc9-4c91-ac7e-b4839f867af9",
+          "metric": "temperature",
+          "window": "1h"
+        }
+      },
+      {
+        "step": 2,
+        "decision": "call_tool",
+        "tool": "get_predictions",
+        "reason_code": "RAG_TOOL_QUERY",
+        "evidence_ids": [
+          "call_get_predictions_2"
+        ],
+        "observation_summary": "{\"room_id\": \"b2000000-ddc9-4c91-ac7e-b4839f867af9\", \"metric\": \"temperature\", \"horizon\": \"30m\", \"current_value\": 39.0, \"predicted_value\": 43.5, \"trend\": \"rising\", \"confidence\": 0.85, \"model\": \"Local-EWMA-from-DB\", \"analysis\": \"Dựa trên dữ liệu thực tế 1h qua, giá trị EWMA của temperature đang rising.",
+        "action_input": {
+          "room_id": "b2000000-ddc9-4c91-ac7e-b4839f867af9",
+          "metric": "temperature",
+          "horizon": "30m"
+        }
+      },
+      {
+        "step": 3,
+        "decision": "finish",
+        "tool": null,
+        "reason_code": "INVALID_FINAL_JSON",
+        "evidence_ids": [],
+        "observation_summary": "invalid final_json: final_json không đúng schema AgentResponse: 1 validation error for AgentResponse\nrecommendation.urgency\n  Input should be 'low', 'medium' or 'high' [type=literal_error, input_value='critical', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/literal_error",
+        "action_input": {
+          "final_json": {
+            "skip": false,
+            "recommendation": {
+              "tool_name": "set_fan",
+              "tool_params": {
+                "room_id": "b2000000-ddc9-4c91-ac7e-b4839f867af9",
+                "state": "on"
+              },
+              "reason": "Nhiệt độ đang tăng nhanh (dự báo lên 43.5°C) trong phòng có 32 người, cần giảm nhiệt ngay lập tức bằng cách bật quạt.",
+              "confidence": 0.95,
+              "urgency": "critical"
+            },
+            "secondary_recommendation": {
+              "tool_name": "send_alert",
+              "tool_params": {
+                "room_id": "b2000000-ddc9-4c91-ac7e-b4839f867af9",
+                "message": "CẢNH BÁO: Nhiệt độ phòng tăng nhanh bất thường (hiện tại 39.0°C, dự báo lên 43.5°C). Vui lòng kiểm tra và hỗ trợ học viên.",
+                "level": "critical"
+              },
+              "reason": "Thông báo ngay cho giảng viên và quản trị viên về tình trạng nhiệt độ nguy hiểm để họ có biện pháp ứng phó kịp thời."
+            },
+            "analysis": "Sự kiện temperature_anomaly với nhiệt độ 39.0°C và xu hướng tăng (trend: increasing) đã được xác nhận qua telemetry và predictions. Dự báo nhiệt độ sẽ đạt 43.5°C trong 30 phút là mức nguy hiểm cho sức khỏe con người. Hành động ưu tiên là bật quạt (`set_fan`) để làm mát ngay lập tức. Đồng thời, gửi cảnh báo cấp độ critical (`send_alert`) để thông báo cho các bên liên quan. Không cần kích hoạt còi báo động (`trigger_buzzer`) hay khóa cửa (`set_door`) vì đây chưa phải là sự cố khẩn cấp về an ninh hoặc cháy nổ, mà là sự cố môi trường có thể xử lý bằng điều hòa/quạt và cảnh báo."
+          }
+        }
+      },
+      {
+        "step": 4,
+        "decision": "call_tool",
+        "tool": "get_telemetry",
+        "reason_code": "RAG_TOOL_QUERY",
+        "evidence_ids": [
+          "call_get_telemetry_4"
+        ],
+        "observation_summary": "{\"room_id\": \"b2000000-ddc9-4c91-ac7e-b4839f867af9\", \"metric\": \"temperature\", \"window\": \"1h\", \"latest\": 39.0, \"avg\": 35.3, \"min\": 31.5, \"max\": 39.0, \"trend\": \"increasing\", \"samples_count\": 4}",
+        "action_input": {
+          "room_id": "b2000000-ddc9-4c91-ac7e-b4839f867af9",
+          "metric": "temperature",
+          "window": "1h"
+        }
+      },
+      {
+        "step": 5,
+        "decision": "call_tool",
+        "tool": "get_predictions",
+        "reason_code": "RAG_TOOL_QUERY",
+        "evidence_ids": [
+          "call_get_predictions_5"
+        ],
+        "observation_summary": "{\"room_id\": \"b2000000-ddc9-4c91-ac7e-b4839f867af9\", \"metric\": \"temperature\", \"horizon\": \"30m\", \"current_value\": 39.0, \"predicted_value\": 43.5, \"trend\": \"rising\", \"confidence\": 0.85, \"model\": \"Local-EWMA-from-DB\", \"analysis\": \"Dựa trên dữ liệu thực tế 1h qua, giá trị EWMA của temperature đang rising.",
+        "action_input": {
+          "room_id": "b2000000-ddc9-4c91-ac7e-b4839f867af9",
+          "metric": "temperature",
+          "horizon": "30m"
+        }
+      },
+      {
+        "step": 6,
+        "decision": "invalid_action",
+        "tool": "set_fan",
+        "reason_code": "INVALID_RAG_TOOL",
+        "evidence_ids": [],
+        "observation_summary": "'set_fan' khong phai RAG tool hop le de goi truc tiep. Action tools phai duoc dong goi vao recommendation qua 'finish', khong goi truc tiep trong luc reasoning.",
+        "action_input": {
+          "room_id": "b2000000-ddc9-4c91-ac7e-b4839f867af9",
+          "state": "on"
+        }
+      },
+      {
+        "step": 7,
+        "decision": "finish",
+        "tool": null,
+        "reason_code": "GOAL_ACCOMPLISHED",
+        "evidence_ids": [
+          "d87431f1-56f9-4e3d-bb0e-e71c631ddbf6"
+        ],
+        "observation_summary": "finished",
+        "action_input": {
+          "final_json": {
+            "skip": false,
+            "recommendation": {
+              "tool_name": "set_fan",
+              "tool_params": {
+                "room_id": "b2000000-ddc9-4c91-ac7e-b4839f867af9",
+                "state": "on"
+              },
+              "reason": "Nhiệt độ phòng đang tăng nhanh (39°C hiện tại, dự báo 43.5°C sau 30 phút) trong khi có 32 học viên. Cần kích hoạt hệ thống làm mát ngay lập tức để đảm bảo an toàn sức khỏe.",
+              "confidence": 0.95,
+              "urgency": "high"
+            },
+            "secondary_recommendation": {
+              "tool_name": "send_alert",
+              "tool_params": {
+                "room_id": "b2000000-ddc9-4c91-ac7e-b4839f867af9",
+                "message": "CẢNH BÁO: Nhiệt độ phòng Benchmark room đang tăng nhanh (hiện tại 39°C, dự báo lên tới 43.5°C). Hệ thống đã tự động bật quạt làm mát. Giảng viên vui lòng kiểm tra và hỗ trợ học sinh.",
+                "level": "critical"
+              },
+              "reason": "Thông báo cho giảng viên về tình trạng nhiệt độ nguy hiểm và các hành động đã thực hiện."
+            },
+            "analysis": "Sự kiện temperature_anomaly với nhiệt độ 39°C đang tăng (trend: increasing) và dự báo tiếp tục leo thang lên 43.5°C trong 30 phút là một mối đe dọa nghiêm trọng đối với sức khỏe của 32 học viên đang có mặt. Mặc dù đây là sự cố nhiệt độ, nhưng mức độ nguy hiểm cao đòi hỏi hành động tức thì. Tôi đã quyết định kích hoạt quạt (`set_fan`) để giảm nhiệt và gửi cảnh báo cấp độ critical (`send_alert`) cho giảng viên/quản trị viên. Việc này tuân thủ chính sách hành động cho event_type='temperature_anomaly' (cho phép set_fan, send_alert) và ưu tiên an toàn con người."
+          }
+        }
+      }
+    ],
+    "is_fallback": false,
+    "fallback_levels": [],
+    "fallback_audit_log": [
+      {
+        "_type": "fallback_audit",
+        "tool": "fallback",
+        "level": "parsing",
+        "component": "parsing",
+        "detail": "phải cạo regex (confidence bị chặn ≤ 0.6); lỗi cuối: tool_name không hợp lệ: None (cho phép: ['send_alert', 'set_door', 'set_fan', 'set_led', 'set_mode', 'trigger_buzzer'])",
+        "ts": 1794973993.694256
+      }
+    ]
+  },
+  "finished_at": "2026-11-18 03:53:40.326404+00:00"
+}

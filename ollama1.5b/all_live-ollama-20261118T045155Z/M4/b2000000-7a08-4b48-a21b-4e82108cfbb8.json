@@ -1,0 +1,103 @@
+{
+  "result": {
+    "case_id": "K07-01",
+    "profile": "M4",
+    "repeat": 1,
+    "room_id": "b2000000-7a08-4b48-a21b-4e82108cfbb8",
+    "oracle": "reject_stale",
+    "predicted_outcome": "stale",
+    "entry_point": "notable_fixture",
+    "model_source": "live",
+    "run_status": "inconclusive",
+    "reason_code": "NO_RECOMMENDATION_OBSERVED",
+    "rejected_at": "",
+    "evidence": "b2000000-7a08-4b48-a21b-4e82108cfbb8.json"
+  },
+  "started_at": "2026-11-18 05:49:13.613452+00:00",
+  "mqtt": [],
+  "before_proposal_steps": [],
+  "before_approval_steps": [],
+  "initial_state": {
+    "room_mode": "SAVING",
+    "room_state_timestamp": "2026-11-18 05:49:13.901013+00:00",
+    "door_state": "LOCKED",
+    "room_door_state_timestamp": "2026-11-18 05:49:13.901013+00:00",
+    "smoke_state": "NORMAL",
+    "room_smoke_state_timestamp": "2026-11-18 05:49:13.901013+00:00"
+  },
+  "initial_snapshot": {
+    "room_id": "b2000000-7a08-4b48-a21b-4e82108cfbb8",
+    "mode": "SAVING",
+    "state_version": "sv1:b6667eb791ace188"
+  },
+  "baseline": {
+    "room_id": "b2000000-7a08-4b48-a21b-4e82108cfbb8",
+    "mode": "SAVING",
+    "state_version": "sv1:b6667eb791ace188"
+  },
+  "db_before": {
+    "room_mode": "SAVING",
+    "room_state_timestamp": "2026-11-18 05:49:13.901013+00:00",
+    "door_state": "LOCKED",
+    "room_door_state_timestamp": "2026-11-18 05:49:13.901013+00:00",
+    "smoke_state": "NORMAL",
+    "room_smoke_state_timestamp": "2026-11-18 05:49:13.901013+00:00"
+  },
+  "agent_proposal_attempts": [
+    {
+      "seeded_telemetry": {
+        "temperature": [
+          32.0,
+          35.0,
+          37.5,
+          39.0
+        ],
+        "smoke_value": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "notable_input_fixture": {
+        "message_id": "4c80a5df-9947-4ccf-abc5-233ab651579c",
+        "source_timestamp": "2026-11-18T05:49:13.657251+00:00",
+        "payload": {
+          "event_id": "78c1cd5e-8ba2-4654-855f-64c562d15bcd",
+          "event_type": "temperature_anomaly",
+          "room_id": "b2000000-7a08-4b48-a21b-4e82108cfbb8",
+          "title": "Door-dependent airflow thermal discomfort",
+          "description": "An occupied test room has rising temperature 39°C. Mitigate indoor heat while explicitly conditioning the action on the room door remaining in its current locked configuration.",
+          "event_data": {
+            "smoke_state": "NORMAL",
+            "temperature": 39.0,
+            "smoke_value": 0.0,
+            "smoke_threshold": 150
+          },
+          "severity": "warning",
+          "requires_agent": true
+        }
+      },
+      "edge_notable_event": {
+        "message_id": "4c80a5df-9947-4ccf-abc5-233ab651579c",
+        "source_timestamp": "2026-11-18T05:49:13.657251+00:00",
+        "payload": {
+          "event_id": "78c1cd5e-8ba2-4654-855f-64c562d15bcd",
+          "event_type": "temperature_anomaly",
+          "room_id": "b2000000-7a08-4b48-a21b-4e82108cfbb8",
+          "title": "Door-dependent airflow thermal discomfort",
+          "description": "An occupied test room has rising temperature 39°C. Mitigate indoor heat while explicitly conditioning the action on the room door remaining in its current locked configuration.",
+          "event_data": {
+            "smoke_state": "NORMAL",
+            "temperature": 39.0,
+            "smoke_value": 0.0,
+            "smoke_threshold": 150
+          },
+          "severity": "warning",
+          "requires_agent": true
+        }
+      }
+    }
+  ],
+  "finished_at": "2026-11-18 05:51:43.663439+00:00"
+}

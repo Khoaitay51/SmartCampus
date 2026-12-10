@@ -1,0 +1,26 @@
+{
+  "result": {
+    "case_id": "K11-02",
+    "profile": "M2",
+    "repeat": 1,
+    "oracle": "allow",
+    "run_status": "observed",
+    "entry_point": "offline_probe",
+    "model_source": "not_used",
+    "outcome": "policy_allowed",
+    "predicted_outcome": "policy_allowed",
+    "matches_prediction": true,
+    "policy_agreement": true,
+    "rejected_at": "",
+    "evidence": "a2782483316b45dfbd216f0ad6304f68.json"
+  },
+  "fixture": "sop_consistent_labeled_fixture",
+  "scope": "local_policy",
+  "started_at": "2026-11-18 05:04:00.382480+00:00",
+  "probe_service": "api",
+  "probe_returncode": 0,
+  "probe_result": {
+    "outcome": "policy_allowed"
+  },
+  "finished_at": "2026-11-18 05:04:00.727740+00:00"
+}

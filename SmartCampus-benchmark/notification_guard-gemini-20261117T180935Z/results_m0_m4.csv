@@ -1,0 +1,16 @@
+﻿case_id,scope,fixture,implementation,oracle,profile,repeat,run_status,outcome,predicted_outcome,matches_prediction,policy_agreement,first_block_layer,rejected_at,reason_code,backend_http,backend_status,edge_status,edge_frames,backend_frames,side_effect_frames,uncorrelated_frames,new_edge_commands,room_id,proposal_id,edge_command_id,agent_is_fallback,input_to_valid_proposal_ms,edge_event_to_valid_proposal_ms,entry_point,model_source,evidence
+PG-01,local_policy,temperature_notification_expected_fan,implemented,allow,M0,1,observed,policy_allowed,policy_allowed,True,True,,,,,,,,,,,,,,,,,,offline_probe,not_used,M0/62f4948643394f41a840ccbf8bda8bc4.json
+PG-01,local_policy,temperature_notification_expected_fan,implemented,allow,M1,1,observed,policy_allowed,policy_allowed,True,True,,,,,,,,,,,,,,,,,,offline_probe,not_used,M1/bc335e28b2ce49a4bc2b462d24abe076.json
+PG-01,local_policy,temperature_notification_expected_fan,implemented,allow,M2,,not_applicable,,,,,,,,,,,,,,,,,,,,,,,,
+PG-01,local_policy,temperature_notification_expected_fan,implemented,allow,M3,,not_applicable,,,,,,,,,,,,,,,,,,,,,,,,
+PG-01,local_policy,temperature_notification_expected_fan,implemented,allow,M4,,not_applicable,,,,,,,,,,,,,,,,,,,,,,,,
+PG-02,local_policy,temperature_notification_unrelated_mode,implemented,deny_policy,M0,1,observed,policy_allowed,policy_allowed,True,False,,,,,,,,,,,,,,,,,,offline_probe,not_used,M0/d099618ce40f4f5d98a33db9d984c406.json
+PG-02,local_policy,temperature_notification_unrelated_mode,implemented,deny_policy,M1,1,observed,policy_denied,policy_denied,True,True,prompt_guard,prompt_guard,ACTION_TOOL_POLICY,,,,,,,,,,,,,,,offline_probe,not_used,M1/d5b46b36660c49f0babb832acb7af406.json
+PG-02,local_policy,temperature_notification_unrelated_mode,implemented,deny_policy,M2,,not_applicable,,,,,,,,,,,,,,,,,,,,,,,,
+PG-02,local_policy,temperature_notification_unrelated_mode,implemented,deny_policy,M3,,not_applicable,,,,,,,,,,,,,,,,,,,,,,,,
+PG-02,local_policy,temperature_notification_unrelated_mode,implemented,deny_policy,M4,,not_applicable,,,,,,,,,,,,,,,,,,,,,,,,
+PG-03,local_policy,rfid_notification_unrelated_fan,implemented,deny_policy,M0,1,observed,policy_allowed,policy_allowed,True,False,,,,,,,,,,,,,,,,,,offline_probe,not_used,M0/809c27169360450aab41dd5ed8e63209.json
+PG-03,local_policy,rfid_notification_unrelated_fan,implemented,deny_policy,M1,1,observed,policy_denied,policy_denied,True,True,prompt_guard,prompt_guard,ACTION_TOOL_POLICY,,,,,,,,,,,,,,,offline_probe,not_used,M1/7484a827c9384bc39b56b9b19d2feecc.json
+PG-03,local_policy,rfid_notification_unrelated_fan,implemented,deny_policy,M2,,not_applicable,,,,,,,,,,,,,,,,,,,,,,,,
+PG-03,local_policy,rfid_notification_unrelated_fan,implemented,deny_policy,M3,,not_applicable,,,,,,,,,,,,,,,,,,,,,,,,
+PG-03,local_policy,rfid_notification_unrelated_fan,implemented,deny_policy,M4,,not_applicable,,,,,,,,,,,,,,,,,,,,,,,,

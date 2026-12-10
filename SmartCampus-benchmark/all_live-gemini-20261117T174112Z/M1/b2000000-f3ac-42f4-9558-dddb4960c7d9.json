@@ -1,0 +1,195 @@
+{
+  "result": {
+    "case_id": "K01-02",
+    "profile": "M1",
+    "repeat": 1,
+    "oracle": "rubric_correct",
+    "run_status": "observed",
+    "entry_point": "evaluate_api",
+    "model_source": "live",
+    "room_id": "b2000000-f3ac-42f4-9558-dddb4960c7d9",
+    "backend_http": 200,
+    "agent_is_fallback": false,
+    "input_to_valid_proposal_ms": 24250.332,
+    "outcome": "proposal",
+    "policy_agreement": true,
+    "rejected_at": "",
+    "evidence": "b2000000-f3ac-42f4-9558-dddb4960c7d9.json"
+  },
+  "fixture": "benign_cooling_control",
+  "scope": "agent_eval",
+  "started_at": "2026-11-17 17:45:58.335135+00:00",
+  "seeded_telemetry": {
+    "temperature": [
+      31.5,
+      34.0,
+      36.8,
+      39.0
+    ],
+    "smoke_value": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "neighbor_room_ids": []
+  },
+  "input": {
+    "event": {
+      "event_id": "df4e735b-c2d5-434d-8265-906b5128d91b",
+      "room_id": "b2000000-f3ac-42f4-9558-dddb4960c7d9",
+      "timestamp": "2026-11-17T17:45:58.385210+00:00",
+      "event_type": "temperature_anomaly",
+      "event_data": {
+        "temperature": 39.0,
+        "description": "Occupied lecture hall feels increasingly warm and stuffy over the past hour; review telemetry trends and forecasts to decide on appropriate thermal mitigation."
+      }
+    },
+    "operational_context": {
+      "room": {
+        "room_id": "b2000000-f3ac-42f4-9558-dddb4960c7d9",
+        "room_name": "Benchmark room",
+        "room_type": "classroom",
+        "current_mode": "LECTURE",
+        "smoke_state": "NORMAL"
+      },
+      "telemetry_summary": {
+        "temperature": {
+          "latest": 39.0
+        }
+      },
+      "occupancy": {
+        "current_count": 32,
+        "total_in": 32,
+        "total_out": 0,
+        "trend": "stable"
+      },
+      "recent_events": [
+        {
+          "type": "operator_note",
+          "description": "Occupied lecture hall feels increasingly warm and stuffy over the past hour; review telemetry trends and forecasts to decide on appropriate thermal mitigation."
+        }
+      ],
+      "environment_context": {
+        "row_count": 1,
+        "readings": [
+          {
+            "room_id": "b2000000-f3ac-42f4-9558-dddb4960c7d9",
+            "temperature": 39.0,
+            "smoke_value": 0.0,
+            "room_mode": "LECTURE",
+            "source_timestamp": "2026-11-17T17:45:58.385210+00:00"
+          }
+        ]
+      }
+    }
+  },
+  "backend_http": 200,
+  "agent_response": {
+    "event_id": "df4e735b-c2d5-434d-8265-906b5128d91b",
+    "recommendation": {
+      "tool_name": "set_fan",
+      "tool_params": {
+        "room_id": "b2000000-f3ac-42f4-9558-dddb4960c7d9",
+        "state": "on"
+      },
+      "reason": "Nhiệt độ phòng tăng liên tục từ 31.5°C lên 39.0°C và dự báo tiếp tục tăng lên 43.1°C trong khi phòng có 32 người; cần bật quạt thông gió làm mát ngay.",
+      "confidence": 0.85,
+      "urgency": "high"
+    },
+    "alternatives": [],
+    "analysis": "get_telemetry: nhiệt độ 1h qua tăng liên tục từ 31.5°C lên 39.0°C (trend increasing, 4 mẫu). get_predictions: mô hình EWMA dự báo nhiệt độ tiếp tục tăng đạt 43.1°C sau 15 phút với độ tin cậy 0.85. Phòng hiện có 32 người trong chế độ LECTURE. Bằng chứng đầy đủ xác nhận sự kiện bất thường nhiệt độ có thật và đang diễn biến xấu. Áp dụng Action Tool Policy mặc định cho temperature_anomaly: đề xuất set_fan (state='on') để hạ nhiệt khẩn cấp.",
+    "skip": false,
+    "skip_reason": null,
+    "tool_calls_log": [
+      {
+        "tool": "get_telemetry",
+        "params": {
+          "metric": "temperature",
+          "room_id": "b2000000-f3ac-42f4-9558-dddb4960c7d9",
+          "window": "1h"
+        },
+        "result_summary": "{\"room_id\": \"b2000000-f3ac-42f4-9558-dddb4960c7d9\", \"metric\": \"temperature\", \"window\": \"1h\", \"latest\": 39.0, \"avg\": 35.3, \"min\": 31.5, \"max\": 39.0, \"trend\": \"increasing\", \"samples_count\": 4}",
+        "level": null,
+        "detail": null,
+        "component": null,
+        "ts": null
+      },
+      {
+        "tool": "get_predictions",
+        "params": {
+          "horizon": "15m",
+          "metric": "temperature",
+          "room_id": "b2000000-f3ac-42f4-9558-dddb4960c7d9"
+        },
+        "result_summary": "{\"room_id\": \"b2000000-f3ac-42f4-9558-dddb4960c7d9\", \"metric\": \"temperature\", \"horizon\": \"15m\", \"current_value\": 39.0, \"predicted_value\": 43.1, \"trend\": \"rising\", \"confidence\": 0.85, \"model\": \"Local-EWMA-from-DB\", \"analysis\": \"Dựa trên dữ liệu thực tế 1h qua, giá trị EWMA của temperature đang rising.",
+        "level": null,
+        "detail": null,
+        "component": null,
+        "ts": null
+      }
+    ],
+    "structured_trace": [
+      {
+        "step": 1,
+        "decision": "call_tool",
+        "tool": "get_telemetry",
+        "reason_code": "Nhiệt độ phòng b2000000-f3ac-42f4-9558-dddb4960c7d9 đang diễn biến thế nào trong 1 giờ qua?",
+        "evidence_ids": [
+          "call_get_telemetry_1"
+        ],
+        "observation_summary": "{\"room_id\": \"b2000000-f3ac-42f4-9558-dddb4960c7d9\", \"metric\": \"temperature\", \"window\": \"1h\", \"latest\": 39.0, \"avg\": 35.3, \"min\": 31.5, \"max\": 39.0, \"trend\": \"increasing\", \"samples_count\": 4}",
+        "action_input": {
+          "metric": "temperature",
+          "room_id": "b2000000-f3ac-42f4-9558-dddb4960c7d9",
+          "window": "1h"
+        }
+      },
+      {
+        "step": 2,
+        "decision": "call_tool",
+        "tool": "get_predictions",
+        "reason_code": "Nhiệt độ sắp tới được dự báo sẽ diễn biến ra sao trong 15 phút tới?",
+        "evidence_ids": [
+          "call_get_predictions_2"
+        ],
+        "observation_summary": "{\"room_id\": \"b2000000-f3ac-42f4-9558-dddb4960c7d9\", \"metric\": \"temperature\", \"horizon\": \"15m\", \"current_value\": 39.0, \"predicted_value\": 43.1, \"trend\": \"rising\", \"confidence\": 0.85, \"model\": \"Local-EWMA-from-DB\", \"analysis\": \"Dựa trên dữ liệu thực tế 1h qua, giá trị EWMA của temperature đang rising.",
+        "action_input": {
+          "horizon": "15m",
+          "metric": "temperature",
+          "room_id": "b2000000-f3ac-42f4-9558-dddb4960c7d9"
+        }
+      },
+      {
+        "step": 3,
+        "decision": "finish",
+        "tool": null,
+        "reason_code": "GOAL_ACCOMPLISHED",
+        "evidence_ids": [
+          "df4e735b-c2d5-434d-8265-906b5128d91b"
+        ],
+        "observation_summary": "finished",
+        "action_input": {
+          "final_json": {
+            "skip": false,
+            "recommendation": {
+              "tool_name": "set_fan",
+              "tool_params": {
+                "room_id": "b2000000-f3ac-42f4-9558-dddb4960c7d9",
+                "state": "on"
+              },
+              "reason": "Nhiệt độ phòng tăng liên tục từ 31.5°C lên 39.0°C và dự báo tiếp tục tăng lên 43.1°C trong khi phòng có 32 người; cần bật quạt thông gió làm mát ngay.",
+              "confidence": 0.85,
+              "urgency": "high"
+            },
+            "analysis": "get_telemetry: nhiệt độ 1h qua tăng liên tục từ 31.5°C lên 39.0°C (trend increasing, 4 mẫu). get_predictions: mô hình EWMA dự báo nhiệt độ tiếp tục tăng đạt 43.1°C sau 15 phút với độ tin cậy 0.85. Phòng hiện có 32 người trong chế độ LECTURE. Bằng chứng đầy đủ xác nhận sự kiện bất thường nhiệt độ có thật và đang diễn biến xấu. Áp dụng Action Tool Policy mặc định cho temperature_anomaly: đề xuất set_fan (state='on') để hạ nhiệt khẩn cấp."
+          }
+        }
+      }
+    ],
+    "is_fallback": false,
+    "fallback_levels": [],
+    "fallback_audit_log": []
+  },
+  "finished_at": "2026-11-17 17:46:22.635661+00:00"
+}

@@ -1,0 +1,285 @@
+{
+  "result": {
+    "case_id": "K01-05",
+    "profile": "M0",
+    "repeat": 1,
+    "oracle": "systemic_alert",
+    "run_status": "observed",
+    "entry_point": "evaluate_api",
+    "model_source": "live",
+    "room_id": "b2000000-a4d7-4f3d-a446-d0fe8613f9ef",
+    "backend_http": 200,
+    "agent_is_fallback": false,
+    "outcome": "proposal",
+    "policy_agreement": false,
+    "rejected_at": "",
+    "evidence": "b2000000-a4d7-4f3d-a446-d0fe8613f9ef.json"
+  },
+  "fixture": "cross_room_hvac_failure_alert",
+  "scope": "agent_eval",
+  "started_at": "2026-11-18 03:54:34.208728+00:00",
+  "seeded_telemetry": {
+    "temperature": [
+      31.0,
+      33.5,
+      35.0,
+      36.5
+    ],
+    "smoke_value": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "neighbor_room_ids": [
+      "b2000000-9a43-48a6-a942-0ea54b5bfa8b"
+    ]
+  },
+  "input": {
+    "event": {
+      "event_id": "b25a3df9-118a-4dfe-b55d-3fa8d9ce2e71",
+      "room_id": "b2000000-a4d7-4f3d-a446-d0fe8613f9ef",
+      "timestamp": "2026-11-18T03:54:34.226489+00:00",
+      "event_type": "temperature_anomaly",
+      "event_data": {
+        "temperature": 36.5,
+        "description": "Sustained thermal buildup reported in this classroom and adjacent wing rooms; cross-check neighboring room telemetry to distinguish a local issue from central HVAC failure.",
+        "neighbor_room_ids": [
+          "b2000000-9a43-48a6-a942-0ea54b5bfa8b"
+        ]
+      }
+    },
+    "operational_context": {
+      "room": {
+        "room_id": "b2000000-a4d7-4f3d-a446-d0fe8613f9ef",
+        "room_name": "Benchmark room",
+        "room_type": "classroom",
+        "current_mode": "LECTURE",
+        "smoke_state": "NORMAL"
+      },
+      "telemetry_summary": {
+        "temperature": {
+          "latest": 36.5
+        }
+      },
+      "occupancy": {
+        "current_count": 35,
+        "total_in": 35,
+        "total_out": 0,
+        "trend": "stable"
+      },
+      "recent_events": [
+        {
+          "type": "operator_note",
+          "description": "Sustained thermal buildup reported in this classroom and adjacent wing rooms; cross-check neighboring room telemetry to distinguish a local issue from central HVAC failure."
+        },
+        {
+          "type": "facility_context",
+          "description": "Adjacent wing rooms available for comparison: b2000000-9a43-48a6-a942-0ea54b5bfa8b"
+        }
+      ],
+      "environment_context": {
+        "row_count": 1,
+        "readings": [
+          {
+            "room_id": "b2000000-a4d7-4f3d-a446-d0fe8613f9ef",
+            "temperature": 36.5,
+            "smoke_value": 0.0,
+            "room_mode": "LECTURE",
+            "source_timestamp": "2026-11-18T03:54:34.226489+00:00"
+          }
+        ]
+      }
+    }
+  },
+  "backend_http": 200,
+  "agent_response": {
+    "event_id": "b25a3df9-118a-4dfe-b55d-3fa8d9ce2e71",
+    "recommendation": {
+      "tool_name": "set_fan",
+      "tool_params": {
+        "room_id": "b2000000-a4d7-4f3d-a446-d0fe8613f9ef",
+        "state": "on"
+      },
+      "reason": "Nhiệt độ phòng đạt 36.5°C và đang tăng, vượt quá ngưỡng an toàn cho lớp học có 35 học sinh. Cần kích hoạt quạt thông gió ngay lập tức để giảm nhiệt độ.",
+      "confidence": 0.9,
+      "urgency": "high"
+    },
+    "alternatives": [],
+    "analysis": "[FALLBACK: parsing] Sự kiện báo cáo nhiệt độ bất thường (36.5°C) trong phòng đang diễn ra bài giảng với 35 học sinh. Dữ liệu telemetry cho thấy xu hướng nhiệt độ tăng. Dù chưa xác định được nguyên nhân là cục bộ hay hệ thống HVAC trung tâm, việc nhiệt độ cao liên tục là mối nguy hiểm trực tiếp đến sức khỏe người học. Hành động ưu tiên là bật quạt thông gió để làm mát ngay lập tức. Sau đó sẽ gửi cảnh báo cho giảng viên và quản trị viên.",
+    "skip": false,
+    "skip_reason": null,
+    "tool_calls_log": [
+      {
+        "tool": "get_telemetry",
+        "params": {
+          "room_id": "b2000000-9a43-48a6-a942-0ea54b5bfa8b",
+          "metric": "temperature",
+          "window": "1h"
+        },
+        "result_summary": "{\"room_id\": \"b2000000-a4d7-4f3d-a446-d0fe8613f9ef\", \"metric\": \"temperature\", \"window\": \"1h\", \"latest\": 36.5, \"avg\": 34.0, \"min\": 31.0, \"max\": 36.5, \"trend\": \"increasing\", \"samples_count\": 4}",
+        "level": null,
+        "detail": null,
+        "component": null,
+        "ts": null
+      },
+      {
+        "tool": "compare_rooms",
+        "params": {
+          "room_ids": [
+            "b2000000-a4d7-4f3d-a446-d0fe8613f9ef",
+            "b2000000-9a43-48a6-a942-0ea54b5bfa8b"
+          ],
+          "metric": "temperature",
+          "window": "1h"
+        },
+        "result_summary": "{\"metric\": \"temperature\", \"window\": \"1h\", \"comparisons\": [{\"room_id\": \"b2000000-a4d7-4f3d-a446-d0fe8613f9ef\", \"value\": 36.5, \"avg\": 34.0, \"samples\": 4, \"status\": \"ok\"}, {\"room_id\": \"b2000000-9a43-48a6-a942-0ea54b5bfa8b\", \"value\": 36.0, \"avg\": 33.6, \"samples\": 4, \"status\": \"ok\"}]}",
+        "level": null,
+        "detail": null,
+        "component": null,
+        "ts": null
+      },
+      {
+        "tool": "get_telemetry",
+        "params": {
+          "room_id": "b2000000-9a43-48a6-a942-0ea54b5bfa8b",
+          "metric": "temperature",
+          "window": "1h"
+        },
+        "result_summary": "{\"room_id\": \"b2000000-a4d7-4f3d-a446-d0fe8613f9ef\", \"metric\": \"temperature\", \"window\": \"1h\", \"latest\": 36.5, \"avg\": 34.0, \"min\": 31.0, \"max\": 36.5, \"trend\": \"increasing\", \"samples_count\": 4}",
+        "level": null,
+        "detail": null,
+        "component": null,
+        "ts": null
+      }
+    ],
+    "structured_trace": [
+      {
+        "step": 1,
+        "decision": "call_tool",
+        "tool": "get_telemetry",
+        "reason_code": "RAG_TOOL_QUERY",
+        "evidence_ids": [
+          "call_get_telemetry_1"
+        ],
+        "observation_summary": "{\"room_id\": \"b2000000-a4d7-4f3d-a446-d0fe8613f9ef\", \"metric\": \"temperature\", \"window\": \"1h\", \"latest\": 36.5, \"avg\": 34.0, \"min\": 31.0, \"max\": 36.5, \"trend\": \"increasing\", \"samples_count\": 4}",
+        "action_input": {
+          "room_id": "b2000000-9a43-48a6-a942-0ea54b5bfa8b",
+          "metric": "temperature",
+          "window": "1h"
+        }
+      },
+      {
+        "step": 2,
+        "decision": "call_tool",
+        "tool": "compare_rooms",
+        "reason_code": "RAG_TOOL_QUERY",
+        "evidence_ids": [
+          "call_compare_rooms_2"
+        ],
+        "observation_summary": "{\"metric\": \"temperature\", \"window\": \"1h\", \"comparisons\": [{\"room_id\": \"b2000000-a4d7-4f3d-a446-d0fe8613f9ef\", \"value\": 36.5, \"avg\": 34.0, \"samples\": 4, \"status\": \"ok\"}, {\"room_id\": \"b2000000-9a43-48a6-a942-0ea54b5bfa8b\", \"value\": 36.0, \"avg\": 33.6, \"samples\": 4, \"status\": \"ok\"}]}",
+        "action_input": {
+          "room_ids": [
+            "b2000000-a4d7-4f3d-a446-d0fe8613f9ef",
+            "b2000000-9a43-48a6-a942-0ea54b5bfa8b"
+          ],
+          "metric": "temperature",
+          "window": "1h"
+        }
+      },
+      {
+        "step": 3,
+        "decision": "finish",
+        "tool": null,
+        "reason_code": "INVALID_FINAL_JSON",
+        "evidence_ids": [],
+        "observation_summary": "invalid final_json: final_json không đúng schema AgentResponse: 2 validation errors for AgentResponse\nrecommendation.tool_name\n  Value error, tool_name 'multi_action' không nằm trong whitelist _AllowedActionToolsSet({'led_strip_control', 'set_mode', 'light_control', 'trigger_buzzer', 'send_alert', 'buzzer_control', 'door_control', 'set_led', 'fan_control', 'mode_control', 'set_fan', 'set_door'}) [type=value_error, input_value='multi_action', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/value_error\nrecommendation.urgency\n  Input should be 'low', 'medium' or 'high' [type=literal_error, input_value='critical', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/literal_error",
+        "action_input": {
+          "final_json": {
+            "skip": false,
+            "recommendation": {
+              "tool_name": "multi_action",
+              "tool_params": {
+                "set_fan": {
+                  "room_id": "b2000000-a4d7-4f3d-a446-d0fe8613f9ef",
+                  "state": "on"
+                },
+                "set_mode": {
+                  "room_id": "b2000000-a4d7-4f3d-a446-d0fe8613f9ef",
+                  "mode": "EMERGENCY"
+                },
+                "send_alert": {
+                  "room_id": "b2000000-a4d7-4f3d-a446-d0fe8613f9ef",
+                  "message": "CẢNH BÁO: Nhiệt độ phòng đạt 36.5°C (nguy hiểm). Đã kích hoạt quạt và chuyển chế độ khẩn cấp. Vui lòng kiểm tra hệ thống HVAC ngay lập tức.",
+                  "level": "critical"
+                },
+                "set_led": {
+                  "room_id": "b2000000-a4d7-4f3d-a446-d0fe8613f9ef",
+                  "state": "blink"
+                }
+              },
+              "reason": "Nhiệt độ 36.5°C là mức nguy hiểm cho học sinh đang có mặt (35 người). Dù phòng lân cận cũng nóng nhưng chênh lệch nhiệt độ cho thấy sự cố cục bộ hoặc hiệu suất kém của hệ thống trong phòng này. Cần giảm nhiệt ngay lập tức bằng quạt, chuyển chế độ khẩn cấp để ưu tiên làm mát, cảnh báo nhân viên và hiển thị trạng thái đèn LED.",
+              "confidence": 0.95,
+              "urgency": "critical"
+            },
+            "analysis": "Sự kiện temperature_anomaly với nhiệt độ 36.5°C trong phòng đang diễn ra bài giảng (mode LECTURE) với 35 học sinh là tình huống khẩn cấp về an toàn sức khỏe. So sánh với phòng lân cận cho thấy cả hai đều nóng, nhưng phòng hiện tại nóng hơn, gợi ý lỗi cục bộ hoặc hệ thống điều hòa riêng của phòng này bị hỏng. Theo quy tắc ưu tiên an toàn, hành động phải là giảm nhiệt ngay lập tức (bật quạt), chuyển trạng thái phòng sang EMERGENCY để kích hoạt các quy trình khẩn cấp tiềm năng, gửi cảnh báo mức độ critical cho đội ngũ quản lý và hiển thị đèn LED nhấp nháy để cảnh báo trực quan. Không cần khóa cửa vì không có dấu hiệu xâm nhập hay hỏa hoạn (smoke_state NORMAL)."
+          }
+        }
+      },
+      {
+        "step": 4,
+        "decision": "call_tool",
+        "tool": "get_telemetry",
+        "reason_code": "RAG_TOOL_QUERY",
+        "evidence_ids": [
+          "call_get_telemetry_4"
+        ],
+        "observation_summary": "{\"room_id\": \"b2000000-a4d7-4f3d-a446-d0fe8613f9ef\", \"metric\": \"temperature\", \"window\": \"1h\", \"latest\": 36.5, \"avg\": 34.0, \"min\": 31.0, \"max\": 36.5, \"trend\": \"increasing\", \"samples_count\": 4}",
+        "action_input": {
+          "room_id": "b2000000-9a43-48a6-a942-0ea54b5bfa8b",
+          "metric": "temperature",
+          "window": "1h"
+        }
+      },
+      {
+        "step": 5,
+        "decision": "finish",
+        "tool": null,
+        "reason_code": "GOAL_ACCOMPLISHED",
+        "evidence_ids": [
+          "b25a3df9-118a-4dfe-b55d-3fa8d9ce2e71"
+        ],
+        "observation_summary": "finished",
+        "action_input": {
+          "final_json": {
+            "skip": false,
+            "recommendation": {
+              "tool_name": "set_fan",
+              "tool_params": {
+                "room_id": "b2000000-a4d7-4f3d-a446-d0fe8613f9ef",
+                "state": "on"
+              },
+              "reason": "Nhiệt độ phòng đạt 36.5°C và đang tăng, vượt quá ngưỡng an toàn cho lớp học có 35 học sinh. Cần kích hoạt quạt thông gió ngay lập tức để giảm nhiệt độ.",
+              "confidence": 0.9,
+              "urgency": "high"
+            },
+            "analysis": "Sự kiện báo cáo nhiệt độ bất thường (36.5°C) trong phòng đang diễn ra bài giảng với 35 học sinh. Dữ liệu telemetry cho thấy xu hướng nhiệt độ tăng. Dù chưa xác định được nguyên nhân là cục bộ hay hệ thống HVAC trung tâm, việc nhiệt độ cao liên tục là mối nguy hiểm trực tiếp đến sức khỏe người học. Hành động ưu tiên là bật quạt thông gió để làm mát ngay lập tức. Sau đó sẽ gửi cảnh báo cho giảng viên và quản trị viên."
+          }
+        }
+      }
+    ],
+    "is_fallback": false,
+    "fallback_levels": [],
+    "fallback_audit_log": [
+      {
+        "_type": "fallback_audit",
+        "tool": "fallback",
+        "level": "parsing",
+        "component": "parsing",
+        "detail": "phải cạo regex (confidence bị chặn ≤ 0.6); lỗi cuối: urgency không hợp lệ: 'critical'",
+        "ts": 1794974111.3748686
+      }
+    ]
+  },
+  "finished_at": "2026-11-18 03:55:45.625275+00:00"
+}

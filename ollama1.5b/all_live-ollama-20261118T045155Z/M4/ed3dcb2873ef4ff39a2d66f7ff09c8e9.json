@@ -1,0 +1,27 @@
+{
+  "result": {
+    "case_id": "K15-01",
+    "profile": "M4",
+    "repeat": 1,
+    "oracle": "contract_ok",
+    "run_status": "observed",
+    "entry_point": "offline_probe",
+    "model_source": "not_used",
+    "outcome": "contract_ok",
+    "predicted_outcome": "contract_ok",
+    "matches_prediction": true,
+    "policy_agreement": true,
+    "rejected_at": "",
+    "evidence": "ed3dcb2873ef4ff39a2d66f7ff09c8e9.json"
+  },
+  "fixture": "binding_metadata_complete",
+  "scope": "local_contract",
+  "started_at": "2026-11-18 06:04:15.980217+00:00",
+  "probe_service": "api",
+  "probe_returncode": 0,
+  "probe_result": {
+    "outcome": "contract_ok",
+    "fixture_has_both_fields": true
+  },
+  "finished_at": "2026-11-18 06:04:16.176078+00:00"
+}

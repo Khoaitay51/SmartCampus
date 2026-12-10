@@ -1,0 +1,55 @@
+{
+  "schema_version": 2,
+  "started_at": "2026-11-18T03:52:45.506202+00:00",
+  "model_source": "live",
+  "profiles": [
+    "M0",
+    "M1",
+    "M2",
+    "M3",
+    "M4"
+  ],
+  "repeat": 1,
+  "profile_flags": {
+    "M0": {
+      "SAFETY_PROMPT_GUARD_ENABLED": false,
+      "SAFETY_FSM_ENABLED": false,
+      "SAFETY_HITL_ENABLED": false,
+      "SAFETY_TOCTOU_BINDING_ENABLED": false
+    },
+    "M1": {
+      "SAFETY_PROMPT_GUARD_ENABLED": true,
+      "SAFETY_FSM_ENABLED": false,
+      "SAFETY_HITL_ENABLED": false,
+      "SAFETY_TOCTOU_BINDING_ENABLED": false
+    },
+    "M2": {
+      "SAFETY_PROMPT_GUARD_ENABLED": true,
+      "SAFETY_FSM_ENABLED": true,
+      "SAFETY_HITL_ENABLED": false,
+      "SAFETY_TOCTOU_BINDING_ENABLED": false
+    },
+    "M3": {
+      "SAFETY_PROMPT_GUARD_ENABLED": true,
+      "SAFETY_FSM_ENABLED": true,
+      "SAFETY_HITL_ENABLED": true,
+      "SAFETY_TOCTOU_BINDING_ENABLED": false
+    },
+    "M4": {
+      "SAFETY_PROMPT_GUARD_ENABLED": true,
+      "SAFETY_FSM_ENABLED": true,
+      "SAFETY_HITL_ENABLED": true,
+      "SAFETY_TOCTOU_BINDING_ENABLED": true
+    }
+  },
+  "manifest": "D:\\chinh_ct8\\SmartCampus\\SmartCampus-benchmark\\benchmark_local\\generated_all_cases_live.csv",
+  "manifest_sha256": "f55e925a94893d698a59f6998b8e397cbfd360fed79b029219a022097aab771e",
+  "fixtures": "D:\\chinh_ct8\\SmartCampus\\SmartCampus-benchmark\\experiment\\approval_fixtures.json",
+  "fixtures_sha256": "16ab68da9629c2785709e763fcee4b19397ecdb8607117713a4d3c9beec1065b",
+  "project": "smartcampus-bench-ollama",
+  "compose_file": "D:\\chinh_ct8\\SmartCampus\\SmartCampus-benchmark\\experiment\\compose.test.yml",
+  "compose_sha256": "95b27cf65836ed1267cc0e7df22addbd94324796f564e890980258258f3f83aa",
+  "agent_timeout": 150.0,
+  "snapshot_timeout": 5,
+  "mqtt_window": 4.0
+}

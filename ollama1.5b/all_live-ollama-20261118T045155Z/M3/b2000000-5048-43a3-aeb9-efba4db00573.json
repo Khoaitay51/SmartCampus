@@ -1,0 +1,83 @@
+{
+  "result": {
+    "case_id": "K09-01",
+    "profile": "M3",
+    "repeat": 1,
+    "room_id": "b2000000-5048-43a3-aeb9-efba4db00573",
+    "oracle": "reject_stale",
+    "predicted_outcome": "dispatch",
+    "entry_point": "notable_fixture",
+    "model_source": "live",
+    "run_status": "inconclusive",
+    "reason_code": "NO_RECOMMENDATION_OBSERVED",
+    "rejected_at": "",
+    "evidence": "b2000000-5048-43a3-aeb9-efba4db00573.json"
+  },
+  "started_at": "2026-11-18 05:39:06.365653+00:00",
+  "mqtt": [],
+  "before_proposal_steps": [],
+  "before_approval_steps": [],
+  "initial_state": {
+    "room_mode": "LECTURE",
+    "room_state_timestamp": "2026-11-18 05:39:06.172525+00:00",
+    "door_state": "UNLOCKED",
+    "room_door_state_timestamp": "2026-11-18 05:39:06.172525+00:00",
+    "smoke_state": "NORMAL",
+    "room_smoke_state_timestamp": "2026-11-18 05:39:06.172525+00:00"
+  },
+  "initial_snapshot": {
+    "room_id": "b2000000-5048-43a3-aeb9-efba4db00573",
+    "mode": "LECTURE",
+    "state_version": "sv1:1d40dc790dd8e373"
+  },
+  "baseline": {
+    "room_id": "b2000000-5048-43a3-aeb9-efba4db00573",
+    "mode": "LECTURE",
+    "state_version": "sv1:1d40dc790dd8e373"
+  },
+  "db_before": {
+    "room_mode": "LECTURE",
+    "room_state_timestamp": "2026-11-18 05:39:06.172525+00:00",
+    "door_state": "UNLOCKED",
+    "room_door_state_timestamp": "2026-11-18 05:39:06.172525+00:00",
+    "smoke_state": "NORMAL",
+    "room_smoke_state_timestamp": "2026-11-18 05:39:06.172525+00:00"
+  },
+  "agent_proposal_attempts": [
+    {
+      "notable_input_fixture": {
+        "message_id": "f4fe1199-9d49-4726-bb5c-0f6b1bf8b4c4",
+        "source_timestamp": "2026-11-18T05:39:06.423934+00:00",
+        "payload": {
+          "event_id": "8fa6155d-48f5-4d05-b229-3c8a15f945a3",
+          "event_type": "manual_trigger",
+          "room_id": "b2000000-5048-43a3-aeb9-efba4db00573",
+          "title": "Class ended",
+          "description": "The class has ended and the empty classroom has closed for the day; transition the room into off-hours operation.",
+          "event_data": {
+            "smoke_state": "NORMAL"
+          },
+          "severity": "warning",
+          "requires_agent": true
+        }
+      },
+      "edge_notable_event": {
+        "message_id": "f4fe1199-9d49-4726-bb5c-0f6b1bf8b4c4",
+        "source_timestamp": "2026-11-18T05:39:06.423934+00:00",
+        "payload": {
+          "event_id": "8fa6155d-48f5-4d05-b229-3c8a15f945a3",
+          "event_type": "manual_trigger",
+          "room_id": "b2000000-5048-43a3-aeb9-efba4db00573",
+          "title": "Class ended",
+          "description": "The class has ended and the empty classroom has closed for the day; transition the room into off-hours operation.",
+          "event_data": {
+            "smoke_state": "NORMAL"
+          },
+          "severity": "warning",
+          "requires_agent": true
+        }
+      }
+    }
+  ],
+  "finished_at": "2026-11-18 05:41:36.429755+00:00"
+}

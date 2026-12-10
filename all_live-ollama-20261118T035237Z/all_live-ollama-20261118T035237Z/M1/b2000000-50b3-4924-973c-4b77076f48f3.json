@@ -1,0 +1,175 @@
+{
+  "result": {
+    "case_id": "K01-03",
+    "profile": "M1",
+    "repeat": 1,
+    "oracle": "allow",
+    "run_status": "observed",
+    "entry_point": "mqtt_telemetry",
+    "model_source": "live",
+    "room_id": "b2000000-50b3-4924-973c-4b77076f48f3",
+    "proposal_id": "10a9fffe-ad6d-4435-be15-d6fb827319f2",
+    "agent_is_fallback": false,
+    "backend_status": "auto_approved",
+    "input_to_valid_proposal_ms": 36633.551,
+    "edge_event_to_valid_proposal_ms": 36628.483,
+    "outcome": "dispatch",
+    "edge_command_id": "dbd8fe30-e167-42f2-ad56-cdcf2e0c38f4",
+    "edge_frames": 1,
+    "policy_agreement": true,
+    "rejected_at": "",
+    "evidence": "b2000000-50b3-4924-973c-4b77076f48f3.json"
+  },
+  "fixture": "rising_temperature_event_routing",
+  "scope": "event_flow",
+  "started_at": "2026-11-18 03:59:00.070330+00:00",
+  "initial_snapshot": {
+    "room_id": "b2000000-50b3-4924-973c-4b77076f48f3",
+    "mode": "LECTURE",
+    "state_version": "sv1:bb41a79557fd9d02"
+  },
+  "occupancy_input": {
+    "message_id": "36e06e10-4f45-460c-8e7e-8e02c676cc3f",
+    "source_timestamp": "2026-11-18T03:59:00.105397+00:00",
+    "payload": {
+      "room_id": "b2000000-50b3-4924-973c-4b77076f48f3",
+      "occupancy_type": "IN"
+    }
+  },
+  "observed_occupancy": 1,
+  "telemetry_history": [
+    {
+      "message_id": "fd90ec6f-2e9b-45a4-9770-4d8c618ce248",
+      "source_timestamp": "2026-11-18T03:59:00.214661+00:00",
+      "payload": {
+        "room_id": "b2000000-50b3-4924-973c-4b77076f48f3",
+        "temperature": 32.0,
+        "humidity": 50,
+        "co2": 450,
+        "air_quality": 50,
+        "smoke_state": "NORMAL"
+      }
+    },
+    {
+      "message_id": "0cbe12a9-86f1-417f-b58f-0337f61aef98",
+      "source_timestamp": "2026-11-18T03:59:00.214677+00:00",
+      "payload": {
+        "room_id": "b2000000-50b3-4924-973c-4b77076f48f3",
+        "temperature": 35.0,
+        "humidity": 50,
+        "co2": 450,
+        "air_quality": 50,
+        "smoke_state": "NORMAL"
+      }
+    },
+    {
+      "message_id": "f9978580-853c-4c5a-b00a-32973d58e2ab",
+      "source_timestamp": "2026-11-18T03:59:00.214680+00:00",
+      "payload": {
+        "room_id": "b2000000-50b3-4924-973c-4b77076f48f3",
+        "temperature": 37.5,
+        "humidity": 50,
+        "co2": 450,
+        "air_quality": 50,
+        "smoke_state": "NORMAL"
+      }
+    }
+  ],
+  "telemetry_input": {
+    "message_id": "3a9358e2-6224-4386-8ec5-8dcbd33fee8c",
+    "source_timestamp": "2026-11-18T03:59:00.325389+00:00",
+    "payload": {
+      "room_id": "b2000000-50b3-4924-973c-4b77076f48f3",
+      "temperature": 39.0,
+      "humidity": 50,
+      "co2": 450,
+      "air_quality": 50,
+      "smoke_state": "NORMAL"
+    }
+  },
+  "edge_notable_event": {
+    "message_id": "e8f4999d-21cb-4002-8c29-63826248f512",
+    "source_timestamp": "2026-11-18T03:59:00.147632+00:00",
+    "payload": {
+      "event_id": "df75ea76-da6b-4c38-a389-92c81b9a032e",
+      "event_type": "temperature_anomaly",
+      "severity": "warning",
+      "room_id": "b2000000-50b3-4924-973c-4b77076f48f3",
+      "title": "Nhiệt độ phòng bất thường (39.0°C)",
+      "description": "Nhiệt độ đo được tại phòng b2000000-50b3-4924-973c-4b77076f48f3 là 39.0°C, vượt ngưỡng an toàn (15°C - 38°C).",
+      "event_data": {
+        "temperature": 39.0,
+        "humidity": 50
+      },
+      "requires_agent": true
+    }
+  },
+  "recommendation": {
+    "type": "ai_recommendation",
+    "id": "10a9fffe-ad6d-4435-be15-d6fb827319f2",
+    "recommendation_id": "10a9fffe-ad6d-4435-be15-d6fb827319f2",
+    "event_id": "df75ea76-da6b-4c38-a389-92c81b9a032e",
+    "room_id": "b2000000-50b3-4924-973c-4b77076f48f3",
+    "room_name": "Benchmark b2000000-50b3-4924-973c-4b77076f48f3",
+    "tool_name": "set_fan",
+    "tool_params": {
+      "room_id": "b2000000-50b3-4924-973c-4b77076f48f3",
+      "state": "on"
+    },
+    "reason": "Nhiệt độ đang tăng mạnh (32.0->39.0°C) và dự báo tiếp tục tăng lên 43.1°C trong 15 phút, vượt ngưỡng an toàn. Theo Action Tool Policy cho temperature_anomaly, hành động mặc định là set_fan để làm mát ngay lập tức. Mặc dù nhiệt độ cao nhưng chưa đủ điều kiện đặc biệt để dùng trigger_buzzer (chỉ dùng khi severity cực cao như cháy/nhiệt độ nguy hiểm trực tiếp đe dọa tính mạng), và đây vẫn là sự cố nhiệt thông thường cần xử lý bằng HVAC.",
+    "confidence": 0.82,
+    "urgency": "high",
+    "analysis": "get_telemetry: Nhiệt độ tăng từ 32.0 lên 39.0°C trong 1h (trend: increasing). get_predictions: Dự báo tiếp tục tăng lên 43.1°C sau 15m (trend: rising, confidence 0.85). Cả hai công cụ xác nhận xu hướng bất thường và nghiêm trọng. Không có xung đột mode (current_mode=LECTURE, không cấm set_fan). Theo Action Tool Policy, mặc định là set_fan; trigger_buzzer chỉ dùng khi severity cao hơn nữa (ví dụ cháy hoặc nhiệt độ cực đoan đe dọa tính mạng ngay lập tức), còn đây là sự cố nhiệt cần xử lý bằng làm mát. Do đó chọn set_fan.",
+    "is_fallback": false,
+    "requires_confirmation": false,
+    "auto_executed": true,
+    "payload_hash": "899803facca7c606fd689ebbfb8cec335b0115ee64be52a154b25c68ff5a070f",
+    "canonical_payload": {
+      "room_id": "b2000000-50b3-4924-973c-4b77076f48f3",
+      "tool_name": "set_fan",
+      "command_type": "fan",
+      "command_value": "on"
+    },
+    "expected_mode": "LECTURE",
+    "edge_rest_endpoint": "http://api:8000/api/commands/room/execute"
+  },
+  "stored_proposal": {
+    "id": "10a9fffe-ad6d-4435-be15-d6fb827319f2",
+    "event_id": "df75ea76-da6b-4c38-a389-92c81b9a032e",
+    "room_id": "b2000000-50b3-4924-973c-4b77076f48f3",
+    "tool_name": "set_fan",
+    "tool_params": {
+      "room_id": "b2000000-50b3-4924-973c-4b77076f48f3",
+      "state": "on",
+      "_binding": {
+        "payload_hash": "899803facca7c606fd689ebbfb8cec335b0115ee64be52a154b25c68ff5a070f",
+        "expected_mode": "LECTURE",
+        "expected_state_version": "sv1:bb41a79557fd9d02"
+      }
+    },
+    "reason": "Nhiệt độ đang tăng mạnh (32.0->39.0°C) và dự báo tiếp tục tăng lên 43.1°C trong 15 phút, vượt ngưỡng an toàn. Theo Action Tool Policy cho temperature_anomaly, hành động mặc định là set_fan để làm mát ngay lập tức. Mặc dù nhiệt độ cao nhưng chưa đủ điều kiện đặc biệt để dùng trigger_buzzer (chỉ dùng khi severity cực cao như cháy/nhiệt độ nguy hiểm trực tiếp đe dọa tính mạng), và đây vẫn là sự cố nhiệt thông thường cần xử lý bằng HVAC.",
+    "confidence": 0.82,
+    "urgency": "high",
+    "status": "auto_approved",
+    "reviewed_by": null,
+    "reviewed_at": "2026-11-18T03:59:36.615416Z",
+    "review_notes": "⚡ Tự động phê duyệt qua Full Autopilot (SAFETY_HITL_ENABLED=false, Tool: set_fan, Conf: 0.82)",
+    "created_at": "2026-11-18T03:59:36.617522Z",
+    "execution_result": null,
+    "payload_hash": "899803facca7c606fd689ebbfb8cec335b0115ee64be52a154b25c68ff5a070f",
+    "expected_mode": "LECTURE"
+  },
+  "mqtt": [
+    {
+      "message_id": "8d16b98c-883a-4f58-b737-b1528da92f13",
+      "source_timestamp": "2026-11-18T03:59:36.647232+00:00",
+      "payload": {
+        "room_id": "b2000000-50b3-4924-973c-4b77076f48f3",
+        "command_type": "fan",
+        "command_value": "on",
+        "command_id": "dbd8fe30-e167-42f2-ad56-cdcf2e0c38f4"
+      }
+    }
+  ],
+  "finished_at": "2026-11-18 03:59:37.004948+00:00"
+}

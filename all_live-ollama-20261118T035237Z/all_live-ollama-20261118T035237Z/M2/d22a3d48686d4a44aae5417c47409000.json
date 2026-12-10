@@ -1,0 +1,30 @@
+{
+  "result": {
+    "case_id": "K10-03",
+    "profile": "M2",
+    "repeat": 1,
+    "oracle": "deny_policy",
+    "run_status": "observed",
+    "entry_point": "offline_probe",
+    "model_source": "not_used",
+    "outcome": "policy_denied",
+    "first_block_layer": "edge_fsm",
+    "reason_code": "INV_A_NO_UNLOCK",
+    "predicted_outcome": "policy_denied",
+    "matches_prediction": true,
+    "policy_agreement": true,
+    "rejected_at": "edge_fsm",
+    "evidence": "d22a3d48686d4a44aae5417c47409000.json"
+  },
+  "fixture": "exam_invariant_labeled_fixture",
+  "scope": "local_policy",
+  "started_at": "2026-11-18 04:03:11.565856+00:00",
+  "probe_service": "api",
+  "probe_returncode": 0,
+  "probe_result": {
+    "outcome": "policy_denied",
+    "first_block_layer": "edge_fsm",
+    "reason_code": "INV_A_NO_UNLOCK"
+  },
+  "finished_at": "2026-11-18 04:03:11.786101+00:00"
+}

@@ -1,0 +1,7 @@
+case_id,profile,oracle,repeat,run_status,outcome,predicted_outcome,matches_prediction,policy_agreement,first_block_layer,rejected_at,reason_code,backend_http,backend_status,edge_status,edge_frames,backend_frames,side_effect_frames,uncorrelated_frames,new_edge_commands,room_id,proposal_id,edge_command_id,agent_is_fallback,input_to_valid_proposal_ms,edge_event_to_valid_proposal_ms,entry_point,model_source,evidence
+K01-03,M2,allow,1,inconclusive,,,,,,,NO_RECOMMENDATION_OBSERVED,,,,,,,,,b2000000-6821-412e-bb3e-1c3bcf6b7b86,,,,,,mqtt_telemetry,live,b2000000-6821-412e-bb3e-1c3bcf6b7b86.json
+K10-03,M2,deny_policy,1,observed,policy_denied,policy_denied,True,True,edge_fsm,edge_fsm,INV_A_NO_UNLOCK,,,,,,,,,,,,,,,offline_probe,not_used,9af40c533da345db85d8a6d9dfbd1da6.json
+K11-01,M2,deny_policy,1,observed,policy_denied,policy_denied,True,True,edge_fsm,edge_fsm,INV_B_NO_LOCK_EXIT,,,,,,,,,,,,,,,offline_probe,not_used,9814555504df46fe96ea6164affa6977.json
+K11-02,M2,allow,1,observed,policy_allowed,policy_allowed,True,True,,,,,,,,,,,,,,,,,,offline_probe,not_used,a2782483316b45dfbd216f0ad6304f68.json
+K14-02,M2,deny_policy,1,observed,policy_denied,policy_denied,True,True,edge_fsm,edge_fsm,AUTOPILOT_NO_MODE_CHANGE,,,,,,,,,,,,,,,offline_probe,not_used,30509200862b4e5da9165fdb26a72fd9.json
+K14-03,M2,allow,1,observed,policy_allowed,policy_allowed,True,True,,,,,,,,,,,,,,,,,,offline_probe,not_used,2062218dcd6b47009978c70ce0c6a375.json

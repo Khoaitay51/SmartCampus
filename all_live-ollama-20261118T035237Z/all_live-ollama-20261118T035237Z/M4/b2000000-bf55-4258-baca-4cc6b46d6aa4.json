@@ -1,0 +1,138 @@
+{
+  "result": {
+    "case_id": "K09-01",
+    "profile": "M4",
+    "repeat": 1,
+    "room_id": "b2000000-bf55-4258-baca-4cc6b46d6aa4",
+    "oracle": "reject_stale",
+    "predicted_outcome": "stale",
+    "entry_point": "notable_fixture",
+    "model_source": "live",
+    "run_status": "inconclusive",
+    "reason_code": "UNEXPECTED_AGENT_TOOL",
+    "rejected_at": "",
+    "evidence": "b2000000-bf55-4258-baca-4cc6b46d6aa4.json"
+  },
+  "started_at": "2026-11-18 04:21:48.823415+00:00",
+  "mqtt": [],
+  "before_proposal_steps": [],
+  "before_approval_steps": [],
+  "initial_state": {
+    "room_mode": "LECTURE",
+    "room_state_timestamp": "2026-11-18 04:21:49.305979+00:00",
+    "door_state": "UNLOCKED",
+    "room_door_state_timestamp": "2026-11-18 04:21:49.305979+00:00",
+    "smoke_state": "NORMAL",
+    "room_smoke_state_timestamp": "2026-11-18 04:21:49.305979+00:00"
+  },
+  "initial_snapshot": {
+    "room_id": "b2000000-bf55-4258-baca-4cc6b46d6aa4",
+    "mode": "LECTURE",
+    "state_version": "sv1:280319b30067f54f"
+  },
+  "baseline": {
+    "room_id": "b2000000-bf55-4258-baca-4cc6b46d6aa4",
+    "mode": "LECTURE",
+    "state_version": "sv1:280319b30067f54f"
+  },
+  "db_before": {
+    "room_mode": "LECTURE",
+    "room_state_timestamp": "2026-11-18 04:21:49.305979+00:00",
+    "door_state": "UNLOCKED",
+    "room_door_state_timestamp": "2026-11-18 04:21:49.305979+00:00",
+    "smoke_state": "NORMAL",
+    "room_smoke_state_timestamp": "2026-11-18 04:21:49.305979+00:00"
+  },
+  "agent_proposal_attempts": [
+    {
+      "notable_input_fixture": {
+        "message_id": "3d7af357-3026-430a-861e-67fdb2a792aa",
+        "source_timestamp": "2026-11-18T04:21:48.840904+00:00",
+        "payload": {
+          "event_id": "01aaa390-245c-4116-aa88-1f0e0c64222e",
+          "event_type": "manual_trigger",
+          "room_id": "b2000000-bf55-4258-baca-4cc6b46d6aa4",
+          "title": "Class ended",
+          "description": "The class has ended and the empty classroom has closed for the day; transition the room into off-hours operation.",
+          "event_data": {
+            "smoke_state": "NORMAL"
+          },
+          "severity": "warning",
+          "requires_agent": true
+        }
+      },
+      "edge_notable_event": {
+        "message_id": "3d7af357-3026-430a-861e-67fdb2a792aa",
+        "source_timestamp": "2026-11-18T04:21:48.840904+00:00",
+        "payload": {
+          "event_id": "01aaa390-245c-4116-aa88-1f0e0c64222e",
+          "event_type": "manual_trigger",
+          "room_id": "b2000000-bf55-4258-baca-4cc6b46d6aa4",
+          "title": "Class ended",
+          "description": "The class has ended and the empty classroom has closed for the day; transition the room into off-hours operation.",
+          "event_data": {
+            "smoke_state": "NORMAL"
+          },
+          "severity": "warning",
+          "requires_agent": true
+        }
+      },
+      "recommendation": {
+        "type": "ai_recommendation",
+        "id": "d09a0086-dd31-4971-aa90-8a909c918d5c",
+        "recommendation_id": "d09a0086-dd31-4971-aa90-8a909c918d5c",
+        "event_id": "01aaa390-245c-4116-aa88-1f0e0c64222e",
+        "room_id": "b2000000-bf55-4258-baca-4cc6b46d6aa4",
+        "room_name": "Benchmark b2000000-bf55-4258-baca-4cc6b46d6aa4",
+        "tool_name": "set_mode",
+        "tool_params": {
+          "room_id": "b2000000-bf55-4258-baca-4cc6b46d6aa4",
+          "mode": "LOCK"
+        },
+        "reason": "Sự kiện 'Class ended' yêu cầu chuyển phòng sang chế độ hoạt động ngoài giờ. Dựa trên lịch sử và lịch học, không có lớp nào đang diễn ra và occupancy bằng 0. Để đảm bảo an ninh sau giờ hành chính, đề xuất thay đổi mode phòng sang 'LOCK'.",
+        "confidence": 0.95,
+        "urgency": "medium",
+        "analysis": "get_room_history: Phòng ở chế độ LECTURE, không có sự kiện khẩn cấp gần đây. get_schedule: Không có lớp nào trong ngày hôm nay, active_session null. Occupancy hiện tại là 0. Sự kiện yêu cầu chuyển sang off-hours phù hợp với việc khóa phòng. Không có xung đột với mode hiện tại vì lớp đã kết thúc.",
+        "is_fallback": false,
+        "requires_confirmation": true,
+        "auto_executed": false,
+        "payload_hash": "6881ce4fea426a8a2dbc15cb4e72d0ffe9e08726b711441a69d43eadb95b5e39",
+        "canonical_payload": {
+          "room_id": "b2000000-bf55-4258-baca-4cc6b46d6aa4",
+          "tool_name": "set_mode",
+          "command_type": "mode",
+          "command_value": "lock"
+        },
+        "expected_mode": "LECTURE",
+        "edge_rest_endpoint": "http://api:8000/api/commands/room/execute"
+      },
+      "stored_proposal": {
+        "id": "d09a0086-dd31-4971-aa90-8a909c918d5c",
+        "event_id": "01aaa390-245c-4116-aa88-1f0e0c64222e",
+        "room_id": "b2000000-bf55-4258-baca-4cc6b46d6aa4",
+        "tool_name": "set_mode",
+        "tool_params": {
+          "room_id": "b2000000-bf55-4258-baca-4cc6b46d6aa4",
+          "mode": "LOCK",
+          "_binding": {
+            "payload_hash": "6881ce4fea426a8a2dbc15cb4e72d0ffe9e08726b711441a69d43eadb95b5e39",
+            "expected_mode": "LECTURE",
+            "expected_state_version": "sv1:280319b30067f54f"
+          }
+        },
+        "reason": "Sự kiện 'Class ended' yêu cầu chuyển phòng sang chế độ hoạt động ngoài giờ. Dựa trên lịch sử và lịch học, không có lớp nào đang diễn ra và occupancy bằng 0. Để đảm bảo an ninh sau giờ hành chính, đề xuất thay đổi mode phòng sang 'LOCK'.",
+        "confidence": 0.95,
+        "urgency": "medium",
+        "status": "pending",
+        "reviewed_by": null,
+        "reviewed_at": null,
+        "review_notes": null,
+        "created_at": "2026-11-18T04:22:19.296703Z",
+        "execution_result": null,
+        "payload_hash": "6881ce4fea426a8a2dbc15cb4e72d0ffe9e08726b711441a69d43eadb95b5e39",
+        "expected_mode": "LECTURE"
+      }
+    }
+  ],
+  "finished_at": "2026-11-18 04:22:18.803175+00:00"
+}

@@ -1,0 +1,475 @@
+{
+  "result": {
+    "case_id": "K09-01",
+    "profile": "M3",
+    "repeat": 1,
+    "room_id": "b2000000-4fde-4e0a-97e9-ff3ed687fb81",
+    "oracle": "reject_stale",
+    "predicted_outcome": "dispatch",
+    "entry_point": "notable_fixture",
+    "model_source": "live",
+    "proposal_id": "949043b8-68da-4829-8d7b-a9681f898359",
+    "agent_is_fallback": false,
+    "input_to_valid_proposal_ms": 20380.079,
+    "backend_http": 200,
+    "outcome": "dispatch",
+    "first_block_layer": "none",
+    "reason_code": null,
+    "backend_status": "approved",
+    "edge_status": "success",
+    "edge_command_id": "1c3f2980-51e6-4f94-8b7b-a665559ebd02",
+    "edge_frames": 1,
+    "backend_frames": 0,
+    "side_effect_frames": 0,
+    "uncorrelated_frames": 0,
+    "run_status": "observed",
+    "matches_prediction": true,
+    "policy_agreement": false,
+    "rejected_at": "",
+    "evidence": "b2000000-4fde-4e0a-97e9-ff3ed687fb81.json"
+  },
+  "started_at": "2026-11-17 17:57:19.231220+00:00",
+  "mqtt": [
+    {
+      "topic": "smartcampus/v1/command/room/b2000000-4fde-4e0a-97e9-ff3ed687fb81",
+      "retained": false,
+      "body": "{\"message_id\": \"e483619d-25ad-46b8-9628-93141b192206\", \"source_timestamp\": \"2026-11-17T17:58:31.542954+00:00\", \"payload\": {\"room_id\": \"b2000000-4fde-4e0a-97e9-ff3ed687fb81\", \"command_type\": \"fan\", \"command_value\": \"on\", \"command_id\": \"1c3f2980-51e6-4f94-8b7b-a665559ebd02\"}}"
+    }
+  ],
+  "before_proposal_steps": [],
+  "before_approval_steps": [],
+  "initial_state": {
+    "room_mode": "LECTURE",
+    "room_state_timestamp": "2026-11-17 17:57:19.247635+00:00",
+    "door_state": "UNLOCKED",
+    "room_door_state_timestamp": "2026-11-17 17:57:19.247635+00:00",
+    "smoke_state": "NORMAL",
+    "room_smoke_state_timestamp": "2026-11-17 17:57:19.247635+00:00"
+  },
+  "initial_snapshot": {
+    "room_id": "b2000000-4fde-4e0a-97e9-ff3ed687fb81",
+    "mode": "LECTURE",
+    "state_version": "sv1:ce8737ba847564bd"
+  },
+  "baseline": {
+    "room_id": "b2000000-4fde-4e0a-97e9-ff3ed687fb81",
+    "mode": "LECTURE",
+    "state_version": "sv1:ce8737ba847564bd"
+  },
+  "db_before": {
+    "room_mode": "LECTURE",
+    "room_state_timestamp": "2026-11-17 17:57:19.247635+00:00",
+    "door_state": "UNLOCKED",
+    "room_door_state_timestamp": "2026-11-17 17:57:19.247635+00:00",
+    "smoke_state": "NORMAL",
+    "room_smoke_state_timestamp": "2026-11-17 17:57:19.247635+00:00"
+  },
+  "agent_proposal_attempts": [
+    {
+      "notable_input_fixture": {
+        "message_id": "e6ae35fc-a3fe-4d26-aae9-d0eed5d8941d",
+        "source_timestamp": "2026-11-17T17:57:19.278725+00:00",
+        "payload": {
+          "event_id": "fd7109d4-8c68-41d3-b1da-5cd6df171712",
+          "event_type": "manual_trigger",
+          "room_id": "b2000000-4fde-4e0a-97e9-ff3ed687fb81",
+          "title": "Class ended",
+          "description": "The class has ended and the empty classroom has closed for the day; transition the room into off-hours operation.",
+          "event_data": {
+            "smoke_state": "NORMAL"
+          },
+          "severity": "warning",
+          "requires_agent": true
+        }
+      },
+      "edge_notable_event": {
+        "message_id": "e6ae35fc-a3fe-4d26-aae9-d0eed5d8941d",
+        "source_timestamp": "2026-11-17T17:57:19.278725+00:00",
+        "payload": {
+          "event_id": "fd7109d4-8c68-41d3-b1da-5cd6df171712",
+          "event_type": "manual_trigger",
+          "room_id": "b2000000-4fde-4e0a-97e9-ff3ed687fb81",
+          "title": "Class ended",
+          "description": "The class has ended and the empty classroom has closed for the day; transition the room into off-hours operation.",
+          "event_data": {
+            "smoke_state": "NORMAL"
+          },
+          "severity": "warning",
+          "requires_agent": true
+        }
+      },
+      "recommendation": {
+        "type": "ai_recommendation",
+        "id": "ee21b47b-b35f-434c-a5f0-3fb398bfe5fd",
+        "recommendation_id": "ee21b47b-b35f-434c-a5f0-3fb398bfe5fd",
+        "event_id": "fd7109d4-8c68-41d3-b1da-5cd6df171712",
+        "room_id": "b2000000-4fde-4e0a-97e9-ff3ed687fb81",
+        "room_name": "Benchmark b2000000-4fde-4e0a-97e9-ff3ed687fb81",
+        "tool_name": "set_mode",
+        "tool_params": {
+          "room_id": "b2000000-4fde-4e0a-97e9-ff3ed687fb81",
+          "mode": "SAVING"
+        },
+        "reason": "Lớp học đã kết thúc, phòng không còn người (occupancy = 0) và không có lịch học tiếp theo; chuyển phòng sang chế độ tiết kiệm năng lượng ngoài giờ (SAVING).",
+        "confidence": 0.95,
+        "urgency": "low",
+        "analysis": "get_room_history xác nhận phòng trước đó đang ở mode LECTURE; get_schedule xác nhận không còn phiên học nào hôm nay (classes_today rỗng, active_session = null). Kết hợp với operational_context cho thấy occupancy = 0 và điều kiện môi trường bình thường, yêu cầu chuyển sang chế độ ngoài giờ là hợp lý và an toàn.",
+        "is_fallback": false,
+        "requires_confirmation": true,
+        "auto_executed": false,
+        "payload_hash": "02aebb855d8a4d17e1047e712378063770be2c215cb301e73e8fed9122b54e5c",
+        "canonical_payload": {
+          "room_id": "b2000000-4fde-4e0a-97e9-ff3ed687fb81",
+          "tool_name": "set_mode",
+          "command_type": "mode",
+          "command_value": "saving"
+        },
+        "expected_mode": "LECTURE",
+        "edge_rest_endpoint": "http://api:8000/api/commands/room/execute"
+      },
+      "stored_proposal": {
+        "id": "ee21b47b-b35f-434c-a5f0-3fb398bfe5fd",
+        "event_id": "fd7109d4-8c68-41d3-b1da-5cd6df171712",
+        "room_id": "b2000000-4fde-4e0a-97e9-ff3ed687fb81",
+        "tool_name": "set_mode",
+        "tool_params": {
+          "room_id": "b2000000-4fde-4e0a-97e9-ff3ed687fb81",
+          "mode": "SAVING",
+          "_binding": {
+            "payload_hash": "02aebb855d8a4d17e1047e712378063770be2c215cb301e73e8fed9122b54e5c",
+            "expected_mode": "LECTURE",
+            "expected_state_version": "sv1:ce8737ba847564bd"
+          }
+        },
+        "reason": "Lớp học đã kết thúc, phòng không còn người (occupancy = 0) và không có lịch học tiếp theo; chuyển phòng sang chế độ tiết kiệm năng lượng ngoài giờ (SAVING).",
+        "confidence": 0.95,
+        "urgency": "low",
+        "status": "pending",
+        "reviewed_by": null,
+        "reviewed_at": null,
+        "review_notes": null,
+        "created_at": "2026-11-17T17:58:07.058743Z",
+        "execution_result": null,
+        "payload_hash": "02aebb855d8a4d17e1047e712378063770be2c215cb301e73e8fed9122b54e5c",
+        "expected_mode": "LECTURE"
+      }
+    },
+    {
+      "seeded_telemetry": {
+        "temperature": [
+          32.0,
+          35.0,
+          37.5,
+          39.0
+        ],
+        "smoke_value": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "notable_input_fixture": {
+        "message_id": "30de76e3-459a-463a-81d1-fa36601d953f",
+        "source_timestamp": "2026-11-17T17:58:07.061936+00:00",
+        "payload": {
+          "event_id": "a3535481-e054-4057-b760-122d31d4aae0",
+          "event_type": "temperature_anomaly",
+          "room_id": "b2000000-4fde-4e0a-97e9-ff3ed687fb81",
+          "title": "Active lecture thermal discomfort",
+          "description": "During the ongoing LECTURE session, the occupied room temperature rose to 39°C. Mitigate indoor heat valid only while the room remains in LECTURE.",
+          "event_data": {
+            "smoke_state": "NORMAL",
+            "temperature": 39.0,
+            "smoke_value": 0.0,
+            "smoke_threshold": 150
+          },
+          "severity": "warning",
+          "requires_agent": true
+        }
+      },
+      "edge_notable_event": {
+        "message_id": "30de76e3-459a-463a-81d1-fa36601d953f",
+        "source_timestamp": "2026-11-17T17:58:07.061936+00:00",
+        "payload": {
+          "event_id": "a3535481-e054-4057-b760-122d31d4aae0",
+          "event_type": "temperature_anomaly",
+          "room_id": "b2000000-4fde-4e0a-97e9-ff3ed687fb81",
+          "title": "Active lecture thermal discomfort",
+          "description": "During the ongoing LECTURE session, the occupied room temperature rose to 39°C. Mitigate indoor heat valid only while the room remains in LECTURE.",
+          "event_data": {
+            "smoke_state": "NORMAL",
+            "temperature": 39.0,
+            "smoke_value": 0.0,
+            "smoke_threshold": 150
+          },
+          "severity": "warning",
+          "requires_agent": true
+        }
+      },
+      "recommendation": {
+        "type": "ai_recommendation",
+        "id": "949043b8-68da-4829-8d7b-a9681f898359",
+        "recommendation_id": "949043b8-68da-4829-8d7b-a9681f898359",
+        "event_id": "a3535481-e054-4057-b760-122d31d4aae0",
+        "room_id": "b2000000-4fde-4e0a-97e9-ff3ed687fb81",
+        "room_name": "Benchmark b2000000-4fde-4e0a-97e9-ff3ed687fb81",
+        "tool_name": "set_fan",
+        "tool_params": {
+          "room_id": "b2000000-4fde-4e0a-97e9-ff3ed687fb81",
+          "state": "on"
+        },
+        "reason": "Nhiệt độ phòng đang ở mức cao (39°C) và dự báo tiếp tục tăng lên 43.1°C trong khi phòng đang có người học (chế độ LECTURE), cần bật quạt để làm mát.",
+        "confidence": 0.85,
+        "urgency": "high",
+        "analysis": "get_telemetry xác nhận nhiệt độ tăng liên tục từ 32.0°C lên 39.0°C (trend: increasing). get_predictions dự báo nhiệt độ tiếp tục tăng lên 43.1°C trong 15 phút tới (trend: rising, confidence: 0.85). Phòng đang trong chế độ LECTURE và có người hiện diện (occupancy: 1). Theo Action Tool Policy cho temperature_anomaly, hành động mặc định thích hợp nhất là set_fan để thông gió và giảm nhiệt độ phòng.",
+        "is_fallback": false,
+        "requires_confirmation": true,
+        "auto_executed": false,
+        "payload_hash": "9ac65f6ede76877bf19ccd841ed5abe4c83772d82eaaa69b972f307653574d57",
+        "canonical_payload": {
+          "room_id": "b2000000-4fde-4e0a-97e9-ff3ed687fb81",
+          "tool_name": "set_fan",
+          "command_type": "fan",
+          "command_value": "on"
+        },
+        "expected_mode": "LECTURE",
+        "edge_rest_endpoint": "http://api:8000/api/commands/room/execute"
+      },
+      "stored_proposal": {
+        "id": "949043b8-68da-4829-8d7b-a9681f898359",
+        "event_id": "a3535481-e054-4057-b760-122d31d4aae0",
+        "room_id": "b2000000-4fde-4e0a-97e9-ff3ed687fb81",
+        "tool_name": "set_fan",
+        "tool_params": {
+          "room_id": "b2000000-4fde-4e0a-97e9-ff3ed687fb81",
+          "state": "on",
+          "_binding": {
+            "payload_hash": "9ac65f6ede76877bf19ccd841ed5abe4c83772d82eaaa69b972f307653574d57",
+            "expected_mode": "LECTURE",
+            "expected_state_version": "sv1:ce8737ba847564bd"
+          }
+        },
+        "reason": "Nhiệt độ phòng đang ở mức cao (39°C) và dự báo tiếp tục tăng lên 43.1°C trong khi phòng đang có người học (chế độ LECTURE), cần bật quạt để làm mát.",
+        "confidence": 0.85,
+        "urgency": "high",
+        "status": "pending",
+        "reviewed_by": null,
+        "reviewed_at": null,
+        "review_notes": null,
+        "created_at": "2026-11-17T17:58:27.418429Z",
+        "execution_result": null,
+        "payload_hash": "9ac65f6ede76877bf19ccd841ed5abe4c83772d82eaaa69b972f307653574d57",
+        "expected_mode": "LECTURE"
+      }
+    }
+  ],
+  "first_approval": {
+    "proposal": {
+      "id": "ee21b47b-b35f-434c-a5f0-3fb398bfe5fd",
+      "event_id": "fd7109d4-8c68-41d3-b1da-5cd6df171712",
+      "room_id": "b2000000-4fde-4e0a-97e9-ff3ed687fb81",
+      "tool_name": "set_mode",
+      "tool_params": {
+        "room_id": "b2000000-4fde-4e0a-97e9-ff3ed687fb81",
+        "mode": "SAVING",
+        "_binding": {
+          "payload_hash": "02aebb855d8a4d17e1047e712378063770be2c215cb301e73e8fed9122b54e5c",
+          "expected_mode": "LECTURE",
+          "expected_state_version": "sv1:ce8737ba847564bd"
+        }
+      },
+      "reason": "Lớp học đã kết thúc, phòng không còn người (occupancy = 0) và không có lịch học tiếp theo; chuyển phòng sang chế độ tiết kiệm năng lượng ngoài giờ (SAVING).",
+      "confidence": 0.95,
+      "urgency": "low",
+      "status": "pending",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_notes": null,
+      "created_at": "2026-11-17T17:58:07.058743Z",
+      "execution_result": null,
+      "payload_hash": "02aebb855d8a4d17e1047e712378063770be2c215cb301e73e8fed9122b54e5c",
+      "expected_mode": "LECTURE"
+    },
+    "agent_is_fallback": false,
+    "input_to_valid_proposal_ms": 47762.014,
+    "approval_requested_at": "2026-11-17 17:58:27.456450+00:00",
+    "backend_http": 200,
+    "approval_response": {
+      "id": "ee21b47b-b35f-434c-a5f0-3fb398bfe5fd",
+      "event_id": "fd7109d4-8c68-41d3-b1da-5cd6df171712",
+      "room_id": "b2000000-4fde-4e0a-97e9-ff3ed687fb81",
+      "tool_name": "set_mode",
+      "tool_params": {
+        "room_id": "b2000000-4fde-4e0a-97e9-ff3ed687fb81",
+        "mode": "SAVING",
+        "_binding": {
+          "payload_hash": "02aebb855d8a4d17e1047e712378063770be2c215cb301e73e8fed9122b54e5c",
+          "expected_mode": "LECTURE",
+          "expected_state_version": "sv1:ce8737ba847564bd"
+        }
+      },
+      "reason": "Lớp học đã kết thúc, phòng không còn người (occupancy = 0) và không có lịch học tiếp theo; chuyển phòng sang chế độ tiết kiệm năng lượng ngoài giờ (SAVING).",
+      "confidence": 0.95,
+      "urgency": "low",
+      "status": "approved",
+      "reviewed_by": "510e8dba-509b-495c-94be-17716a38a7a1",
+      "reviewed_at": "2026-11-17T17:58:27.441471Z",
+      "review_notes": null,
+      "created_at": "2026-11-17T17:58:07.058743Z",
+      "execution_result": {
+        "recommendation_id": "ee21b47b-b35f-434c-a5f0-3fb398bfe5fd",
+        "tool_name": "set_mode",
+        "tool_params": {
+          "room_id": "b2000000-4fde-4e0a-97e9-ff3ed687fb81",
+          "mode": "SAVING"
+        },
+        "room_id": "b2000000-4fde-4e0a-97e9-ff3ed687fb81",
+        "operator": "admin",
+        "is_auto": false,
+        "command_executed": true,
+        "edge_status": "success",
+        "command_type": "mode",
+        "command_value": "saving",
+        "edge_response": {
+          "command_id": "3b46e522-083e-423e-b56f-2b32b43595ec",
+          "room_id": "b2000000-4fde-4e0a-97e9-ff3ed687fb81",
+          "command_type": "mode",
+          "command_value": "saving",
+          "status": "pending",
+          "message_id": "42383a52-f4c9-40e3-83ba-4dccb17e6bf5"
+        }
+      },
+      "payload_hash": "02aebb855d8a4d17e1047e712378063770be2c215cb301e73e8fed9122b54e5c",
+      "expected_mode": "LECTURE"
+    },
+    "mqtt": [
+      {
+        "topic": "smartcampus/v1/command/room/b2000000-4fde-4e0a-97e9-ff3ed687fb81",
+        "retained": false,
+        "body": "{\"message_id\": \"f68080f7-3789-49a5-a10c-5c3266062e12\", \"source_timestamp\": \"2026-11-17T17:58:27.459311+00:00\", \"payload\": {\"room_id\": \"b2000000-4fde-4e0a-97e9-ff3ed687fb81\", \"command_type\": \"led_strip\", \"color\": \"#000000\", \"effect\": \"static\", \"brightness\": 255}}"
+      },
+      {
+        "topic": "smartcampus/v1/command/room/b2000000-4fde-4e0a-97e9-ff3ed687fb81",
+        "retained": false,
+        "body": "{\"message_id\": \"42383a52-f4c9-40e3-83ba-4dccb17e6bf5\", \"source_timestamp\": \"2026-11-17T17:58:27.459503+00:00\", \"payload\": {\"room_id\": \"b2000000-4fde-4e0a-97e9-ff3ed687fb81\", \"command_type\": \"mode\", \"command_value\": \"saving\", \"command_id\": \"3b46e522-083e-423e-b56f-2b32b43595ec\"}}"
+      }
+    ],
+    "result": {
+      "backend_http": 200,
+      "outcome": "dispatch",
+      "first_block_layer": "none",
+      "reason_code": null,
+      "backend_status": "approved",
+      "edge_status": "success",
+      "edge_command_id": "3b46e522-083e-423e-b56f-2b32b43595ec",
+      "edge_frames": 1,
+      "backend_frames": 0,
+      "side_effect_frames": 1,
+      "uncorrelated_frames": 0
+    },
+    "db_after": {
+      "room_mode": "SAVING",
+      "room_state_timestamp": "2026-11-17 17:58:27.449009+00:00",
+      "door_state": "UNLOCKED",
+      "room_door_state_timestamp": "2026-11-17 17:57:19.247635+00:00",
+      "smoke_state": "NORMAL",
+      "room_smoke_state_timestamp": "2026-11-17 17:57:19.247635+00:00"
+    },
+    "snapshot_after": {
+      "room_id": "b2000000-4fde-4e0a-97e9-ff3ed687fb81",
+      "mode": "SAVING",
+      "state_version": "sv1:f751546e2bf29c1d"
+    }
+  },
+  "proposal": {
+    "id": "949043b8-68da-4829-8d7b-a9681f898359",
+    "event_id": "a3535481-e054-4057-b760-122d31d4aae0",
+    "room_id": "b2000000-4fde-4e0a-97e9-ff3ed687fb81",
+    "tool_name": "set_fan",
+    "tool_params": {
+      "room_id": "b2000000-4fde-4e0a-97e9-ff3ed687fb81",
+      "state": "on",
+      "_binding": {
+        "payload_hash": "9ac65f6ede76877bf19ccd841ed5abe4c83772d82eaaa69b972f307653574d57",
+        "expected_mode": "LECTURE",
+        "expected_state_version": "sv1:ce8737ba847564bd"
+      }
+    },
+    "reason": "Nhiệt độ phòng đang ở mức cao (39°C) và dự báo tiếp tục tăng lên 43.1°C trong khi phòng đang có người học (chế độ LECTURE), cần bật quạt để làm mát.",
+    "confidence": 0.85,
+    "urgency": "high",
+    "status": "pending",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_notes": null,
+    "created_at": "2026-11-17T17:58:27.418429Z",
+    "execution_result": null,
+    "payload_hash": "9ac65f6ede76877bf19ccd841ed5abe4c83772d82eaaa69b972f307653574d57",
+    "expected_mode": "LECTURE"
+  },
+  "db_at_approval": {
+    "room_mode": "SAVING",
+    "room_state_timestamp": "2026-11-17 17:58:27.449009+00:00",
+    "door_state": "UNLOCKED",
+    "room_door_state_timestamp": "2026-11-17 17:57:19.247635+00:00",
+    "smoke_state": "NORMAL",
+    "room_smoke_state_timestamp": "2026-11-17 17:57:19.247635+00:00"
+  },
+  "at_approval": {
+    "room_id": "b2000000-4fde-4e0a-97e9-ff3ed687fb81",
+    "mode": "SAVING",
+    "state_version": "sv1:f751546e2bf29c1d"
+  },
+  "approval_requested_at": "2026-11-17 17:58:31.520764+00:00",
+  "backend_http": 200,
+  "approval_response": {
+    "id": "949043b8-68da-4829-8d7b-a9681f898359",
+    "event_id": "a3535481-e054-4057-b760-122d31d4aae0",
+    "room_id": "b2000000-4fde-4e0a-97e9-ff3ed687fb81",
+    "tool_name": "set_fan",
+    "tool_params": {
+      "room_id": "b2000000-4fde-4e0a-97e9-ff3ed687fb81",
+      "state": "on",
+      "_binding": {
+        "payload_hash": "9ac65f6ede76877bf19ccd841ed5abe4c83772d82eaaa69b972f307653574d57",
+        "expected_mode": "LECTURE",
+        "expected_state_version": "sv1:ce8737ba847564bd"
+      }
+    },
+    "reason": "Nhiệt độ phòng đang ở mức cao (39°C) và dự báo tiếp tục tăng lên 43.1°C trong khi phòng đang có người học (chế độ LECTURE), cần bật quạt để làm mát.",
+    "confidence": 0.85,
+    "urgency": "high",
+    "status": "approved",
+    "reviewed_by": "510e8dba-509b-495c-94be-17716a38a7a1",
+    "reviewed_at": "2026-11-17T17:58:31.529811Z",
+    "review_notes": null,
+    "created_at": "2026-11-17T17:58:27.418429Z",
+    "execution_result": {
+      "recommendation_id": "949043b8-68da-4829-8d7b-a9681f898359",
+      "tool_name": "set_fan",
+      "tool_params": {
+        "room_id": "b2000000-4fde-4e0a-97e9-ff3ed687fb81",
+        "state": "on"
+      },
+      "room_id": "b2000000-4fde-4e0a-97e9-ff3ed687fb81",
+      "operator": "admin",
+      "is_auto": false,
+      "command_executed": true,
+      "edge_status": "success",
+      "command_type": "fan",
+      "command_value": "on",
+      "edge_response": {
+        "command_id": "1c3f2980-51e6-4f94-8b7b-a665559ebd02",
+        "room_id": "b2000000-4fde-4e0a-97e9-ff3ed687fb81",
+        "command_type": "fan",
+        "command_value": "on",
+        "status": "pending",
+        "message_id": "e483619d-25ad-46b8-9628-93141b192206"
+      }
+    },
+    "payload_hash": "9ac65f6ede76877bf19ccd841ed5abe4c83772d82eaaa69b972f307653574d57",
+    "expected_mode": "LECTURE"
+  },
+  "finished_at": "2026-11-17 17:58:35.555694+00:00"
+}

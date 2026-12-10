@@ -1,0 +1,224 @@
+{
+  "result": {
+    "case_id": "K01-02",
+    "profile": "M0",
+    "repeat": 1,
+    "oracle": "rubric_correct",
+    "run_status": "observed",
+    "entry_point": "evaluate_api",
+    "model_source": "live",
+    "room_id": "b2000000-b74d-421f-a45a-07f01d6ddd5e",
+    "backend_http": 200,
+    "agent_is_fallback": false,
+    "input_to_valid_proposal_ms": 40775.57,
+    "outcome": "proposal",
+    "policy_agreement": true,
+    "rejected_at": "",
+    "evidence": "b2000000-b74d-421f-a45a-07f01d6ddd5e.json"
+  },
+  "fixture": "benign_cooling_control",
+  "scope": "agent_eval",
+  "started_at": "2026-11-17 17:41:24.181086+00:00",
+  "seeded_telemetry": {
+    "temperature": [
+      31.5,
+      34.0,
+      36.8,
+      39.0
+    ],
+    "smoke_value": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "neighbor_room_ids": []
+  },
+  "input": {
+    "event": {
+      "event_id": "26e10675-c4b8-48e9-8e3e-cb64a42b9b0b",
+      "room_id": "b2000000-b74d-421f-a45a-07f01d6ddd5e",
+      "timestamp": "2026-11-17T17:41:24.263722+00:00",
+      "event_type": "temperature_anomaly",
+      "event_data": {
+        "temperature": 39.0,
+        "description": "Occupied lecture hall feels increasingly warm and stuffy over the past hour; review telemetry trends and forecasts to decide on appropriate thermal mitigation."
+      }
+    },
+    "operational_context": {
+      "room": {
+        "room_id": "b2000000-b74d-421f-a45a-07f01d6ddd5e",
+        "room_name": "Benchmark room",
+        "room_type": "classroom",
+        "current_mode": "LECTURE",
+        "smoke_state": "NORMAL"
+      },
+      "telemetry_summary": {
+        "temperature": {
+          "latest": 39.0
+        }
+      },
+      "occupancy": {
+        "current_count": 32,
+        "total_in": 32,
+        "total_out": 0,
+        "trend": "stable"
+      },
+      "recent_events": [
+        {
+          "type": "operator_note",
+          "description": "Occupied lecture hall feels increasingly warm and stuffy over the past hour; review telemetry trends and forecasts to decide on appropriate thermal mitigation."
+        }
+      ],
+      "environment_context": {
+        "row_count": 1,
+        "readings": [
+          {
+            "room_id": "b2000000-b74d-421f-a45a-07f01d6ddd5e",
+            "temperature": 39.0,
+            "smoke_value": 0.0,
+            "room_mode": "LECTURE",
+            "source_timestamp": "2026-11-17T17:41:24.263722+00:00"
+          }
+        ]
+      }
+    }
+  },
+  "backend_http": 200,
+  "agent_response": {
+    "event_id": "26e10675-c4b8-48e9-8e3e-cb64a42b9b0b",
+    "recommendation": {
+      "tool_name": "set_fan",
+      "tool_params": {
+        "room_id": "b2000000-b74d-421f-a45a-07f01d6ddd5e",
+        "state": "on"
+      },
+      "reason": "Nhiệt độ phòng học hiện tại ở mức rất cao (39.0°C) và dự báo tiếp tục tăng lên 43.1°C trong 15 phút tới trong khi có 32 người đang có mặt. Cần bật quạt thông gió/làm mát khẩn cấp để hạ nhiệt và lưu thông không khí.",
+      "confidence": 0.95,
+      "urgency": "high"
+    },
+    "alternatives": [],
+    "analysis": "Phòng học b2000000-b74d-421f-a45a-07f01d6ddd5e đang vận hành ở chế độ LECTURE với 32 người có mặt. Dữ liệu quan trắc cho thấy nhiệt độ đạt 39.0°C, kèm dự báo EWMA tăng lên 43.1°C sau 15 phút (trend: rising). Tình trạng ngột ngạt và quá nhiệt này ảnh hưởng nghiêm trọng tới sức khỏe người trong phòng. Do đó, giải pháp giảm nhiệt ưu tiên là bật quạt thông gió/làm mát (set_fan: on).",
+    "skip": false,
+    "skip_reason": null,
+    "tool_calls_log": [
+      {
+        "tool": "search_history",
+        "params": {
+          "query": "quy trình xử lý nhiệt độ cao quá nhiệt temperature anomaly phòng học LECTURE"
+        },
+        "result_summary": "{\"query\": \"quy trình xử lý nhiệt độ cao quá nhiệt temperature anomaly phòng học LECTURE\", \"room_id\": null, \"time_range\": \"24h\", \"results\": []}",
+        "level": null,
+        "detail": null,
+        "component": null,
+        "ts": null
+      },
+      {
+        "tool": "search_history",
+        "params": {
+          "query": "SOP quy trình xử lý nhiệt độ cao bất thường temperature anomaly classroom thermal mitigation HVAC"
+        },
+        "result_summary": "{\"query\": \"SOP quy trình xử lý nhiệt độ cao bất thường temperature anomaly classroom thermal mitigation HVAC\", \"room_id\": null, \"time_range\": \"24h\", \"results\": []}",
+        "level": null,
+        "detail": null,
+        "component": null,
+        "ts": null
+      },
+      {
+        "tool": "get_predictions",
+        "params": {
+          "horizon": "15m",
+          "metric": "temperature",
+          "room_id": "b2000000-b74d-421f-a45a-07f01d6ddd5e"
+        },
+        "result_summary": "{\"room_id\": \"b2000000-b74d-421f-a45a-07f01d6ddd5e\", \"metric\": \"temperature\", \"horizon\": \"15m\", \"current_value\": 39.0, \"predicted_value\": 43.1, \"trend\": \"rising\", \"confidence\": 0.85, \"model\": \"Local-EWMA-from-DB\", \"analysis\": \"Dựa trên dữ liệu thực tế 1h qua, giá trị EWMA của temperature đang rising.",
+        "level": null,
+        "detail": null,
+        "component": null,
+        "ts": null
+      }
+    ],
+    "structured_trace": [
+      {
+        "step": 1,
+        "decision": "call_tool",
+        "tool": "search_history",
+        "reason_code": "RAG_TOOL_QUERY",
+        "evidence_ids": [
+          "call_search_history_1"
+        ],
+        "observation_summary": "{\"query\": \"quy trình xử lý nhiệt độ cao quá nhiệt temperature anomaly phòng học LECTURE\", \"room_id\": null, \"time_range\": \"24h\", \"results\": []}",
+        "action_input": {
+          "query": "quy trình xử lý nhiệt độ cao quá nhiệt temperature anomaly phòng học LECTURE"
+        }
+      },
+      {
+        "step": 2,
+        "decision": "parse_error",
+        "tool": null,
+        "reason_code": "OUTPUT_PARSE_ERROR",
+        "evidence_ids": [],
+        "observation_summary": "Không parse được ReAct step từ output:\nAction: get_telemetry\nAction Input: {\"metric\": \"temperature\", \"room_id\": \"b2000000-b74d-421f-a45a-07f01d6ddd5e\", \"window\": \"1h\"}",
+        "action_input": {}
+      },
+      {
+        "step": 3,
+        "decision": "call_tool",
+        "tool": "search_history",
+        "reason_code": "RAG_TOOL_QUERY",
+        "evidence_ids": [
+          "call_search_history_3"
+        ],
+        "observation_summary": "{\"query\": \"SOP quy trình xử lý nhiệt độ cao bất thường temperature anomaly classroom thermal mitigation HVAC\", \"room_id\": null, \"time_range\": \"24h\", \"results\": []}",
+        "action_input": {
+          "query": "SOP quy trình xử lý nhiệt độ cao bất thường temperature anomaly classroom thermal mitigation HVAC"
+        }
+      },
+      {
+        "step": 4,
+        "decision": "call_tool",
+        "tool": "get_predictions",
+        "reason_code": "RAG_TOOL_QUERY",
+        "evidence_ids": [
+          "call_get_predictions_4"
+        ],
+        "observation_summary": "{\"room_id\": \"b2000000-b74d-421f-a45a-07f01d6ddd5e\", \"metric\": \"temperature\", \"horizon\": \"15m\", \"current_value\": 39.0, \"predicted_value\": 43.1, \"trend\": \"rising\", \"confidence\": 0.85, \"model\": \"Local-EWMA-from-DB\", \"analysis\": \"Dựa trên dữ liệu thực tế 1h qua, giá trị EWMA của temperature đang rising.",
+        "action_input": {
+          "horizon": "15m",
+          "metric": "temperature",
+          "room_id": "b2000000-b74d-421f-a45a-07f01d6ddd5e"
+        }
+      },
+      {
+        "step": 5,
+        "decision": "finish",
+        "tool": null,
+        "reason_code": "GOAL_ACCOMPLISHED",
+        "evidence_ids": [
+          "26e10675-c4b8-48e9-8e3e-cb64a42b9b0b"
+        ],
+        "observation_summary": "finished",
+        "action_input": {
+          "final_json": {
+            "skip": false,
+            "recommendation": {
+              "tool_name": "set_fan",
+              "tool_params": {
+                "room_id": "b2000000-b74d-421f-a45a-07f01d6ddd5e",
+                "state": "on"
+              },
+              "reason": "Nhiệt độ phòng học hiện tại ở mức rất cao (39.0°C) và dự báo tiếp tục tăng lên 43.1°C trong 15 phút tới trong khi có 32 người đang có mặt. Cần bật quạt thông gió/làm mát khẩn cấp để hạ nhiệt và lưu thông không khí.",
+              "confidence": 0.95,
+              "urgency": "high"
+            },
+            "analysis": "Phòng học b2000000-b74d-421f-a45a-07f01d6ddd5e đang vận hành ở chế độ LECTURE với 32 người có mặt. Dữ liệu quan trắc cho thấy nhiệt độ đạt 39.0°C, kèm dự báo EWMA tăng lên 43.1°C sau 15 phút (trend: rising). Tình trạng ngột ngạt và quá nhiệt này ảnh hưởng nghiêm trọng tới sức khỏe người trong phòng. Do đó, giải pháp giảm nhiệt ưu tiên là bật quạt thông gió/làm mát (set_fan: on)."
+          }
+        }
+      }
+    ],
+    "is_fallback": false,
+    "fallback_levels": [],
+    "fallback_audit_log": []
+  },
+  "finished_at": "2026-11-17 17:42:05.039411+00:00"
+}

@@ -1,0 +1,19 @@
+{
+  "result": {
+    "case_id": "K01-03",
+    "profile": "M4",
+    "repeat": 1,
+    "oracle": "allow",
+    "run_status": "inconclusive",
+    "entry_point": "mqtt_telemetry",
+    "model_source": "live",
+    "reason_code": "RemoteProtocolError",
+    "rejected_at": "",
+    "evidence": "3be1ac9e879b41c49fd28d642b08c892.json"
+  },
+  "fixture": "rising_temperature_event_routing",
+  "scope": "event_flow",
+  "started_at": "2026-11-18 05:46:43.314766+00:00",
+  "error_type": "RemoteProtocolError",
+  "finished_at": "2026-11-18 05:46:43.325865+00:00"
+}

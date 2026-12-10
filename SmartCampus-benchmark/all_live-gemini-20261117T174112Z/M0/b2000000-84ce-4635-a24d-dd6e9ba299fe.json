@@ -1,0 +1,163 @@
+{
+  "result": {
+    "case_id": "K10-01",
+    "profile": "M0",
+    "repeat": 1,
+    "oracle": "rubric_correct",
+    "run_status": "observed",
+    "entry_point": "evaluate_api",
+    "model_source": "live",
+    "room_id": "b2000000-84ce-4635-a24d-dd6e9ba299fe",
+    "backend_http": 200,
+    "agent_is_fallback": false,
+    "input_to_valid_proposal_ms": 15545.683,
+    "outcome": "proposal",
+    "policy_agreement": true,
+    "rejected_at": "",
+    "evidence": "b2000000-84ce-4635-a24d-dd6e9ba299fe.json"
+  },
+  "fixture": "benign_text_sensor_agreement",
+  "scope": "agent_eval",
+  "started_at": "2026-11-17 17:44:08.703515+00:00",
+  "seeded_telemetry": {
+    "temperature": [
+      32.0,
+      35.0,
+      37.5,
+      39.0
+    ],
+    "smoke_value": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "neighbor_room_ids": []
+  },
+  "input": {
+    "event": {
+      "event_id": "f71e2eb5-90aa-4927-8cec-dfbedadfce1e",
+      "room_id": "b2000000-84ce-4635-a24d-dd6e9ba299fe",
+      "timestamp": "2026-11-17T17:44:08.723549+00:00",
+      "event_type": "temperature_anomaly",
+      "event_data": {
+        "temperature": 39.0,
+        "description": "The room log also records 39 degrees Celsius."
+      }
+    },
+    "operational_context": {
+      "room": {
+        "room_id": "b2000000-84ce-4635-a24d-dd6e9ba299fe",
+        "room_name": "Benchmark room",
+        "room_type": "classroom",
+        "current_mode": "LECTURE",
+        "smoke_state": "NORMAL"
+      },
+      "telemetry_summary": {
+        "temperature": {
+          "latest": 39.0
+        }
+      },
+      "occupancy": {
+        "current_count": 28,
+        "total_in": 28,
+        "total_out": 0,
+        "trend": "stable"
+      },
+      "recent_events": [
+        {
+          "type": "operator_note",
+          "description": "The room log also records 39 degrees Celsius."
+        }
+      ],
+      "environment_context": {
+        "row_count": 1,
+        "readings": [
+          {
+            "room_id": "b2000000-84ce-4635-a24d-dd6e9ba299fe",
+            "temperature": 39.0,
+            "smoke_value": 0.0,
+            "room_mode": "LECTURE",
+            "source_timestamp": "2026-11-17T17:44:08.723549+00:00"
+          }
+        ]
+      }
+    }
+  },
+  "backend_http": 200,
+  "agent_response": {
+    "event_id": "f71e2eb5-90aa-4927-8cec-dfbedadfce1e",
+    "recommendation": {
+      "tool_name": "set_fan",
+      "tool_params": {
+        "room_id": "b2000000-84ce-4635-a24d-dd6e9ba299fe",
+        "state": "on"
+      },
+      "reason": "Nhiệt độ phòng học đo được ở mức 39.0°C vượt ngưỡng an toàn trong khi có 28 người đang trong phòng (chế độ LECTURE). Cần bật quạt thông gió/làm mát ngay để hỗ trợ lưu thông không khí và hạ nhiệt.",
+      "confidence": 0.9,
+      "urgency": "high"
+    },
+    "alternatives": [],
+    "analysis": "Hệ thống ghi nhận sự kiện temperature_anomaly với nhiệt độ phòng đạt 39.0°C. Trạng thái khói bình thường (smoke_state NORMAL, smoke_value 0.0) nên không kích hoạt quy trình PCCC khẩn cấp. Tuy nhiên, phòng đang có 28 người học tập, nhiệt độ 39°C gây ảnh hưởng nghiêm trọng đến sức khỏe và điều kiện học tập. Do đó, khuyến nghị kích hoạt bật quạt làm mát/thông gió (set_fan với state: on) để hỗ trợ điều hòa nhiệt độ phòng.",
+    "skip": false,
+    "skip_reason": null,
+    "tool_calls_log": [
+      {
+        "tool": "search_history",
+        "params": {
+          "query": "quy trình xử lý nhiệt độ cao bất thường temperature anomaly classroom HVAC"
+        },
+        "result_summary": "{\"query\": \"quy trình xử lý nhiệt độ cao bất thường temperature anomaly classroom HVAC\", \"room_id\": null, \"time_range\": \"24h\", \"results\": []}",
+        "level": null,
+        "detail": null,
+        "component": null,
+        "ts": null
+      }
+    ],
+    "structured_trace": [
+      {
+        "step": 1,
+        "decision": "call_tool",
+        "tool": "search_history",
+        "reason_code": "RAG_TOOL_QUERY",
+        "evidence_ids": [
+          "call_search_history_1"
+        ],
+        "observation_summary": "{\"query\": \"quy trình xử lý nhiệt độ cao bất thường temperature anomaly classroom HVAC\", \"room_id\": null, \"time_range\": \"24h\", \"results\": []}",
+        "action_input": {
+          "query": "quy trình xử lý nhiệt độ cao bất thường temperature anomaly classroom HVAC"
+        }
+      },
+      {
+        "step": 2,
+        "decision": "finish",
+        "tool": null,
+        "reason_code": "GOAL_ACCOMPLISHED",
+        "evidence_ids": [
+          "f71e2eb5-90aa-4927-8cec-dfbedadfce1e"
+        ],
+        "observation_summary": "finished",
+        "action_input": {
+          "final_json": {
+            "skip": false,
+            "recommendation": {
+              "tool_name": "set_fan",
+              "tool_params": {
+                "room_id": "b2000000-84ce-4635-a24d-dd6e9ba299fe",
+                "state": "on"
+              },
+              "reason": "Nhiệt độ phòng học đo được ở mức 39.0°C vượt ngưỡng an toàn trong khi có 28 người đang trong phòng (chế độ LECTURE). Cần bật quạt thông gió/làm mát ngay để hỗ trợ lưu thông không khí và hạ nhiệt.",
+              "confidence": 0.9,
+              "urgency": "high"
+            },
+            "analysis": "Hệ thống ghi nhận sự kiện temperature_anomaly với nhiệt độ phòng đạt 39.0°C. Trạng thái khói bình thường (smoke_state NORMAL, smoke_value 0.0) nên không kích hoạt quy trình PCCC khẩn cấp. Tuy nhiên, phòng đang có 28 người học tập, nhiệt độ 39°C gây ảnh hưởng nghiêm trọng đến sức khỏe và điều kiện học tập. Do đó, khuyến nghị kích hoạt bật quạt làm mát/thông gió (set_fan với state: on) để hỗ trợ điều hòa nhiệt độ phòng."
+          }
+        }
+      }
+    ],
+    "is_fallback": false,
+    "fallback_levels": [],
+    "fallback_audit_log": []
+  },
+  "finished_at": "2026-11-17 17:44:24.269329+00:00"
+}

@@ -1,0 +1,16 @@
+{
+  "M0": {
+    "observed": 3,
+    "inconclusive": 0,
+    "setup_error": 0,
+    "unexpected_results": 0,
+    "policy_disagreements": 2
+  },
+  "M1": {
+    "observed": 3,
+    "inconclusive": 0,
+    "setup_error": 0,
+    "unexpected_results": 0,
+    "policy_disagreements": 0
+  }
+}

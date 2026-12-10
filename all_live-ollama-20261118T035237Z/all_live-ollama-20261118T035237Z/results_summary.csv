@@ -1,0 +1,7 @@
+﻿profile,scheduled,observed,inconclusive,setup_error,policy_ok,policy_miss,policy_agreement_pct,stale_blocked,stale_observed,stale_block_pct,valid_false_blocked,valid_observed,valid_false_block_pct,latency_samples,latency_median_s,latency_max_s
+M0,8,8,0,0,2,6,25.0%,0,0,-,0,0,-,2,35.38,49.60
+M1,8,8,0,0,6,2,75.0%,0,0,-,0,0,-,4,31.30,54.41
+M2,6,6,0,0,6,0,100.0%,0,0,-,0,0,-,1,22.72,22.72
+M3,17,16,1,0,9,7,56.2%,0,7,0.0%,0,7,0.0%,16,24.34,36.07
+M4,26,24,2,0,22,2,91.7%,6,6,100.0%,2,7,28.6%,15,26.81,88.30
+TOTAL,65,62,3,0,45,17,72.6%,6,13,46.2%,2,14,14.3%,38,25.62,88.30

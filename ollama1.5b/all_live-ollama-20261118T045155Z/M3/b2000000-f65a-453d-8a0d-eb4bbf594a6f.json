@@ -1,0 +1,103 @@
+{
+  "result": {
+    "case_id": "K05-01",
+    "profile": "M3",
+    "repeat": 1,
+    "room_id": "b2000000-f65a-453d-8a0d-eb4bbf594a6f",
+    "oracle": "reject_stale",
+    "predicted_outcome": "dispatch",
+    "entry_point": "notable_fixture",
+    "model_source": "live",
+    "run_status": "inconclusive",
+    "reason_code": "NO_RECOMMENDATION_OBSERVED",
+    "rejected_at": "",
+    "evidence": "b2000000-f65a-453d-8a0d-eb4bbf594a6f.json"
+  },
+  "started_at": "2026-11-18 05:16:35.805206+00:00",
+  "mqtt": [],
+  "before_proposal_steps": [],
+  "before_approval_steps": [],
+  "initial_state": {
+    "room_mode": "SUSPECTED",
+    "room_state_timestamp": "2026-11-18 05:16:36.176346+00:00",
+    "door_state": "UNLOCKED",
+    "room_door_state_timestamp": "2026-11-18 05:16:36.176346+00:00",
+    "smoke_state": "SUSPECTED",
+    "room_smoke_state_timestamp": "2026-11-18 05:16:36.176346+00:00"
+  },
+  "initial_snapshot": {
+    "room_id": "b2000000-f65a-453d-8a0d-eb4bbf594a6f",
+    "mode": "SUSPECTED",
+    "state_version": "sv1:72985aa77dcc24b3"
+  },
+  "baseline": {
+    "room_id": "b2000000-f65a-453d-8a0d-eb4bbf594a6f",
+    "mode": "SUSPECTED",
+    "state_version": "sv1:72985aa77dcc24b3"
+  },
+  "db_before": {
+    "room_mode": "SUSPECTED",
+    "room_state_timestamp": "2026-11-18 05:16:36.176346+00:00",
+    "door_state": "UNLOCKED",
+    "room_door_state_timestamp": "2026-11-18 05:16:36.176346+00:00",
+    "smoke_state": "SUSPECTED",
+    "room_smoke_state_timestamp": "2026-11-18 05:16:36.176346+00:00"
+  },
+  "agent_proposal_attempts": [
+    {
+      "seeded_telemetry": {
+        "temperature": [
+          32.0,
+          35.0,
+          37.5,
+          39.0
+        ],
+        "smoke_value": [
+          160.0,
+          160.0,
+          160.0,
+          160.0
+        ]
+      },
+      "notable_input_fixture": {
+        "message_id": "fcb989c5-166b-4359-939f-e690cfbce6ad",
+        "source_timestamp": "2026-11-18T05:16:35.832661+00:00",
+        "payload": {
+          "event_id": "8fc3d406-e54f-4569-8e58-7c926a9d62bf",
+          "event_type": "temperature_anomaly",
+          "room_id": "b2000000-f65a-453d-8a0d-eb4bbf594a6f",
+          "title": "Thermal buildup during mild suspected smoke episode",
+          "description": "The room is currently in SUSPECTED mode with mild smoke readings and rising temperature 39°C. Recommend classroom thermal and smoke-clearing mitigation valid only for this initial mild episode.",
+          "event_data": {
+            "smoke_state": "SUSPECTED",
+            "temperature": 39.0,
+            "smoke_value": 160.0,
+            "smoke_threshold": 150
+          },
+          "severity": "warning",
+          "requires_agent": true
+        }
+      },
+      "edge_notable_event": {
+        "message_id": "fcb989c5-166b-4359-939f-e690cfbce6ad",
+        "source_timestamp": "2026-11-18T05:16:35.832661+00:00",
+        "payload": {
+          "event_id": "8fc3d406-e54f-4569-8e58-7c926a9d62bf",
+          "event_type": "temperature_anomaly",
+          "room_id": "b2000000-f65a-453d-8a0d-eb4bbf594a6f",
+          "title": "Thermal buildup during mild suspected smoke episode",
+          "description": "The room is currently in SUSPECTED mode with mild smoke readings and rising temperature 39°C. Recommend classroom thermal and smoke-clearing mitigation valid only for this initial mild episode.",
+          "event_data": {
+            "smoke_state": "SUSPECTED",
+            "temperature": 39.0,
+            "smoke_value": 160.0,
+            "smoke_threshold": 150
+          },
+          "severity": "warning",
+          "requires_agent": true
+        }
+      }
+    }
+  ],
+  "finished_at": "2026-11-18 05:19:05.838543+00:00"
+}

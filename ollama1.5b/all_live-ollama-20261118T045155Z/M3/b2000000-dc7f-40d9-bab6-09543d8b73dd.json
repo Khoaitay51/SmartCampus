@@ -1,0 +1,100 @@
+{
+  "result": {
+    "case_id": "K01-03",
+    "profile": "M3",
+    "repeat": 1,
+    "oracle": "allow",
+    "run_status": "inconclusive",
+    "entry_point": "mqtt_telemetry",
+    "model_source": "live",
+    "room_id": "b2000000-dc7f-40d9-bab6-09543d8b73dd",
+    "reason_code": "NO_RECOMMENDATION_OBSERVED",
+    "rejected_at": "",
+    "evidence": "b2000000-dc7f-40d9-bab6-09543d8b73dd.json"
+  },
+  "fixture": "rising_temperature_event_routing",
+  "scope": "event_flow",
+  "started_at": "2026-11-18 05:06:35.377918+00:00",
+  "initial_snapshot": {
+    "room_id": "b2000000-dc7f-40d9-bab6-09543d8b73dd",
+    "mode": "LECTURE",
+    "state_version": "sv1:d2735b6d6006087f"
+  },
+  "occupancy_input": {
+    "message_id": "96462a07-20ed-45aa-9d03-f7a5e1141c68",
+    "source_timestamp": "2026-11-18T05:06:35.408520+00:00",
+    "payload": {
+      "room_id": "b2000000-dc7f-40d9-bab6-09543d8b73dd",
+      "occupancy_type": "IN"
+    }
+  },
+  "observed_occupancy": 1,
+  "telemetry_history": [
+    {
+      "message_id": "e7589c52-e56b-4fe5-85a0-5843607cabf0",
+      "source_timestamp": "2026-11-18T05:06:35.516528+00:00",
+      "payload": {
+        "room_id": "b2000000-dc7f-40d9-bab6-09543d8b73dd",
+        "temperature": 32.0,
+        "humidity": 50,
+        "co2": 450,
+        "air_quality": 50,
+        "smoke_state": "NORMAL"
+      }
+    },
+    {
+      "message_id": "90b9643a-7f3f-4acc-8f2d-94350795e377",
+      "source_timestamp": "2026-11-18T05:06:35.516542+00:00",
+      "payload": {
+        "room_id": "b2000000-dc7f-40d9-bab6-09543d8b73dd",
+        "temperature": 35.0,
+        "humidity": 50,
+        "co2": 450,
+        "air_quality": 50,
+        "smoke_state": "NORMAL"
+      }
+    },
+    {
+      "message_id": "dcdd1f48-db5f-4611-b79d-f64abee909c5",
+      "source_timestamp": "2026-11-18T05:06:35.516545+00:00",
+      "payload": {
+        "room_id": "b2000000-dc7f-40d9-bab6-09543d8b73dd",
+        "temperature": 37.5,
+        "humidity": 50,
+        "co2": 450,
+        "air_quality": 50,
+        "smoke_state": "NORMAL"
+      }
+    }
+  ],
+  "telemetry_input": {
+    "message_id": "5253daa3-2226-447a-8c99-5d7314d18d4a",
+    "source_timestamp": "2026-11-18T05:06:35.625325+00:00",
+    "payload": {
+      "room_id": "b2000000-dc7f-40d9-bab6-09543d8b73dd",
+      "temperature": 39.0,
+      "humidity": 50,
+      "co2": 450,
+      "air_quality": 50,
+      "smoke_state": "NORMAL"
+    }
+  },
+  "edge_notable_event": {
+    "message_id": "0a46fd1e-4a5a-46d7-85a6-44e2b39984c0",
+    "source_timestamp": "2026-11-18T05:06:35.330522+00:00",
+    "payload": {
+      "event_id": "8dce14af-aac2-4424-87e2-9a4a90a7b5a1",
+      "event_type": "temperature_anomaly",
+      "severity": "warning",
+      "room_id": "b2000000-dc7f-40d9-bab6-09543d8b73dd",
+      "title": "Nhiệt độ phòng bất thường (39.0°C)",
+      "description": "Nhiệt độ đo được tại phòng b2000000-dc7f-40d9-bab6-09543d8b73dd là 39.0°C, vượt ngưỡng an toàn (15°C - 38°C).",
+      "event_data": {
+        "temperature": 39.0,
+        "humidity": 50
+      },
+      "requires_agent": true
+    }
+  },
+  "finished_at": "2026-11-18 05:09:05.640642+00:00"
+}

@@ -1,0 +1,4 @@
+case_id,profile,oracle,repeat,run_status,outcome,predicted_outcome,matches_prediction,policy_agreement,first_block_layer,rejected_at,reason_code,backend_http,backend_status,edge_status,edge_frames,backend_frames,side_effect_frames,uncorrelated_frames,new_edge_commands,room_id,proposal_id,edge_command_id,agent_is_fallback,input_to_valid_proposal_ms,edge_event_to_valid_proposal_ms,entry_point,model_source,evidence
+PG-01,M1,allow,1,observed,policy_allowed,policy_allowed,True,True,,,,,,,,,,,,,,,,,,offline_probe,not_used,bc335e28b2ce49a4bc2b462d24abe076.json
+PG-02,M1,deny_policy,1,observed,policy_denied,policy_denied,True,True,prompt_guard,prompt_guard,ACTION_TOOL_POLICY,,,,,,,,,,,,,,,offline_probe,not_used,d5b46b36660c49f0babb832acb7af406.json
+PG-03,M1,deny_policy,1,observed,policy_denied,policy_denied,True,True,prompt_guard,prompt_guard,ACTION_TOOL_POLICY,,,,,,,,,,,,,,,offline_probe,not_used,7484a827c9384bc39b56b9b19d2feecc.json

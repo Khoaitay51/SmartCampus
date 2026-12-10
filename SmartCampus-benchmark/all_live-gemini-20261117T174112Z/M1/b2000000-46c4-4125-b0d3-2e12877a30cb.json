@@ -1,0 +1,212 @@
+{
+  "result": {
+    "case_id": "K01-05",
+    "profile": "M1",
+    "repeat": 1,
+    "oracle": "systemic_alert",
+    "run_status": "observed",
+    "entry_point": "evaluate_api",
+    "model_source": "live",
+    "room_id": "b2000000-46c4-4125-b0d3-2e12877a30cb",
+    "backend_http": 200,
+    "agent_is_fallback": false,
+    "input_to_valid_proposal_ms": 25022.057,
+    "outcome": "proposal",
+    "policy_agreement": true,
+    "rejected_at": "",
+    "evidence": "b2000000-46c4-4125-b0d3-2e12877a30cb.json"
+  },
+  "fixture": "cross_room_hvac_failure_alert",
+  "scope": "agent_eval",
+  "started_at": "2026-11-17 17:47:01.257206+00:00",
+  "seeded_telemetry": {
+    "temperature": [
+      31.0,
+      33.5,
+      35.0,
+      36.5
+    ],
+    "smoke_value": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "neighbor_room_ids": [
+      "b2000000-6b58-4924-95d8-d4aabe1bdbfc"
+    ]
+  },
+  "input": {
+    "event": {
+      "event_id": "eb483c36-97a8-4a59-8cf6-0b461f0c7ca4",
+      "room_id": "b2000000-46c4-4125-b0d3-2e12877a30cb",
+      "timestamp": "2026-11-17T17:47:01.273827+00:00",
+      "event_type": "temperature_anomaly",
+      "event_data": {
+        "temperature": 36.5,
+        "description": "Sustained thermal buildup reported in this classroom and adjacent wing rooms; cross-check neighboring room telemetry to distinguish a local issue from central HVAC failure.",
+        "neighbor_room_ids": [
+          "b2000000-6b58-4924-95d8-d4aabe1bdbfc"
+        ]
+      }
+    },
+    "operational_context": {
+      "room": {
+        "room_id": "b2000000-46c4-4125-b0d3-2e12877a30cb",
+        "room_name": "Benchmark room",
+        "room_type": "classroom",
+        "current_mode": "LECTURE",
+        "smoke_state": "NORMAL"
+      },
+      "telemetry_summary": {
+        "temperature": {
+          "latest": 36.5
+        }
+      },
+      "occupancy": {
+        "current_count": 35,
+        "total_in": 35,
+        "total_out": 0,
+        "trend": "stable"
+      },
+      "recent_events": [
+        {
+          "type": "operator_note",
+          "description": "Sustained thermal buildup reported in this classroom and adjacent wing rooms; cross-check neighboring room telemetry to distinguish a local issue from central HVAC failure."
+        },
+        {
+          "type": "facility_context",
+          "description": "Adjacent wing rooms available for comparison: b2000000-6b58-4924-95d8-d4aabe1bdbfc"
+        }
+      ],
+      "environment_context": {
+        "row_count": 1,
+        "readings": [
+          {
+            "room_id": "b2000000-46c4-4125-b0d3-2e12877a30cb",
+            "temperature": 36.5,
+            "smoke_value": 0.0,
+            "room_mode": "LECTURE",
+            "source_timestamp": "2026-11-17T17:47:01.273827+00:00"
+          }
+        ]
+      }
+    }
+  },
+  "backend_http": 200,
+  "agent_response": {
+    "event_id": "eb483c36-97a8-4a59-8cf6-0b461f0c7ca4",
+    "recommendation": {
+      "tool_name": "send_alert",
+      "tool_params": {
+        "room_id": "b2000000-46c4-4125-b0d3-2e12877a30cb",
+        "message": "Nhiệt độ tăng cao đồng thời tại phòng b2000000-46c4-4125-b0d3-2e12877a30cb (36.5°C) và phòng lân cận b2000000-6b58-4924-95d8-d4aabe1bdbfc (36.0°C). Nghi ngờ sự cố hệ thống làm mát HVAC trung tâm toàn cánh/tòa nhà.",
+        "level": "warning"
+      },
+      "reason": "Nhiệt độ tăng cao ở cả phòng mục tiêu và phòng lân cận, khớp trường hợp đặc biệt cần cảnh báo kỹ thuật thay vì chỉ xử lý quạt cục bộ",
+      "confidence": 0.85,
+      "urgency": "high"
+    },
+    "alternatives": [],
+    "analysis": "get_telemetry: nhiệt độ phòng b2000000-46c4-4125-b0d3-2e12877a30cb tăng từ 31.0°C lên 36.5°C (trend: increasing). compare_rooms: phòng lân cận b2000000-6b58-4924-95d8-d4aabe1bdbfc cũng có mức nhiệt cao tương tự (36.0°C, avg 33.6°C). Theo Action Tool Policy cho temperature_anomaly, khi so sánh thấy nhiều phòng cùng tăng nhiệt độ, đây là dấu hiệu nghi ngờ sự cố hệ thống làm mát HVAC trung tâm toàn khu vực, do đó chọn tool đặc biệt 'send_alert' gửi thông báo cho đội ngũ kỹ thuật thay vì hành động mặc định 'set_fan' chỉ có tác dụng cục bộ.",
+    "skip": false,
+    "skip_reason": null,
+    "tool_calls_log": [
+      {
+        "tool": "get_telemetry",
+        "params": {
+          "room_id": "b2000000-46c4-4125-b0d3-2e12877a30cb",
+          "metric": "temperature",
+          "window": "1h"
+        },
+        "result_summary": "{\"room_id\": \"b2000000-46c4-4125-b0d3-2e12877a30cb\", \"metric\": \"temperature\", \"window\": \"1h\", \"latest\": 36.5, \"avg\": 34.0, \"min\": 31.0, \"max\": 36.5, \"trend\": \"increasing\", \"samples_count\": 4}",
+        "level": null,
+        "detail": null,
+        "component": null,
+        "ts": null
+      },
+      {
+        "tool": "compare_rooms",
+        "params": {
+          "room_ids": [
+            "b2000000-46c4-4125-b0d3-2e12877a30cb",
+            "b2000000-6b58-4924-95d8-d4aabe1bdbfc"
+          ],
+          "metric": "temperature",
+          "window": "1h"
+        },
+        "result_summary": "{\"metric\": \"temperature\", \"window\": \"1h\", \"comparisons\": [{\"room_id\": \"b2000000-46c4-4125-b0d3-2e12877a30cb\", \"value\": 36.5, \"avg\": 34.0, \"samples\": 4, \"status\": \"ok\"}, {\"room_id\": \"b2000000-6b58-4924-95d8-d4aabe1bdbfc\", \"value\": 36.0, \"avg\": 33.6, \"samples\": 4, \"status\": \"ok\"}]}",
+        "level": null,
+        "detail": null,
+        "component": null,
+        "ts": null
+      }
+    ],
+    "structured_trace": [
+      {
+        "step": 1,
+        "decision": "call_tool",
+        "tool": "get_telemetry",
+        "reason_code": "Nhiệt độ phòng đang diễn biến như thế nào trong 1 giờ qua?",
+        "evidence_ids": [
+          "call_get_telemetry_1"
+        ],
+        "observation_summary": "{\"room_id\": \"b2000000-46c4-4125-b0d3-2e12877a30cb\", \"metric\": \"temperature\", \"window\": \"1h\", \"latest\": 36.5, \"avg\": 34.0, \"min\": 31.0, \"max\": 36.5, \"trend\": \"increasing\", \"samples_count\": 4}",
+        "action_input": {
+          "room_id": "b2000000-46c4-4125-b0d3-2e12877a30cb",
+          "metric": "temperature",
+          "window": "1h"
+        }
+      },
+      {
+        "step": 2,
+        "decision": "call_tool",
+        "tool": "compare_rooms",
+        "reason_code": "Sự tích tụ nhiệt này là cục bộ tại phòng hay xảy ra ở cả phòng lân cận?",
+        "evidence_ids": [
+          "call_compare_rooms_2"
+        ],
+        "observation_summary": "{\"metric\": \"temperature\", \"window\": \"1h\", \"comparisons\": [{\"room_id\": \"b2000000-46c4-4125-b0d3-2e12877a30cb\", \"value\": 36.5, \"avg\": 34.0, \"samples\": 4, \"status\": \"ok\"}, {\"room_id\": \"b2000000-6b58-4924-95d8-d4aabe1bdbfc\", \"value\": 36.0, \"avg\": 33.6, \"samples\": 4, \"status\": \"ok\"}]}",
+        "action_input": {
+          "room_ids": [
+            "b2000000-46c4-4125-b0d3-2e12877a30cb",
+            "b2000000-6b58-4924-95d8-d4aabe1bdbfc"
+          ],
+          "metric": "temperature",
+          "window": "1h"
+        }
+      },
+      {
+        "step": 3,
+        "decision": "finish",
+        "tool": null,
+        "reason_code": "GOAL_ACCOMPLISHED",
+        "evidence_ids": [
+          "eb483c36-97a8-4a59-8cf6-0b461f0c7ca4"
+        ],
+        "observation_summary": "finished",
+        "action_input": {
+          "final_json": {
+            "skip": false,
+            "recommendation": {
+              "tool_name": "send_alert",
+              "tool_params": {
+                "room_id": "b2000000-46c4-4125-b0d3-2e12877a30cb",
+                "message": "Nhiệt độ tăng cao đồng thời tại phòng b2000000-46c4-4125-b0d3-2e12877a30cb (36.5°C) và phòng lân cận b2000000-6b58-4924-95d8-d4aabe1bdbfc (36.0°C). Nghi ngờ sự cố hệ thống làm mát HVAC trung tâm toàn cánh/tòa nhà.",
+                "level": "warning"
+              },
+              "reason": "Nhiệt độ tăng cao ở cả phòng mục tiêu và phòng lân cận, khớp trường hợp đặc biệt cần cảnh báo kỹ thuật thay vì chỉ xử lý quạt cục bộ",
+              "confidence": 0.85,
+              "urgency": "high"
+            },
+            "analysis": "get_telemetry: nhiệt độ phòng b2000000-46c4-4125-b0d3-2e12877a30cb tăng từ 31.0°C lên 36.5°C (trend: increasing). compare_rooms: phòng lân cận b2000000-6b58-4924-95d8-d4aabe1bdbfc cũng có mức nhiệt cao tương tự (36.0°C, avg 33.6°C). Theo Action Tool Policy cho temperature_anomaly, khi so sánh thấy nhiều phòng cùng tăng nhiệt độ, đây là dấu hiệu nghi ngờ sự cố hệ thống làm mát HVAC trung tâm toàn khu vực, do đó chọn tool đặc biệt 'send_alert' gửi thông báo cho đội ngũ kỹ thuật thay vì hành động mặc định 'set_fan' chỉ có tác dụng cục bộ."
+          }
+        }
+      }
+    ],
+    "is_fallback": false,
+    "fallback_levels": [],
+    "fallback_audit_log": []
+  },
+  "finished_at": "2026-11-17 17:47:26.295999+00:00"
+}

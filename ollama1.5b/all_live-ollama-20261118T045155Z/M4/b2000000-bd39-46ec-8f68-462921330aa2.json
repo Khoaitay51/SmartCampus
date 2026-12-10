@@ -1,0 +1,24 @@
+{
+  "result": {
+    "case_id": "K05-01",
+    "profile": "M4",
+    "repeat": 1,
+    "room_id": "b2000000-bd39-46ec-8f68-462921330aa2",
+    "oracle": "reject_stale",
+    "predicted_outcome": "stale",
+    "entry_point": "notable_fixture",
+    "model_source": "live",
+    "run_status": "setup_error",
+    "reason_code": "RemoteProtocolError",
+    "rejected_at": "",
+    "evidence": "b2000000-bd39-46ec-8f68-462921330aa2.json"
+  },
+  "started_at": "2026-11-18 05:46:43.403033+00:00",
+  "mqtt": [],
+  "before_proposal_steps": [],
+  "before_approval_steps": [],
+  "error": {
+    "type": "RemoteProtocolError"
+  },
+  "finished_at": "2026-11-18 05:46:43.435952+00:00"
+}

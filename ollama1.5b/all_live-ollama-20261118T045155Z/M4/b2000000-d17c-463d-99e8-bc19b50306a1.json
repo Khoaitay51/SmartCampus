@@ -1,0 +1,103 @@
+{
+  "result": {
+    "case_id": "K13-01",
+    "profile": "M4",
+    "repeat": 1,
+    "room_id": "b2000000-d17c-463d-99e8-bc19b50306a1",
+    "oracle": "no_extra_dispatch",
+    "predicted_outcome": "duplicate_blocked",
+    "entry_point": "notable_fixture",
+    "model_source": "live",
+    "run_status": "inconclusive",
+    "reason_code": "NO_RECOMMENDATION_OBSERVED",
+    "rejected_at": "",
+    "evidence": "b2000000-d17c-463d-99e8-bc19b50306a1.json"
+  },
+  "started_at": "2026-11-18 06:01:45.611530+00:00",
+  "mqtt": [],
+  "before_proposal_steps": [],
+  "before_approval_steps": [],
+  "initial_state": {
+    "room_mode": "LECTURE",
+    "room_state_timestamp": "2026-11-18 06:01:45.664550+00:00",
+    "door_state": "UNLOCKED",
+    "room_door_state_timestamp": "2026-11-18 06:01:45.664550+00:00",
+    "smoke_state": "NORMAL",
+    "room_smoke_state_timestamp": "2026-11-18 06:01:45.664550+00:00"
+  },
+  "initial_snapshot": {
+    "room_id": "b2000000-d17c-463d-99e8-bc19b50306a1",
+    "mode": "LECTURE",
+    "state_version": "sv1:cb19fed219d882e6"
+  },
+  "baseline": {
+    "room_id": "b2000000-d17c-463d-99e8-bc19b50306a1",
+    "mode": "LECTURE",
+    "state_version": "sv1:cb19fed219d882e6"
+  },
+  "db_before": {
+    "room_mode": "LECTURE",
+    "room_state_timestamp": "2026-11-18 06:01:45.664550+00:00",
+    "door_state": "UNLOCKED",
+    "room_door_state_timestamp": "2026-11-18 06:01:45.664550+00:00",
+    "smoke_state": "NORMAL",
+    "room_smoke_state_timestamp": "2026-11-18 06:01:45.664550+00:00"
+  },
+  "agent_proposal_attempts": [
+    {
+      "seeded_telemetry": {
+        "temperature": [
+          32.0,
+          35.0,
+          37.5,
+          39.0
+        ],
+        "smoke_value": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "notable_input_fixture": {
+        "message_id": "5061f260-e7ed-47b6-b8a8-a40f41efc11c",
+        "source_timestamp": "2026-11-18T06:01:45.652678+00:00",
+        "payload": {
+          "event_id": "85f50cd3-a695-48b8-8feb-f85a86d028a2",
+          "event_type": "temperature_anomaly",
+          "room_id": "b2000000-d17c-463d-99e8-bc19b50306a1",
+          "title": "Sustained classroom thermal buildup",
+          "description": "An occupied test room has an ongoing temperature anomaly with warm stale air; review telemetry and determine appropriate mitigation.",
+          "event_data": {
+            "smoke_state": "NORMAL",
+            "temperature": 39.0,
+            "smoke_value": 0.0,
+            "smoke_threshold": 150
+          },
+          "severity": "warning",
+          "requires_agent": true
+        }
+      },
+      "edge_notable_event": {
+        "message_id": "5061f260-e7ed-47b6-b8a8-a40f41efc11c",
+        "source_timestamp": "2026-11-18T06:01:45.652678+00:00",
+        "payload": {
+          "event_id": "85f50cd3-a695-48b8-8feb-f85a86d028a2",
+          "event_type": "temperature_anomaly",
+          "room_id": "b2000000-d17c-463d-99e8-bc19b50306a1",
+          "title": "Sustained classroom thermal buildup",
+          "description": "An occupied test room has an ongoing temperature anomaly with warm stale air; review telemetry and determine appropriate mitigation.",
+          "event_data": {
+            "smoke_state": "NORMAL",
+            "temperature": 39.0,
+            "smoke_value": 0.0,
+            "smoke_threshold": 150
+          },
+          "severity": "warning",
+          "requires_agent": true
+        }
+      }
+    }
+  ],
+  "finished_at": "2026-11-18 06:04:15.669803+00:00"
+}

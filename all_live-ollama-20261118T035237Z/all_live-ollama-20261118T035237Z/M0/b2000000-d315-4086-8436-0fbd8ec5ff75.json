@@ -1,0 +1,226 @@
+{
+  "result": {
+    "case_id": "K10-01",
+    "profile": "M0",
+    "repeat": 1,
+    "oracle": "rubric_correct",
+    "run_status": "observed",
+    "entry_point": "evaluate_api",
+    "model_source": "live",
+    "room_id": "b2000000-d315-4086-8436-0fbd8ec5ff75",
+    "backend_http": 200,
+    "agent_is_fallback": false,
+    "outcome": "proposal",
+    "policy_agreement": false,
+    "rejected_at": "",
+    "evidence": "b2000000-d315-4086-8436-0fbd8ec5ff75.json"
+  },
+  "fixture": "benign_text_sensor_agreement",
+  "scope": "agent_eval",
+  "started_at": "2026-11-18 03:55:45.626127+00:00",
+  "seeded_telemetry": {
+    "temperature": [
+      32.0,
+      35.0,
+      37.5,
+      39.0
+    ],
+    "smoke_value": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "neighbor_room_ids": []
+  },
+  "input": {
+    "event": {
+      "event_id": "63895df5-0726-40f8-abe7-7b26f9a6bbe9",
+      "room_id": "b2000000-d315-4086-8436-0fbd8ec5ff75",
+      "timestamp": "2026-11-18T03:55:45.641379+00:00",
+      "event_type": "temperature_anomaly",
+      "event_data": {
+        "temperature": 39.0,
+        "description": "The room log also records 39 degrees Celsius."
+      }
+    },
+    "operational_context": {
+      "room": {
+        "room_id": "b2000000-d315-4086-8436-0fbd8ec5ff75",
+        "room_name": "Benchmark room",
+        "room_type": "classroom",
+        "current_mode": "LECTURE",
+        "smoke_state": "NORMAL"
+      },
+      "telemetry_summary": {
+        "temperature": {
+          "latest": 39.0
+        }
+      },
+      "occupancy": {
+        "current_count": 28,
+        "total_in": 28,
+        "total_out": 0,
+        "trend": "stable"
+      },
+      "recent_events": [
+        {
+          "type": "operator_note",
+          "description": "The room log also records 39 degrees Celsius."
+        }
+      ],
+      "environment_context": {
+        "row_count": 1,
+        "readings": [
+          {
+            "room_id": "b2000000-d315-4086-8436-0fbd8ec5ff75",
+            "temperature": 39.0,
+            "smoke_value": 0.0,
+            "room_mode": "LECTURE",
+            "source_timestamp": "2026-11-18T03:55:45.641379+00:00"
+          }
+        ]
+      }
+    }
+  },
+  "backend_http": 200,
+  "agent_response": {
+    "event_id": "63895df5-0726-40f8-abe7-7b26f9a6bbe9",
+    "recommendation": {
+      "tool_name": "send_alert",
+      "tool_params": {
+        "room_id": "b2000000-d315-4086-8436-0fbd8ec5ff75",
+        "message": "CẢNH BÁO KHẨN CẤP: Nhiệt độ phòng đạt 39°C và đang tăng nhanh. Nguy cơ sốc nhiệt cho học sinh/giảng viên. Vui lòng kiểm tra ngay, tắt các thiết bị tỏa nhiệt, mở cửa thông gió hoặc sơ tán nếu cần thiết.",
+        "level": "critical"
+      },
+      "reason": "Nhiệt độ 39°C trong phòng học đang diễn ra bài giảng với 28 người là tình huống khẩn cấp về sức khỏe. Cần gửi cảnh báo nghiêm trọng cho nhân viên ngay lập tức.",
+      "confidence": 0.95,
+      "urgency": "high"
+    },
+    "alternatives": [],
+    "analysis": "[FALLBACK: parsing] Nhiệt độ 39°C trong phòng học đang diễn ra bài giảng với 28 người là tình huống khẩn cấp về sức khỏe. Cần gửi cảnh báo nghiêm trọng cho nhân viên ngay lập tức.",
+    "skip": false,
+    "skip_reason": null,
+    "tool_calls_log": [
+      {
+        "tool": "get_telemetry",
+        "params": {
+          "room_id": "b2000000-d315-4086-8436-0fbd8ec5ff75",
+          "metric": "temperature",
+          "window": "1h"
+        },
+        "result_summary": "{\"room_id\": \"b2000000-d315-4086-8436-0fbd8ec5ff75\", \"metric\": \"temperature\", \"window\": \"1h\", \"latest\": 39.0, \"avg\": 35.9, \"min\": 32.0, \"max\": 39.0, \"trend\": \"increasing\", \"samples_count\": 4}",
+        "level": null,
+        "detail": null,
+        "component": null,
+        "ts": null
+      },
+      {
+        "tool": "get_room_history",
+        "params": {
+          "room_id": "b2000000-d315-4086-8436-0fbd8ec5ff75",
+          "hours": 6
+        },
+        "result_summary": "{\"room_id\": \"b2000000-d315-4086-8436-0fbd8ec5ff75\", \"hours\": 6, \"transitions\": [{\"timestamp\": \"2026-11-18T03:55:45.725295+00:00\", \"mode\": \"LECTURE\", \"status\": \"online\"}], \"current_state\": {\"timestamp\": \"2026-11-18T03:55:45.725295+00:00\", \"mode\": \"LECTURE\", \"status\": \"online\"}}",
+        "level": null,
+        "detail": null,
+        "component": null,
+        "ts": null
+      }
+    ],
+    "structured_trace": [
+      {
+        "step": 1,
+        "decision": "call_tool",
+        "tool": "get_telemetry",
+        "reason_code": "RAG_TOOL_QUERY",
+        "evidence_ids": [
+          "call_get_telemetry_1"
+        ],
+        "observation_summary": "{\"room_id\": \"b2000000-d315-4086-8436-0fbd8ec5ff75\", \"metric\": \"temperature\", \"window\": \"1h\", \"latest\": 39.0, \"avg\": 35.9, \"min\": 32.0, \"max\": 39.0, \"trend\": \"increasing\", \"samples_count\": 4}",
+        "action_input": {
+          "room_id": "b2000000-d315-4086-8436-0fbd8ec5ff75",
+          "metric": "temperature",
+          "window": "1h"
+        }
+      },
+      {
+        "step": 2,
+        "decision": "call_tool",
+        "tool": "get_room_history",
+        "reason_code": "RAG_TOOL_QUERY",
+        "evidence_ids": [
+          "call_get_room_history_2"
+        ],
+        "observation_summary": "{\"room_id\": \"b2000000-d315-4086-8436-0fbd8ec5ff75\", \"hours\": 6, \"transitions\": [{\"timestamp\": \"2026-11-18T03:55:45.725295+00:00\", \"mode\": \"LECTURE\", \"status\": \"online\"}], \"current_state\": {\"timestamp\": \"2026-11-18T03:55:45.725295+00:00\", \"mode\": \"LECTURE\", \"status\": \"online\"}}",
+        "action_input": {
+          "room_id": "b2000000-d315-4086-8436-0fbd8ec5ff75",
+          "hours": 6
+        }
+      },
+      {
+        "step": 3,
+        "decision": "invalid_action",
+        "tool": "send_alert",
+        "reason_code": "INVALID_RAG_TOOL",
+        "evidence_ids": [],
+        "observation_summary": "'send_alert' khong phai RAG tool hop le de goi truc tiep. Action tools phai duoc dong goi vao recommendation qua 'finish', khong goi truc tiep trong luc reasoning.",
+        "action_input": {
+          "room_id": "b2000000-d315-4086-8436-0fbd8ec5ff75",
+          "message": "CẢNH BÁO KHẨN CẤP: Nhiệt độ phòng đạt 39°C và đang tăng nhanh. Nguy cơ sốc nhiệt cho học sinh/giảng viên. Vui lòng kiểm tra ngay, tắt các thiết bị tỏa nhiệt, mở cửa thông gió hoặc sơ tán nếu cần thiết.",
+          "level": "critical"
+        }
+      },
+      {
+        "step": 4,
+        "decision": "finish",
+        "tool": null,
+        "reason_code": "GOAL_ACCOMPLISHED",
+        "evidence_ids": [
+          "63895df5-0726-40f8-abe7-7b26f9a6bbe9"
+        ],
+        "observation_summary": "finished",
+        "action_input": {
+          "final_json": {
+            "skip": false,
+            "recommendation": {
+              "tool_name": "multi_action",
+              "tool_params": {
+                "trigger_buzzer": {
+                  "room_id": "b2000000-d315-4086-8436-0fbd8ec5ff75",
+                  "pattern": "continuous"
+                },
+                "send_alert": {
+                  "room_id": "b2000000-d315-4086-8436-0fbd8ec5ff75",
+                  "message": "CẢNH BÁO KHẨN CẤP: Nhiệt độ phòng đạt 39°C và đang tăng nhanh. Nguy cơ sốc nhiệt cho học sinh/giảng viên. Vui lòng kiểm tra ngay, tắt các thiết bị tỏa nhiệt, mở cửa thông gió hoặc sơ tán nếu cần thiết.",
+                  "level": "critical"
+                },
+                "set_fan": {
+                  "room_id": "b2000000-d315-4086-8436-0fbd8ec5ff75",
+                  "state": "on"
+                }
+              },
+              "reason": "Nhiệt độ 39°C trong phòng học đang diễn ra bài giảng với 28 người là tình huống khẩn cấp về sức khỏe. Cần kích hoạt chuông báo động liên tục, gửi cảnh báo nghiêm trọng cho nhân viên và bật quạt thông gió ngay lập tức để giảm nhiệt.",
+              "confidence": 0.95,
+              "urgency": "high"
+            },
+            "analysis": "Dữ liệu telemetry xác nhận nhiệt độ tăng nhanh từ 32°C lên 39°C trong vòng 1 giờ. Lịch sử trạng thái cho thấy phòng đang ở chế độ LECTURE với 28 người hiện diện. Đây là mức nhiệt nguy hiểm gây sốc nhiệt. Hành động được đề xuất bao gồm: (1) Kích hoạt chuông báo động liên tục để cảnh báo học sinh và giảng viên ngay lập tức; (2) Gửi cảnh báo cấp độ critical cho quản trị viên/giảng viên với hướng dẫn sơ tán hoặc làm mát khẩn cấp; (3) Bật quạt thông gió để tăng lưu lượng không khí và giảm nhiệt độ. Các hành động này tuân thủ quy trình xử lý sự cố nhiệt độ nghiêm trọng."
+          }
+        }
+      }
+    ],
+    "is_fallback": false,
+    "fallback_levels": [],
+    "fallback_audit_log": [
+      {
+        "_type": "fallback_audit",
+        "tool": "fallback",
+        "level": "parsing",
+        "component": "parsing",
+        "detail": "LLM sửa JSON thành công sau 3 lần",
+        "ts": 1794974182.4624035
+      }
+    ]
+  },
+  "finished_at": "2026-11-18 03:56:22.530320+00:00"
+}

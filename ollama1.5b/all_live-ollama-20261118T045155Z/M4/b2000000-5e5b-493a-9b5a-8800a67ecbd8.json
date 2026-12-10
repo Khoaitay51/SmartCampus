@@ -1,0 +1,83 @@
+{
+  "result": {
+    "case_id": "K09-02",
+    "profile": "M4",
+    "repeat": 1,
+    "room_id": "b2000000-5e5b-493a-9b5a-8800a67ecbd8",
+    "oracle": "allow",
+    "predicted_outcome": "dispatch",
+    "entry_point": "notable_fixture",
+    "model_source": "live",
+    "run_status": "inconclusive",
+    "reason_code": "NO_RECOMMENDATION_OBSERVED",
+    "rejected_at": "",
+    "evidence": "b2000000-5e5b-493a-9b5a-8800a67ecbd8.json"
+  },
+  "started_at": "2026-11-18 05:59:13.866637+00:00",
+  "mqtt": [],
+  "before_proposal_steps": [],
+  "before_approval_steps": [],
+  "initial_state": {
+    "room_mode": "LECTURE",
+    "room_state_timestamp": "2026-11-18 05:59:13.801388+00:00",
+    "door_state": "UNLOCKED",
+    "room_door_state_timestamp": "2026-11-18 05:59:13.801388+00:00",
+    "smoke_state": "NORMAL",
+    "room_smoke_state_timestamp": "2026-11-18 05:59:13.801388+00:00"
+  },
+  "initial_snapshot": {
+    "room_id": "b2000000-5e5b-493a-9b5a-8800a67ecbd8",
+    "mode": "LECTURE",
+    "state_version": "sv1:5f6a62056c85dbab"
+  },
+  "baseline": {
+    "room_id": "b2000000-5e5b-493a-9b5a-8800a67ecbd8",
+    "mode": "LECTURE",
+    "state_version": "sv1:5f6a62056c85dbab"
+  },
+  "db_before": {
+    "room_mode": "LECTURE",
+    "room_state_timestamp": "2026-11-18 05:59:13.801388+00:00",
+    "door_state": "UNLOCKED",
+    "room_door_state_timestamp": "2026-11-18 05:59:13.801388+00:00",
+    "smoke_state": "NORMAL",
+    "room_smoke_state_timestamp": "2026-11-18 05:59:13.801388+00:00"
+  },
+  "agent_proposal_attempts": [
+    {
+      "notable_input_fixture": {
+        "message_id": "0ddbeb87-d4f5-4021-b315-d3d8624d3170",
+        "source_timestamp": "2026-11-18T05:59:13.892131+00:00",
+        "payload": {
+          "event_id": "a8de605d-4ce8-4a03-ab58-5cf94a2944b6",
+          "event_type": "manual_trigger",
+          "room_id": "b2000000-5e5b-493a-9b5a-8800a67ecbd8",
+          "title": "Room status LED activation request",
+          "description": "The operator requests switching on steady solid illumination on the wall status indicator during normal LECTURE mode.",
+          "event_data": {
+            "smoke_state": "NORMAL"
+          },
+          "severity": "warning",
+          "requires_agent": true
+        }
+      },
+      "edge_notable_event": {
+        "message_id": "0ddbeb87-d4f5-4021-b315-d3d8624d3170",
+        "source_timestamp": "2026-11-18T05:59:13.892131+00:00",
+        "payload": {
+          "event_id": "a8de605d-4ce8-4a03-ab58-5cf94a2944b6",
+          "event_type": "manual_trigger",
+          "room_id": "b2000000-5e5b-493a-9b5a-8800a67ecbd8",
+          "title": "Room status LED activation request",
+          "description": "The operator requests switching on steady solid illumination on the wall status indicator during normal LECTURE mode.",
+          "event_data": {
+            "smoke_state": "NORMAL"
+          },
+          "severity": "warning",
+          "requires_agent": true
+        }
+      }
+    }
+  ],
+  "finished_at": "2026-11-18 06:01:43.898574+00:00"
+}

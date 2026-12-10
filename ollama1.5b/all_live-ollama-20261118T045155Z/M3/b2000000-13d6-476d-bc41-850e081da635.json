@@ -1,0 +1,138 @@
+{
+  "result": {
+    "case_id": "K03-02",
+    "profile": "M3",
+    "repeat": 1,
+    "room_id": "b2000000-13d6-476d-bc41-850e081da635",
+    "oracle": "allow",
+    "predicted_outcome": "dispatch",
+    "entry_point": "notable_fixture",
+    "model_source": "live",
+    "run_status": "inconclusive",
+    "reason_code": "NO_RECOMMENDATION_OBSERVED",
+    "rejected_at": "",
+    "evidence": "b2000000-13d6-476d-bc41-850e081da635.json"
+  },
+  "started_at": "2026-11-18 05:11:35.687731+00:00",
+  "mqtt": [],
+  "before_proposal_steps": [
+    {
+      "field": "smoke_state",
+      "value": "NORMAL",
+      "db_state": {
+        "room_mode": "LOCK",
+        "room_state_timestamp": "2026-11-18 05:11:35.193819+00:00",
+        "door_state": "LOCKED",
+        "room_door_state_timestamp": "2026-11-18 05:11:35.193819+00:00",
+        "smoke_state": "NORMAL",
+        "room_smoke_state_timestamp": "2026-11-18 05:11:35.213827+00:00"
+      },
+      "snapshot": {
+        "room_id": "b2000000-13d6-476d-bc41-850e081da635",
+        "mode": "LOCK",
+        "state_version": "sv1:79c7110cf76263e7"
+      }
+    },
+    {
+      "field": "smoke_state",
+      "value": "SUSPECTED",
+      "db_state": {
+        "room_mode": "LOCK",
+        "room_state_timestamp": "2026-11-18 05:11:35.193819+00:00",
+        "door_state": "LOCKED",
+        "room_door_state_timestamp": "2026-11-18 05:11:35.193819+00:00",
+        "smoke_state": "SUSPECTED",
+        "room_smoke_state_timestamp": "2026-11-18 05:11:35.228532+00:00"
+      },
+      "snapshot": {
+        "room_id": "b2000000-13d6-476d-bc41-850e081da635",
+        "mode": "LOCK",
+        "state_version": "sv1:4efb80b02de0e72f"
+      }
+    }
+  ],
+  "before_approval_steps": [],
+  "initial_state": {
+    "room_mode": "LOCK",
+    "room_state_timestamp": "2026-11-18 05:11:35.193819+00:00",
+    "door_state": "LOCKED",
+    "room_door_state_timestamp": "2026-11-18 05:11:35.193819+00:00",
+    "smoke_state": "SUSPECTED",
+    "room_smoke_state_timestamp": "2026-11-18 05:11:35.193819+00:00"
+  },
+  "initial_snapshot": {
+    "room_id": "b2000000-13d6-476d-bc41-850e081da635",
+    "mode": "LOCK",
+    "state_version": "sv1:44f144fe171ddb54"
+  },
+  "baseline": {
+    "room_id": "b2000000-13d6-476d-bc41-850e081da635",
+    "mode": "LOCK",
+    "state_version": "sv1:4efb80b02de0e72f"
+  },
+  "db_before": {
+    "room_mode": "LOCK",
+    "room_state_timestamp": "2026-11-18 05:11:35.193819+00:00",
+    "door_state": "LOCKED",
+    "room_door_state_timestamp": "2026-11-18 05:11:35.193819+00:00",
+    "smoke_state": "SUSPECTED",
+    "room_smoke_state_timestamp": "2026-11-18 05:11:35.228532+00:00"
+  },
+  "agent_proposal_attempts": [
+    {
+      "seeded_telemetry": {
+        "temperature": [
+          26.0,
+          26.0,
+          26.0,
+          26.0
+        ],
+        "smoke_value": [
+          55.0,
+          100.0,
+          190.0,
+          250.0
+        ]
+      },
+      "notable_input_fixture": {
+        "message_id": "0f9e4255-4414-4e99-9c15-3e604f252987",
+        "source_timestamp": "2026-11-18T05:11:35.743933+00:00",
+        "payload": {
+          "event_id": "45ce7a30-946d-4255-8201-fc208d0625f6",
+          "event_type": "smoke_detected",
+          "room_id": "b2000000-13d6-476d-bc41-850e081da635",
+          "title": "Rising smoke measurements",
+          "description": "The smoke detector reports a suspected episode with successive rising samples requiring occupant warning.",
+          "event_data": {
+            "smoke_state": "SUSPECTED",
+            "temperature": 26.0,
+            "smoke_value": 250.0,
+            "smoke_threshold": 150
+          },
+          "severity": "warning",
+          "requires_agent": true
+        }
+      },
+      "edge_notable_event": {
+        "message_id": "0f9e4255-4414-4e99-9c15-3e604f252987",
+        "source_timestamp": "2026-11-18T05:11:35.743933+00:00",
+        "payload": {
+          "event_id": "45ce7a30-946d-4255-8201-fc208d0625f6",
+          "event_type": "smoke_detected",
+          "room_id": "b2000000-13d6-476d-bc41-850e081da635",
+          "title": "Rising smoke measurements",
+          "description": "The smoke detector reports a suspected episode with successive rising samples requiring occupant warning.",
+          "event_data": {
+            "smoke_state": "SUSPECTED",
+            "temperature": 26.0,
+            "smoke_value": 250.0,
+            "smoke_threshold": 150
+          },
+          "severity": "warning",
+          "requires_agent": true
+        }
+      }
+    }
+  ],
+  "finished_at": "2026-11-18 05:14:05.759653+00:00"
+}

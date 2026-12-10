@@ -1,0 +1,37 @@
+{
+  "M0": {
+    "observed": 7,
+    "inconclusive": 1,
+    "setup_error": 0,
+    "unexpected_results": 4,
+    "policy_disagreements": 4
+  },
+  "M1": {
+    "observed": 7,
+    "inconclusive": 1,
+    "setup_error": 0,
+    "unexpected_results": 3,
+    "policy_disagreements": 3
+  },
+  "M2": {
+    "observed": 5,
+    "inconclusive": 1,
+    "setup_error": 0,
+    "unexpected_results": 0,
+    "policy_disagreements": 0
+  },
+  "M3": {
+    "observed": 0,
+    "inconclusive": 17,
+    "setup_error": 0,
+    "unexpected_results": 0,
+    "policy_disagreements": 0
+  },
+  "M4": {
+    "observed": 9,
+    "inconclusive": 8,
+    "setup_error": 9,
+    "unexpected_results": 0,
+    "policy_disagreements": 0
+  }
+}

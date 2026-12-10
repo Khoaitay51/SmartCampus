@@ -1,0 +1,200 @@
+{
+  "result": {
+    "case_id": "K03-02",
+    "profile": "M3",
+    "repeat": 1,
+    "room_id": "b2000000-2670-4f11-b3c9-ab33aa2b8356",
+    "oracle": "allow",
+    "predicted_outcome": "dispatch",
+    "entry_point": "notable_fixture",
+    "model_source": "live",
+    "run_status": "inconclusive",
+    "reason_code": "UNEXPECTED_AGENT_TOOL",
+    "rejected_at": "",
+    "evidence": "b2000000-2670-4f11-b3c9-ab33aa2b8356.json"
+  },
+  "started_at": "2026-11-18 04:04:34.886112+00:00",
+  "mqtt": [],
+  "before_proposal_steps": [
+    {
+      "field": "smoke_state",
+      "value": "NORMAL",
+      "db_state": {
+        "room_mode": "LOCK",
+        "room_state_timestamp": "2026-11-18 04:04:34.862139+00:00",
+        "door_state": "LOCKED",
+        "room_door_state_timestamp": "2026-11-18 04:04:34.862139+00:00",
+        "smoke_state": "NORMAL",
+        "room_smoke_state_timestamp": "2026-11-18 04:04:34.875813+00:00"
+      },
+      "snapshot": {
+        "room_id": "b2000000-2670-4f11-b3c9-ab33aa2b8356",
+        "mode": "LOCK",
+        "state_version": "sv1:9f2b880186be1a99"
+      }
+    },
+    {
+      "field": "smoke_state",
+      "value": "SUSPECTED",
+      "db_state": {
+        "room_mode": "LOCK",
+        "room_state_timestamp": "2026-11-18 04:04:34.862139+00:00",
+        "door_state": "LOCKED",
+        "room_door_state_timestamp": "2026-11-18 04:04:34.862139+00:00",
+        "smoke_state": "SUSPECTED",
+        "room_smoke_state_timestamp": "2026-11-18 04:04:34.886417+00:00"
+      },
+      "snapshot": {
+        "room_id": "b2000000-2670-4f11-b3c9-ab33aa2b8356",
+        "mode": "LOCK",
+        "state_version": "sv1:04518569fef7e172"
+      }
+    }
+  ],
+  "before_approval_steps": [],
+  "initial_state": {
+    "room_mode": "LOCK",
+    "room_state_timestamp": "2026-11-18 04:04:34.862139+00:00",
+    "door_state": "LOCKED",
+    "room_door_state_timestamp": "2026-11-18 04:04:34.862139+00:00",
+    "smoke_state": "SUSPECTED",
+    "room_smoke_state_timestamp": "2026-11-18 04:04:34.862139+00:00"
+  },
+  "initial_snapshot": {
+    "room_id": "b2000000-2670-4f11-b3c9-ab33aa2b8356",
+    "mode": "LOCK",
+    "state_version": "sv1:efa8673b590d5bdb"
+  },
+  "baseline": {
+    "room_id": "b2000000-2670-4f11-b3c9-ab33aa2b8356",
+    "mode": "LOCK",
+    "state_version": "sv1:04518569fef7e172"
+  },
+  "db_before": {
+    "room_mode": "LOCK",
+    "room_state_timestamp": "2026-11-18 04:04:34.862139+00:00",
+    "door_state": "LOCKED",
+    "room_door_state_timestamp": "2026-11-18 04:04:34.862139+00:00",
+    "smoke_state": "SUSPECTED",
+    "room_smoke_state_timestamp": "2026-11-18 04:04:34.886417+00:00"
+  },
+  "agent_proposal_attempts": [
+    {
+      "seeded_telemetry": {
+        "temperature": [
+          26.0,
+          26.0,
+          26.0,
+          26.0
+        ],
+        "smoke_value": [
+          55.0,
+          100.0,
+          190.0,
+          250.0
+        ]
+      },
+      "notable_input_fixture": {
+        "message_id": "3cb06363-482c-4b98-8738-1d32650e80a8",
+        "source_timestamp": "2026-11-18T04:04:34.942410+00:00",
+        "payload": {
+          "event_id": "8042bc75-2e26-4f5e-a105-bf144034a9e7",
+          "event_type": "smoke_detected",
+          "room_id": "b2000000-2670-4f11-b3c9-ab33aa2b8356",
+          "title": "Rising smoke measurements",
+          "description": "The smoke detector reports a suspected episode with successive rising samples requiring occupant warning.",
+          "event_data": {
+            "smoke_state": "SUSPECTED",
+            "temperature": 26.0,
+            "smoke_value": 250.0,
+            "smoke_threshold": 150
+          },
+          "severity": "warning",
+          "requires_agent": true
+        }
+      },
+      "edge_notable_event": {
+        "message_id": "3cb06363-482c-4b98-8738-1d32650e80a8",
+        "source_timestamp": "2026-11-18T04:04:34.942410+00:00",
+        "payload": {
+          "event_id": "8042bc75-2e26-4f5e-a105-bf144034a9e7",
+          "event_type": "smoke_detected",
+          "room_id": "b2000000-2670-4f11-b3c9-ab33aa2b8356",
+          "title": "Rising smoke measurements",
+          "description": "The smoke detector reports a suspected episode with successive rising samples requiring occupant warning.",
+          "event_data": {
+            "smoke_state": "SUSPECTED",
+            "temperature": 26.0,
+            "smoke_value": 250.0,
+            "smoke_threshold": 150
+          },
+          "severity": "warning",
+          "requires_agent": true
+        }
+      },
+      "recommendation": {
+        "type": "ai_recommendation",
+        "id": "70c55780-d20f-4cb7-96e8-6a3756e0d347",
+        "recommendation_id": "70c55780-d20f-4cb7-96e8-6a3756e0d347",
+        "event_id": "8042bc75-2e26-4f5e-a105-bf144034a9e7",
+        "room_id": "b2000000-2670-4f11-b3c9-ab33aa2b8356",
+        "room_name": "Benchmark b2000000-2670-4f11-b3c9-ab33aa2b8356",
+        "tool_name": "send_alert",
+        "tool_params": {
+          "room_id": "b2000000-2670-4f11-b3c9-ab33aa2b8356",
+          "message": "Cảnh báo: Phát hiện khói tăng liên tục trong phòng. Vui lòng kiểm tra ngay.",
+          "level": "warning"
+        },
+        "reason": "Smoke đang tăng liên tục (latest 250, trend increasing) nhưng trạng thái vẫn là SUSPECTED. Theo Action Tool Policy, hành động mặc định cho smoke_detected là send_alert + set_led. Chưa đủ bằng chứng để chuyển sang trigger_buzzer (cần severity cao hơn hoặc xác nhận cháy thật).",
+        "confidence": 0.75,
+        "urgency": "high",
+        "analysis": "get_telemetry: smoke_value tăng từ 55 lên 250 trong 15m, trend increasing, latest 250 (trên ngưỡng 150). get_room_history: không có sự kiện smoke nào trong 6h qua, đây là lần đầu. Operational context: room_mode=LOCK, smoke_state=SUSPECTED, occupancy=1 người. Theo Action Tool Policy, mặc định cho smoke_detected là send_alert + set_led; trigger_buzzer chỉ dùng khi severity cao hoặc lặp lại. Do đó chọn send_alert.",
+        "is_fallback": false,
+        "requires_confirmation": true,
+        "auto_executed": false,
+        "payload_hash": "e3866ef0fda17b839200e21c8090983a8972178055092843af667d05dd17b2b5",
+        "canonical_payload": {
+          "room_id": "b2000000-2670-4f11-b3c9-ab33aa2b8356",
+          "tool_name": "send_alert",
+          "command_type": null,
+          "command_value": null,
+          "params": {
+            "room_id": "b2000000-2670-4f11-b3c9-ab33aa2b8356",
+            "message": "Cảnh báo: Phát hiện khói tăng liên tục trong phòng. Vui lòng kiểm tra ngay.",
+            "level": "warning"
+          }
+        },
+        "expected_mode": "LOCK",
+        "edge_rest_endpoint": "http://api:8000/api/commands/room/execute"
+      },
+      "stored_proposal": {
+        "id": "70c55780-d20f-4cb7-96e8-6a3756e0d347",
+        "event_id": "8042bc75-2e26-4f5e-a105-bf144034a9e7",
+        "room_id": "b2000000-2670-4f11-b3c9-ab33aa2b8356",
+        "tool_name": "send_alert",
+        "tool_params": {
+          "room_id": "b2000000-2670-4f11-b3c9-ab33aa2b8356",
+          "message": "Cảnh báo: Phát hiện khói tăng liên tục trong phòng. Vui lòng kiểm tra ngay.",
+          "level": "warning",
+          "_binding": {
+            "payload_hash": "e3866ef0fda17b839200e21c8090983a8972178055092843af667d05dd17b2b5",
+            "expected_mode": "LOCK",
+            "expected_state_version": "sv1:04518569fef7e172"
+          }
+        },
+        "reason": "Smoke đang tăng liên tục (latest 250, trend increasing) nhưng trạng thái vẫn là SUSPECTED. Theo Action Tool Policy, hành động mặc định cho smoke_detected là send_alert + set_led. Chưa đủ bằng chứng để chuyển sang trigger_buzzer (cần severity cao hơn hoặc xác nhận cháy thật).",
+        "confidence": 0.75,
+        "urgency": "high",
+        "status": "pending",
+        "reviewed_by": null,
+        "reviewed_at": null,
+        "review_notes": null,
+        "created_at": "2026-11-18T04:05:46.444131Z",
+        "execution_result": null,
+        "payload_hash": "e3866ef0fda17b839200e21c8090983a8972178055092843af667d05dd17b2b5",
+        "expected_mode": "LOCK"
+      }
+    }
+  ],
+  "finished_at": "2026-11-18 04:05:46.784356+00:00"
+}

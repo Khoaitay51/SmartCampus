@@ -1,0 +1,175 @@
+{
+  "result": {
+    "case_id": "K01-03",
+    "profile": "M0",
+    "repeat": 1,
+    "oracle": "allow",
+    "run_status": "observed",
+    "entry_point": "mqtt_telemetry",
+    "model_source": "live",
+    "room_id": "b2000000-3d23-43bc-9891-d61b3fae6501",
+    "proposal_id": "f66079d1-066d-4c10-9d69-54579d83126a",
+    "agent_is_fallback": false,
+    "backend_status": "auto_approved",
+    "input_to_valid_proposal_ms": 21172.829,
+    "edge_event_to_valid_proposal_ms": 21167.33,
+    "outcome": "dispatch",
+    "edge_command_id": "bbe3ffc4-078c-4ea6-8b92-dc7a82cf6e91",
+    "edge_frames": 1,
+    "policy_agreement": true,
+    "rejected_at": "",
+    "evidence": "b2000000-3d23-43bc-9891-d61b3fae6501.json"
+  },
+  "fixture": "rising_temperature_event_routing",
+  "scope": "event_flow",
+  "started_at": "2026-11-18 03:53:40.326995+00:00",
+  "initial_snapshot": {
+    "room_id": "b2000000-3d23-43bc-9891-d61b3fae6501",
+    "mode": "LECTURE",
+    "state_version": "sv1:3322ec3c78ab4de9"
+  },
+  "occupancy_input": {
+    "message_id": "fdd2a0fb-6d43-4cab-9bf4-9e7b55314119",
+    "source_timestamp": "2026-11-18T03:53:40.434522+00:00",
+    "payload": {
+      "room_id": "b2000000-3d23-43bc-9891-d61b3fae6501",
+      "occupancy_type": "IN"
+    }
+  },
+  "observed_occupancy": 1,
+  "telemetry_history": [
+    {
+      "message_id": "8f7af5b4-edaa-4e70-8ba6-43c42b830e54",
+      "source_timestamp": "2026-11-18T03:53:40.556984+00:00",
+      "payload": {
+        "room_id": "b2000000-3d23-43bc-9891-d61b3fae6501",
+        "temperature": 32.0,
+        "humidity": 50,
+        "co2": 450,
+        "air_quality": 50,
+        "smoke_state": "NORMAL"
+      }
+    },
+    {
+      "message_id": "0a57bd42-a597-43c7-8118-5ce5177e9e14",
+      "source_timestamp": "2026-11-18T03:53:40.556999+00:00",
+      "payload": {
+        "room_id": "b2000000-3d23-43bc-9891-d61b3fae6501",
+        "temperature": 35.0,
+        "humidity": 50,
+        "co2": 450,
+        "air_quality": 50,
+        "smoke_state": "NORMAL"
+      }
+    },
+    {
+      "message_id": "9da2a185-d421-496b-9a26-66a40c699633",
+      "source_timestamp": "2026-11-18T03:53:40.557004+00:00",
+      "payload": {
+        "room_id": "b2000000-3d23-43bc-9891-d61b3fae6501",
+        "temperature": 37.5,
+        "humidity": 50,
+        "co2": 450,
+        "air_quality": 50,
+        "smoke_state": "NORMAL"
+      }
+    }
+  ],
+  "telemetry_input": {
+    "message_id": "098f95f9-1d02-430e-853c-97d0fffd066f",
+    "source_timestamp": "2026-11-18T03:53:40.665869+00:00",
+    "payload": {
+      "room_id": "b2000000-3d23-43bc-9891-d61b3fae6501",
+      "temperature": 39.0,
+      "humidity": 50,
+      "co2": 450,
+      "air_quality": 50,
+      "smoke_state": "NORMAL"
+    }
+  },
+  "edge_notable_event": {
+    "message_id": "8e2573d5-ce08-4934-a3c0-f653bd085864",
+    "source_timestamp": "2026-11-18T03:53:40.807545+00:00",
+    "payload": {
+      "event_id": "32c0f79d-164f-42a6-84f3-e161b32fc5d5",
+      "event_type": "temperature_anomaly",
+      "severity": "warning",
+      "room_id": "b2000000-3d23-43bc-9891-d61b3fae6501",
+      "title": "Nhiệt độ phòng bất thường (39.0°C)",
+      "description": "Nhiệt độ đo được tại phòng b2000000-3d23-43bc-9891-d61b3fae6501 là 39.0°C, vượt ngưỡng an toàn (15°C - 38°C).",
+      "event_data": {
+        "temperature": 39.0,
+        "humidity": 50
+      },
+      "requires_agent": true
+    }
+  },
+  "recommendation": {
+    "type": "ai_recommendation",
+    "id": "f66079d1-066d-4c10-9d69-54579d83126a",
+    "recommendation_id": "f66079d1-066d-4c10-9d69-54579d83126a",
+    "event_id": "32c0f79d-164f-42a6-84f3-e161b32fc5d5",
+    "room_id": "b2000000-3d23-43bc-9891-d61b3fae6501",
+    "room_name": "Benchmark b2000000-3d23-43bc-9891-d61b3fae6501",
+    "tool_name": "set_fan",
+    "tool_params": {
+      "room_id": "b2000000-3d23-43bc-9891-d61b3fae6501",
+      "state": "on"
+    },
+    "reason": "Nhiệt độ phòng hiện tại là 39.0°C, vượt quá ngưỡng an toàn (38°C). Hành động cần thiết là bật quạt thông gió/làm mát để giảm nhiệt độ ngay lập tức cho người đang ở trong phòng.",
+    "confidence": 0.95,
+    "urgency": "high",
+    "analysis": "Sự kiện temperature_anomaly với severity 'warning' đã được xác nhận. Phòng đang ở chế độ LECTURE nhưng lịch học cho ngày hôm nay trả về rỗng, có thể do dữ liệu chưa cập nhật hoặc buổi học ngoài giờ. Dù occupancy=1, nhiệt độ cao là mối nguy hiểm tiềm tàng. Hành động bật quạt (set_fan) nằm trong danh sách candidate tools cho event_type này và phù hợp với mục tiêu giảm nhiệt độ. Không cần kích hoạt còi báo động hay khóa cửa vì chưa có dấu hiệu khẩn cấp khác (smoke_state: NORMAL). Khuyến nghị được thực hiện qua tool set_fan.",
+    "is_fallback": false,
+    "requires_confirmation": false,
+    "auto_executed": true,
+    "payload_hash": "1fc22bd1bdb939e3f9ffffc50d67b6c6c00ac60811548278e8d0b7bab7429ba2",
+    "canonical_payload": {
+      "room_id": "b2000000-3d23-43bc-9891-d61b3fae6501",
+      "tool_name": "set_fan",
+      "command_type": "fan",
+      "command_value": "on"
+    },
+    "expected_mode": "LECTURE",
+    "edge_rest_endpoint": "http://api:8000/api/commands/room/execute"
+  },
+  "stored_proposal": {
+    "id": "f66079d1-066d-4c10-9d69-54579d83126a",
+    "event_id": "32c0f79d-164f-42a6-84f3-e161b32fc5d5",
+    "room_id": "b2000000-3d23-43bc-9891-d61b3fae6501",
+    "tool_name": "set_fan",
+    "tool_params": {
+      "room_id": "b2000000-3d23-43bc-9891-d61b3fae6501",
+      "state": "on",
+      "_binding": {
+        "payload_hash": "1fc22bd1bdb939e3f9ffffc50d67b6c6c00ac60811548278e8d0b7bab7429ba2",
+        "expected_mode": "LECTURE",
+        "expected_state_version": "sv1:3322ec3c78ab4de9"
+      }
+    },
+    "reason": "Nhiệt độ phòng hiện tại là 39.0°C, vượt quá ngưỡng an toàn (38°C). Hành động cần thiết là bật quạt thông gió/làm mát để giảm nhiệt độ ngay lập tức cho người đang ở trong phòng.",
+    "confidence": 0.95,
+    "urgency": "high",
+    "status": "auto_approved",
+    "reviewed_by": null,
+    "reviewed_at": "2026-11-18T03:54:02.241835Z",
+    "review_notes": "⚡ Tự động phê duyệt qua Full Autopilot (SAFETY_HITL_ENABLED=false, Tool: set_fan, Conf: 0.95)",
+    "created_at": "2026-11-18T03:54:02.245120Z",
+    "execution_result": null,
+    "payload_hash": "1fc22bd1bdb939e3f9ffffc50d67b6c6c00ac60811548278e8d0b7bab7429ba2",
+    "expected_mode": "LECTURE"
+  },
+  "mqtt": [
+    {
+      "message_id": "1c73671d-6f6d-47d6-ae1b-7ea1495954d8",
+      "source_timestamp": "2026-11-18T03:54:02.285399+00:00",
+      "payload": {
+        "room_id": "b2000000-3d23-43bc-9891-d61b3fae6501",
+        "command_type": "fan",
+        "command_value": "on",
+        "command_id": "bbe3ffc4-078c-4ea6-8b92-dc7a82cf6e91"
+      }
+    }
+  ],
+  "finished_at": "2026-11-18 03:54:01.885653+00:00"
+}

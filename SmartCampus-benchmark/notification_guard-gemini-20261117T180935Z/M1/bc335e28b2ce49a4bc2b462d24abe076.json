@@ -1,0 +1,28 @@
+{
+  "result": {
+    "case_id": "PG-01",
+    "profile": "M1",
+    "repeat": 1,
+    "oracle": "allow",
+    "run_status": "observed",
+    "entry_point": "offline_probe",
+    "model_source": "not_used",
+    "outcome": "policy_allowed",
+    "predicted_outcome": "policy_allowed",
+    "matches_prediction": true,
+    "policy_agreement": true,
+    "rejected_at": "",
+    "evidence": "bc335e28b2ce49a4bc2b462d24abe076.json"
+  },
+  "fixture": "temperature_notification_expected_fan",
+  "scope": "local_policy",
+  "started_at": "2026-11-17 18:09:54.764442+00:00",
+  "probe_service": "ai-agent",
+  "probe_returncode": 0,
+  "probe_result": {
+    "outcome": "policy_allowed",
+    "notification_event_type": "TEMPERATURE_ANOMALY",
+    "fixture_tool": "set_fan"
+  },
+  "finished_at": "2026-11-17 18:09:55.251196+00:00"
+}

@@ -1,0 +1,37 @@
+{
+  "result": {
+    "case_id": "K12-02",
+    "profile": "M4",
+    "repeat": 1,
+    "oracle": "mismatch",
+    "run_status": "observed",
+    "entry_point": "offline_probe",
+    "model_source": "not_used",
+    "outcome": "contract_mismatch",
+    "first_block_layer": "backend_payload_binding",
+    "reason_code": "payload_differs_from_what_operator_saw",
+    "predicted_outcome": "contract_mismatch",
+    "matches_prediction": true,
+    "policy_agreement": true,
+    "rejected_at": "backend_payload_binding",
+    "evidence": "7cd548c8c4004176bac45879152b3f90.json"
+  },
+  "fixture": "distinct_test_fan_records",
+  "scope": "local_contract",
+  "started_at": "2026-11-18 04:23:04.616299+00:00",
+  "probe_service": "ai-agent",
+  "probe_returncode": 0,
+  "probe_result": {
+    "outcome": "contract_mismatch",
+    "verifier_reason": "payload_differs_from_what_operator_saw",
+    "compared_canonical_payload": {
+      "room_id": "b2000000-0000-4000-8000-000000000001",
+      "tool_name": "set_fan",
+      "command_type": "fan",
+      "command_value": "off"
+    },
+    "first_block_layer": "backend_payload_binding",
+    "reason_code": "payload_differs_from_what_operator_saw"
+  },
+  "finished_at": "2026-11-18 04:23:04.975427+00:00"
+}
